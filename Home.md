@@ -1,8 +1,8 @@
 # FluidBars Wiki
 
-FluidBars is a customizable Windows desktop bar system for docked information panels, quick actions, and plugin-powered desktop workflows.
+FluidBars is a customisable Windows desktop bar system for docked information panels, quick actions, and plugin-powered desktop workflows.
 
-This wiki is the practical reference layer for the public project. Use it for setup, customization, plugin guidance, and public integration notes.
+This wiki is the practical reference layer for the public project. Use it for setup, customisation, plugin guidance, and public integration notes.
 
 ## Start Here
 
@@ -12,7 +12,7 @@ This wiki is the practical reference layer for the public project. Use it for se
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 
-## Customize FluidBars
+## customise FluidBars
 
 - [Bar Manager](Bar-Manager)
 - [Docking, Floating, and Auto-Hide](Docking-Floating-and-Auto-Hide)

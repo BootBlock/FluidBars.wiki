@@ -55,7 +55,7 @@ FluidBars ships with a broad built-in plugin surface. This page is the index; ev
 - [Audio Visualiser](Audio-Visualiser)
 - [System Tray Mirror](System-Tray-Mirror)
 - [Recycle Bin](Recycle-Bin)
-- [Color Picker](Color-Picker)
+- [Colour Picker](Colour-Picker)
 
 ## Documentation Rule
 

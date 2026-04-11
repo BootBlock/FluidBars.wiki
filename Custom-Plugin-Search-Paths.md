@@ -11,7 +11,7 @@ FluidBars can load additional plugins from custom search paths configured in Set
 ## Guidance
 
 - Use trusted plugin folders only.
-- Keep custom plugin directories organized so updates are easy to track.
+- Keep custom plugin directories organised so updates are easy to track.
 - When troubleshooting plugin discovery, reduce the path list to the minimum needed.
 
 ## Related Pages

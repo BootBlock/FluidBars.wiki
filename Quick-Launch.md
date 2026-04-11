@@ -1,6 +1,6 @@
 # Quick Launch
 
-Quick Launch provides customizable launch buttons for programs, websites, files, and folders.
+Quick Launch provides customisable launch buttons for programs, websites, files, and folders.
 
 ## At A Glance
 

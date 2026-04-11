@@ -9,7 +9,7 @@
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 
-## Customize
+## customise
 
 - [Bar Manager](Bar-Manager)
 - [Docking, Floating, and Auto-Hide](Docking-Floating-and-Auto-Hide)
@@ -75,7 +75,7 @@
 - [Audio Visualiser](Audio-Visualiser)
 - [System Tray Mirror](System-Tray-Mirror)
 - [Recycle Bin](Recycle-Bin)
-- [Color Picker](Color-Picker)
+- [Colour Picker](Colour-Picker)
 
 ## Advanced
 

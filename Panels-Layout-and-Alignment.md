@@ -7,7 +7,7 @@ Each plugin instance inside a bar can be tuned independently so the same plugin 
 - Auto-stretch to fill available space
 - Auto-size to content
 - Preferred length
-- Start, center, or end alignment
+- Start, centre, or end alignment
 - Edge dividers
 - Display name labels with configurable size and opacity
 
@@ -15,7 +15,7 @@ Each plugin instance inside a bar can be tuned independently so the same plugin 
 
 - Mix flexible and fixed-size plugins carefully so bars stay readable.
 - Group related plugins together instead of scattering them across the bar.
-- Reserve the center area for information you want visible at a glance.
+- Reserve the centre area for information you want visible at a glance.
 
 ## Related Pages
 

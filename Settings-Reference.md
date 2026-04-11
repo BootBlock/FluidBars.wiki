@@ -8,7 +8,7 @@ The Settings window controls application-wide behaviour that applies across your
 
 - Launch with Windows
 - System tray icon visibility
-- Minimize to tray
+- Minimise to tray
 - Exit confirmation
 
 ### Interface
