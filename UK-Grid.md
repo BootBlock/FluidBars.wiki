@@ -6,7 +6,7 @@ UK Grid displays the current electricity generation mix for Great Britain, showi
 
 | Detail | Value |
 |---|---|
-| Category | Network, Cloud, and Services |
+| Category | Information |
 | Panel size | Compact — up to three coloured percentages |
 | Flyout | Category totals, per-source breakdown, carbon intensity |
 | Works well with | [Weather](Weather), [Clock](Clock), [Stock Ticker](Stock-Ticker) |
