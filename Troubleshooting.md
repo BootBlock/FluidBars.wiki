@@ -1,30 +1,79 @@
 # Troubleshooting
 
-This page is the troubleshooting index for common FluidBars issues.
+This page covers common FluidBars issues and how to resolve them.
 
-## Common Checks
+## Bar Not Visible
 
-- Confirm the bar is assigned to the monitor you expect.
-- Check whether the bar is docked off-screen or hidden by floating placement.
-- Review auto-hide and reveal settings if the bar seems to disappear.
-- Confirm the plugin is enabled and added to the current bar.
-- Save changes in Bar Manager before assuming a configuration change was lost.
+| Symptom | Check |
+|---|---|
+| Bar is not showing at all | Confirm the bar is **enabled** in the [Bar Manager](Bar-Manager). Disabled bars are not displayed. |
+| Bar is on the wrong monitor | Open the bar's **Layout** settings and check the **Target Display**. If set to a specific monitor that is disconnected, enable **Fallback to Primary Display** or change the target. |
+| Bar seems to have disappeared | Check whether **auto-hide** is enabled under Appearance → Behaviour. The bar may be hidden and waiting for a hover near its edge to reveal. |
+| Bar is behind other windows | Check whether **Always On Top** is enabled under Appearance → Theme & Window. If disabled, other windows may overlap the bar. |
+| Bar is off-screen | For floating bars, the saved position may be off-screen if your monitor layout changed. Open the bar's Layout settings and reset the **Floating Bounds** to bring it back to a visible area. |
+| Bar is docked but invisible | If the bar is on the same edge as the Windows taskbar and **Allow Taskbar Overlap** is disabled, the bar may be pushed off the visible area. Enable taskbar overlap or change the dock edge. |
 
-## Plugin-Specific Examples
+## Plugin Not Working
 
-- Brightness control may be unavailable on displays that do not support DDC or CI control.
-- Google-enabled plugins require a valid local OAuth registration file.
-- App Menu integration requires the external app to register menus successfully.
-- Cloud-backed or hardware-backed plugins may need account setup, device support, or Windows permissions.
+| Symptom | Check |
+|---|---|
+| Plugin panel is empty or shows an error | Confirm the plugin is **enabled** in its panel settings. Check the plugin's specific requirements (see below). |
+| Plugin shows stale data | Some plugins refresh on a configurable interval. Check the plugin's refresh setting and reduce the interval if needed. Or close and reopen the flyout to trigger a refresh. |
+| Plugin is not listed in the Add Panel menu | The plugin may require a custom search path. See [Custom Plugin Search Paths](Custom-Plugin-Search-Paths). |
 
-## Recovery Tips
+### Plugin-Specific Requirements
 
-- Revert to a known-good profile or import a backup.
-- Reduce a complex bar to a small set of plugins while isolating a layout issue.
-- Check whether the issue is specific to one monitor, one plugin, or one profile.
+| Plugin | Prerequisite |
+|---|---|
+| [Brightness](Brightness) | The monitor must support DDC/CI brightness control. Not all displays support this — laptop built-in screens typically do, but some external monitors do not. |
+| [Gmail](Gmail) | A valid Google OAuth credentials file must be configured. See [Google Setup for Google-Enabled Plugins](Google-Setup-for-Google-Enabled-Plugins). |
+| [LLM Chat](LLM-Chat) | At least one LLM provider account must be configured in [Settings](Settings-Reference) → LLM. See [LLM Chat Setup and Storage](LLM-Chat-Setup-and-Storage). |
+| [Weather](Weather) | A location must be configured in the plugin settings. The plugin cannot fetch data without a location. |
+| [Currency Exchange](Currency-Exchange) | Requires internet access for exchange rate data. |
+| [Stock Ticker](Stock-Ticker) | Requires internet access for market data. |
+| [RSS Feeds](RSS-Feeds) | At least one feed URL must be configured, and the feed server must be reachable. |
+| [Bluetooth](Bluetooth) | The device must have a Bluetooth radio. |
+| [GPU Monitor](GPU-Monitor) | Requires a compatible GPU with driver support for performance counters. |
+| [Privacy Indicators](Privacy-Indicators) | Reads Windows Capability Access Manager data. If registry access is restricted by policy, the plugin may not detect active sessions. |
+
+## Configuration Issues
+
+| Symptom | Check |
+|---|---|
+| Changes are not saved | Bar Manager changes auto-save after a short debounce. If you close FluidBars very quickly after making a change, the save may not have completed. Wait a moment before closing. |
+| Configuration seems corrupted | FluidBars automatically falls back to the most recent valid backup if the main profile file fails to load. If all backups are also corrupted, you can import a previously exported bar to rebuild your setup. See [Profiles, Backup, Import, and Export](Profiles-Backup-Import-and-Export). |
+| Imported bar has wrong IDs | IDs are automatically de-duplicated on import. If you see unexpected behaviour after importing, check the imported bar's settings in the Bar Manager. |
+
+## Auto-Hide Issues
+
+| Symptom | Check |
+|---|---|
+| Bar reveals too easily | Increase the **Reveal Delay** under Appearance → Behaviour. The default is 300 ms; try 500 ms or higher. |
+| Bar does not reveal | Check that auto-hide is enabled and that you are hovering near the correct edge. For docked bars, hover near the screen edge where the bar is docked. |
+| Bar flickers on reveal | Try increasing the **Fade Duration** or switching the reveal animation to **Ease In/Out** for smoother transitions. |
+| Animations are distracting | Enable **Reduced Motion** to disable all reveal animations. |
+
+## Appearance Issues
+
+| Symptom | Check |
+|---|---|
+| Bar looks different from expected | Confirm the bar's theme is set correctly (System, Light, or Dark). Remember that the bar theme is independent of the application interface theme set in Settings. |
+| Acrylic effect not visible | Acrylic is a transparency blur of the desktop behind the bar. On a solid-colour wallpaper, the effect may not be noticeable. Try adjusting the **Tint Colour** and **Tint Opacity** instead. |
+| Background preset not showing | Check the **Background Blend** value. If it is `0.0`, the preset is not visible. Increase it to see the effect. |
+| Text is hard to read | Increase contrast by adjusting the tint, background blend, or foreground colour. For dense information bars, use a simpler background preset or none at all. |
+
+## Recovery
+
+- **Revert to a backup** — FluidBars keeps automatic profile backups. If you need to go back, navigate to `%LOCALAPPDATA%\FluidBars\Profiles\Backups\` and copy a timestamped backup file over the main profile file (while FluidBars is closed).
+- **Import a saved bar** — If you previously exported a bar, import it back via the Bar Manager toolbar.
+- **Start fresh** — Close FluidBars, delete or rename the profile file at `%LOCALAPPDATA%\FluidBars\Profiles\`, and relaunch. FluidBars will create a new default profile.
+- **Reduce complexity** — When isolating an issue, reduce a complex bar to a small number of plugins. If the problem disappears, add plugins back one at a time to identify the cause.
+- **Enable diagnostic logging** — In [Settings](Settings-Reference) → Debugging, enable **Log to File** and reproduce the problem. The log file will contain detailed output that can help diagnose the issue.
 
 ## Related Pages
 
 - [FAQ](FAQ)
 - [Profiles, Backup, Import, and Export](Profiles-Backup-Import-and-Export)
+- [Settings Reference](Settings-Reference)
 - [Google Setup for Google-Enabled Plugins](Google-Setup-for-Google-Enabled-Plugins)
+- [Data Storage, Privacy, and Security](Data-Storage-Privacy-and-Security)

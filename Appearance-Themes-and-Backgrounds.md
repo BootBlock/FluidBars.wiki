@@ -1,30 +1,151 @@
 # Appearance, Themes, and Backgrounds
 
-FluidBars bars can be styled independently so each monitor or workflow can have a different visual identity.
+Every bar in FluidBars can be styled independently, so each monitor or workflow can have a distinct visual identity. Appearance settings are found under each bar's **Appearance** node in the [Bar Manager](Bar-Manager), which expands into nine child pages.
 
-## Theme Controls
+## Theme & Window
 
-- Follow system theme
-- Force light theme
-- Force dark theme
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Theme | Choice | `System` | Follow the Windows system theme, or force **Light** or **Dark** mode for this bar. |
+| Opacity | Decimal | `1.0` | Overall window opacity. `1.0` is fully opaque; lower values make the entire bar translucent. |
+| Always On Top | Boolean | `true` | Keep the bar above other windows. Disable if you want the bar to go behind full-screen or maximised windows. |
+| Corner Radius | Number | `14` | Radius in pixels for rounded window corners. Set to `0` for sharp corners. |
+| Window Frame Shape | Choice | `Rounded` | **Rounded** or **Rectangular**. Rectangular forces sharp corners regardless of the corner radius value. |
 
-## Surface Styling
+## Acrylic & Tint
 
-- Transparency and acrylic tuning
-- Background presets and custom gradients
-- Background images with blend opacity
-- Border style, thickness, color, and opacity
-- Corner radius
-- Typography controls for family, size, and weight
+Acrylic is a translucent blur effect that lets the desktop behind the bar show through. Tint colours the translucent surface.
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Tint Opacity | Decimal | `0.0` | How strongly the tint colour covers the bar surface. `0.0` is no tint; `1.0` is a solid tint. |
+| Luminosity Opacity | Decimal | `0.3` | Controls the brightness of the acrylic blur. Higher values make the blur brighter. |
+| Flyout Opacity | Decimal | `0.8` | Opacity for flyout popups attached to this bar's panels. |
+| Allow Flyout Repositioning | Boolean | `true` | Let flyouts reposition themselves to stay on-screen rather than clipping at monitor edges. |
+| Tint Colour | Colour | `#FF000000` | The ARGB colour used for the window tint. |
+| Surface Tint Strength | Decimal | `0.0` | Additional tint strength applied to the bar surface beyond the base tint. |
+
+## Border
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Border Type | Choice | `Standard` | The visual weight of the border. Options: **Hidden**, **Hairline**, **Standard**, **Thick**, **Double Line**, **Groove**. |
+| Border Style | Choice | `Solid` | The line pattern. Options: **Solid**, **Dashed**, **Dotted**, **Dash-Dot**, **Dash-Dot-Dot**. |
+| Border Opacity | Decimal | `0.4` | Opacity of the border. `1.0` is fully visible; `0.0` is invisible. |
+| Border Colour | Colour | *(theme default)* | Custom border colour. Leave empty to follow the current theme. |
+
+### Border Type Reference
+
+| Type | Description |
+|---|---|
+| Hidden | No visible border. |
+| Hairline | A single-pixel border for a subtle edge. |
+| Standard | The default border weight — visible but not heavy. |
+| Thick | A heavier border for high contrast or emphasis. |
+| Double Line | Two parallel lines for a classic framing effect. |
+| Groove | A recessed or etched appearance. |
+
+## Background
+
+FluidBars offers a library of built-in animated background presets, plus support for custom gradients and background images.
+
+### Background Presets
+
+| Preset | Description |
+|---|---|
+| None | No background effect — the bar uses only the theme and tint settings. |
+| Aurora Gradient | A shifting, multi-colour aurora effect. |
+| Custom Gradient | Define your own gradient using configurable colour stops (see below). |
+| Diagonal Stripes | Repeating diagonal stripe pattern. |
+| Soft Sheen | A subtle, moving highlight sweep. |
+| Ambient Orbs | Floating, soft-edged orbs that drift across the bar. |
+| Signal Flow | A flowing data-stream animation. |
+| Northern Lights | An animated curtain of light inspired by the aurora borealis. |
+| Sunset Bloom | Warm, shifting sunset colours. |
+| Ocean Mist | Cool, blue-green mist tones. |
+| Midnight Pulse | Dark, pulsing glow with deep tones. |
+
+### Background Settings
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Background Preset | Choice | `None` | Select one of the presets listed above. |
+| Background Blend | Decimal | `0.6` | How strongly the preset blends over the bar surface. `1.0` is fully visible; `0.0` is invisible. |
+| Animation Speed | Decimal | `1.0` | Playback speed for animated presets. `0.5` is half speed; `2.0` is double speed. |
+
+### Custom Gradient
+
+When using the **Custom Gradient** preset, you define your own gradient stops:
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Gradient Stops | List | *(empty)* | Each stop has a **Colour** (ARGB) and an **Offset** (0.0–1.0 along the gradient axis). |
+| Vertical Gradient | Boolean | `false` | When enabled, the gradient runs top-to-bottom. When disabled, it runs left-to-right. |
+
+### Background Images
+
+You can also overlay a background image on the bar:
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Image Path | File path | *(none)* | Path to a local image file. |
+| Image Blend | Decimal | `0.35` | How strongly the image shows through the bar surface. Lower values make it more subtle. |
+
+## Typography
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Font Family | Text | `Segoe UI` | The font used for all text in the bar's panels. |
+| Font Size | Number | `13` | Base font size in pixels. |
+| Font Weight | Choice | `Normal` | Font weight (e.g. Normal, SemiBold, Bold). |
+| Panel Icon Size | Number | `16` | Size of plugin icons in pixels. |
+
+## Display Name
+
+Each bar can show a semi-transparent display name overlay, useful for identifying bars in multi-bar setups:
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Show Display Name | Boolean | `true` | Show the bar's display name as a watermark overlay. |
+| Display Name Opacity | Decimal | `0.25` | Opacity of the display name text. |
+| Display Name Font Size | Number | `12` | Font size for the display name. |
+| Display Name Font Weight | Choice | `SemiBold` | Font weight for the display name. |
+
+## Spacing
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Spacing | Number | `8` | Gap between panels in pixels. |
+| Panel Padding | Number | `4` | Internal padding within each panel in pixels. |
+
+## Behaviour (Auto-Hide)
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Auto-Hide | Boolean | `false` | Hide the bar when the pointer is not near it. |
+| Reveal Delay | Number (ms) | `300` | How long the pointer must hover near the bar's edge before it reveals. |
+| Reveal Animation | Choice | `Ease Out` | Animation style: **Instant**, **Ease Out**, or **Ease In/Out**. |
+| Fade Duration | Number (ms) | `220` | How quickly the bar fades in and out. |
+| Reduced Motion | Boolean | `false` | Disable all reveal animations for accessibility. The bar appears instantly. |
+
+## Foreground
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Text Colour | Colour | *(theme default)* | Custom foreground colour for all text in the bar. Leave empty to follow the theme. |
+| Icon Colour | Colour | *(theme default)* | Custom foreground colour for all icons in the bar. Leave empty to follow the theme. |
 
 ## Practical Advice
 
-- Start with readability first, then add acrylic or image styling.
-- Use stronger contrast on bars that display dense information.
-- Keep typography consistent across bars unless a specific bar has a special purpose.
+- **Start with readability** — Choose a theme, tint, and background that keeps text legible. Add visual flair after the content is easy to read.
+- **Stronger contrast for dense bars** — Bars with many information-heavy plugins (System Monitor, Network Bandwidth, etc.) benefit from higher contrast and simpler backgrounds.
+- **Keep typography consistent** — Unless a bar has a special purpose, use the same font family and size across your bars for a cohesive desktop appearance.
+- **Use background presets sparingly** — A subtle preset at a low blend value can add personality. A fully opaque animated background on every bar will be visually noisy.
+- **Acrylic is context-dependent** — Acrylic looks best when the desktop behind the bar has colour variation. On a solid-colour wallpaper, acrylic has little visible effect — tint is more useful in that scenario.
 
 ## Related Pages
 
 - [Bar Manager](Bar-Manager)
 - [Docking, Floating, and Auto-Hide](Docking-Floating-and-Auto-Hide)
 - [Panels, Layout, and Alignment](Panels-Layout-and-Alignment)
+- [Create Your First Bar](Create-Your-First-Bar)
