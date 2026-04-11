@@ -56,6 +56,7 @@
 - [Network Bandwidth](Network-Bandwidth)
 - [Weather](Weather)
 - [Stock Ticker](Stock-Ticker)
+- [UK Grid](UK-Grid)
 
 ### System and Desktop Context
 

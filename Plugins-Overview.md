@@ -36,6 +36,7 @@ FluidBars ships with a broad built-in plugin surface. This page is the index; ev
 - [Network Bandwidth](Network-Bandwidth)
 - [Weather](Weather)
 - [Stock Ticker](Stock-Ticker)
+- [UK Grid](UK-Grid)
 
 ## System and Desktop Context
 
