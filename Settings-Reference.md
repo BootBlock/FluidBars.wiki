@@ -2,7 +2,17 @@
 
 The Settings window controls application-wide behaviour that applies across your entire FluidBars session. Open it from the system tray icon (right-click → **Settings**) or using a configured keyboard shortcut.
 
-The Settings window has a left-side navigation with six sections.
+The Settings window has a left-side navigation with these sections:
+
+- Startup
+- Interface
+- Profiles
+- Automation
+- Plugins
+- Shortcuts
+- Advanced
+- LLM
+- Debugging
 
 ## Startup
 
@@ -18,6 +28,75 @@ The Settings window has a left-side navigation with six sections.
 | Setting | Type | Default | Description |
 |---|---|---|---|
 | Application Theme | Choice | `System` | The theme for the Settings window and Bar Manager UI. Options: **System** (follow Windows), **Light**, **Dark**. This does not affect individual bar themes — those are configured per-bar in the [Bar Manager](Bar-Manager). |
+
+## Profiles
+
+The Profiles section manages saved FluidBars layouts inside the current host configuration document.
+
+| Action | Description |
+|---|---|
+| Saved Profiles | Shows the saved layouts currently available in the active configuration document. The currently effective profile is marked in the list. |
+| New Blank | Create a new empty saved layout. |
+| Duplicate | Create a copy of the selected saved layout. |
+| Rename | Rename the selected saved layout. |
+| Activate | Make the selected saved layout the manual default profile. |
+| Delete | Remove the selected saved layout. At least one saved layout must remain. |
+
+Profile activation updates the running bar set in place where possible, so switching profiles does not require an app restart.
+
+## Automation
+
+The Automation section adds deterministic profile and bar rules on top of the manually selected default profile.
+
+### Rule Behaviour
+
+- Rules are evaluated top to bottom.
+- The first matching **Activate profile** rule selects the effective runtime profile.
+- After the effective profile is chosen, the first matching **Set bar enabled** rule for each bar wins.
+- Automation does not overwrite the saved manual active-profile choice. It applies a runtime effective-profile overlay instead.
+
+### Available Conditions
+
+- Foreground app process name and optional window-title text match.
+- Power source match: AC power or battery.
+- Minimum monitor count.
+- Time window with optional day-of-week selection.
+
+### Available Actions
+
+| Action | Description |
+|---|---|
+| Activate profile | Switch the effective runtime profile when the rule matches. |
+| Set bar enabled | Enable or disable a specific bar in the effective runtime profile while the rule matches. |
+
+### Automation Controls
+
+| Control | Description |
+|---|---|
+| Enable Automation Rules | Globally turns rule evaluation on or off. |
+| Current Context | Shows the manual default profile, effective runtime profile, current evaluation summary, and last evaluation time. |
+| Rules List | Displays saved rules in precedence order. |
+| Move Up / Move Down | Reorder rules to control precedence. |
+| Apply Rule | Apply the current editor state to the selected rule. |
+| Save Automation | Persist the current automation configuration. |
+| Reset Editor | Clear the editor back to the selected rule or default state. |
+
+## Plugins
+
+The Plugins section projects the live runtime plugin catalogue instead of a separate manual plugin state list.
+
+| Control | Description |
+|---|---|
+| Install Folder | Copy a local plugin package folder into FluidBars managed installed-plugin storage. |
+| Install Package | Install a local `.zip` plugin package into FluidBars managed installed-plugin storage. |
+| Reload | Re-run plugin discovery across bundled, installed, and configured custom search roots. |
+| Plugin List | Shows discovered packages, blocked packages, and other plugin-catalogue entries from the live runtime view. |
+| Open Location | Open the selected plugin package location in File Explorer. |
+| Support | Open the selected plugin's support link when the manifest exposes one. |
+| Source | Open the selected plugin's source link when the manifest exposes one. |
+| Remove Installed Copy | Remove a plugin package that was installed into host-managed local storage. Bundled plugins cannot be removed from here. |
+
+The plugin details area also shows discovery state, execution mode, install kind, manifest path, package root, and any compatibility or packaging diagnostic surfaced by the runtime catalogue.
 
 ## Shortcuts
 
@@ -37,7 +116,7 @@ If a shortcut conflicts with another application's hotkey, the registration may 
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| Check for Updates | Boolean | `true` | Periodically check whether a newer version of FluidBars is available. |
+| Check for Updates | Boolean | `true` | Enable automatic release checks. The same card also shows the current version, last check result, and manual **Check now** action. |
 | Configuration Backup Count | Number | `3` | Number of automatic profile backups to retain. Range: 0–50. FluidBars creates a timestamped backup before every save. Older backups beyond this count are automatically deleted. See [Profiles, Backup, Import, and Export](Profiles-Backup-Import-and-Export). |
 | Plugin Search Paths | Multi-line text | *(empty)* | Additional directories where FluidBars should look for plugins, one path per line. See [Custom Plugin Search Paths](Custom-Plugin-Search-Paths). |
 

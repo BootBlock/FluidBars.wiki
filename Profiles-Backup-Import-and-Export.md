@@ -1,6 +1,6 @@
 # Profiles, Backup, Import, and Export
 
-FluidBars uses a profile-based configuration system. A profile contains all your bars, their panels, appearance settings, and command bindings. FluidBars automatically saves and backs up your profile, and supports bar-level import and export for sharing and recovery.
+FluidBars uses a host-managed configuration document that can contain multiple saved profiles. Each saved profile contains bars, panel settings, appearance defaults, commands, and diagnostics settings. The Settings window lets you create, duplicate, rename, delete, and activate these saved profiles without editing JSON by hand.
 
 ## What a Profile Contains
 
@@ -14,27 +14,35 @@ A profile is a single JSON document that stores:
 
 ## Storage Location
 
-Profiles are stored locally at:
+The active host configuration document is stored locally at:
 
 ```
 %LOCALAPPDATA%\FluidBars\Profiles\{profileId}.json
 ```
 
-The default profile has the ID `default.profile`. Each profile is a single JSON file.
+The default host configuration file uses the ID `default.profile`.
+
+Inside that JSON document, FluidBars stores:
+
+- The manually selected active-profile ID.
+- The list of saved profiles available in the session.
+- Each saved profile's bars, commands, appearance defaults, and diagnostics settings.
+
+This means the Profiles section in Settings manages saved layouts inside the current configuration document, not a folder of one-file-per-layout entries.
 
 ### Backup Location
 
-Automatic backups are stored alongside the profiles:
+Automatic backups are stored alongside the host configuration document:
 
 ```
 %LOCALAPPDATA%\FluidBars\Profiles\Backups\{profileId}\{timestamp}.json
 ```
 
-Each backup is a timestamped copy of the profile file as it existed just before a save operation.
+Each backup is a timestamped copy of the host configuration document as it existed just before a save operation.
 
 ## Automatic Backups
 
-FluidBars automatically creates a backup every time the profile is saved (which happens on every auto-save in the Bar Manager). The process is:
+FluidBars automatically creates a backup every time the configuration document is saved, including Bar Manager saves and Settings-driven profile changes. The process is:
 
 1. Before writing the new configuration, the current file is copied to the Backups directory with a timestamp.
 2. The new configuration is written atomically (via a temporary file and rename) to prevent corruption.
@@ -46,7 +54,19 @@ The number of retained backups is configured in [Settings](Settings-Reference) �
 
 ### Automatic Recovery
 
-If the main profile file fails to load (e.g. due to corruption), FluidBars automatically iterates through the backup files from newest to oldest and restores the first valid one. The restored backup is written back as the primary profile file, so the recovery is transparent.
+If the main configuration file fails to load, FluidBars automatically iterates through the backup files from newest to oldest and restores the first valid one. The restored backup is written back as the primary configuration file, so the recovery is transparent.
+
+## Managing Saved Profiles
+
+Use [Settings Reference](Settings-Reference) → **Profiles** to:
+
+1. Create a new blank saved profile.
+2. Duplicate an existing saved profile.
+3. Rename a saved profile.
+4. Delete a saved profile.
+5. Activate a saved profile as the manual default layout.
+
+Automatic layout rules in Settings → **Automation** can temporarily switch the effective runtime profile without overwriting that manual default selection.
 
 ## Import and Export
 
@@ -74,7 +94,7 @@ You can also duplicate a bar (or an individual panel) directly within the Bar Ma
 
 ## Good Practices
 
-- **Keep one simple fallback profile** — Have a minimal bar configuration that always works, so you have something to fall back to if an experiment goes wrong.
+- **Keep one simple fallback saved profile** — Have a minimal layout that always works, so you have something to fall back to if an experiment goes wrong.
 - **Export milestone layouts** — When your bar setup reaches a state you like, export the bars individually. This gives you explicit recovery points beyond the automatic backup rotation.
 - **Use descriptive names** — Give bars meaningful display names so exported files and imported bars are easy to identify.
 - **Check backup count** — If you make frequent changes, consider increasing the backup count in Settings so you have more recovery points available.
