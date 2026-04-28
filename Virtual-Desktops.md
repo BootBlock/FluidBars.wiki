@@ -20,6 +20,7 @@ The panel displays a compact indicator such as "Desktop 2 / 4" showing which vir
 | Setting | Type | Default | Description |
 |---|---|---|---|
 | **Show total count** | Boolean | On | Display the total number of virtual desktops alongside the current desktop number. When off, only the current desktop identifier is shown. |
+| **Label template** | Text | `$name` | Template used for the panel label when **Show Label** is enabled in the panel presentation overrides. Supported tokens include `$name`, `$index`, `$total`, `$index0`, `$status`, and `$availability`. |
 
 ## Common Uses
 
@@ -31,6 +32,7 @@ The panel displays a compact indicator such as "Desktop 2 / 4" showing which vir
 ## Tips
 
 - Name your virtual desktops in Windows (right-click the desktop thumbnail in Task View) to make the flyout list more meaningful. Names like "Dev", "Comms", "Research" are much easier to navigate than "Desktop 1", "Desktop 2", "Desktop 3".
+- Use the label template for compact context, such as `$index/$total` for a numeric counter or `$name` for the active desktop name.
 - This plugin uses the Windows virtual desktop API for switching, so desktop changes happen instantly.
 - The total count includes all open virtual desktops. If you see an unexpectedly high count, check Task View — you may have desktops you forgot to close.
 - Virtual Desktops is one of the most compact plugins. It works well even in narrow bars or alongside many other plugins.
