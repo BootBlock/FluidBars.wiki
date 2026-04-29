@@ -11,6 +11,8 @@ LLM Chat is a first-party FluidBars plugin that combines shared provider account
 - Copied or linked draft attachments
 - A detached transcript workspace for longer history
 
+The current release stores prompt entries locally. Live provider endpoint submission is planned for a future release.
+
 ## Setup
 
 1. Open Settings and go to the LLM section.
@@ -21,6 +23,8 @@ LLM Chat is a first-party FluidBars plugin that combines shared provider account
 
 ## Provider Notes
 
+- LM Studio is available as a local provider. Start LM Studio's local server, use the default endpoint `http://127.0.0.1:1234` or the explicit `/v1` endpoint, and refresh models to load `/v1/models` suggestions. No API key is required for the local server path.
+- Ollama is available as a local provider and refreshes models from its `/api/tags` endpoint.
 - Gemini OAuth uses the shared Google desktop registration used by Google-enabled FluidBars features.
 - Azure OpenAI OAuth uses the built-in Microsoft Entra device-code flow exposed through Settings.
 
@@ -45,7 +49,7 @@ Common locations include:
 
 ## Current Limitation
 
-The current shipped panel focuses on account configuration, local workspace state, attachments, and transcript handling. Live provider prompt submission from the panel surface is not yet the main delivered focus of the current build.
+The current shipped panel focuses on account configuration, local workspace state, attachments, and transcript handling. The flyout and detached workspace save prompts locally; they do not send prompts to provider chat-completion endpoints yet.
 
 ## Related Pages
 

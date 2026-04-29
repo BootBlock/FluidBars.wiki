@@ -2,6 +2,8 @@
 
 LLM Chat provides a local conversation workspace backed by shared LLM provider accounts. It supports multi-model selection, local conversation history and transcripts, file attachments, scheduled prompts, and host-provided tool actions — all accessible from a compact panel, a resizable flyout, or a detached tool window.
 
+The current release saves prompts into the local workspace. It does not send prompts to live provider chat-completion endpoints yet.
+
 ## At A Glance
 
 | Detail | Value |
@@ -20,7 +22,7 @@ The panel displays a compact robot icon badge (🤖). All interaction happens in
 
 The flyout is organised into collapsible sections, each of which remembers its expanded or collapsed state:
 
-1. **Draft** — A multi-line text box for composing prompts. Press **Ctrl+Enter** or click **Send** to submit. A clear button resets the draft. A sending indicator appears while the request is in progress.
+1. **Draft** — A multi-line text box for composing prompts. Press **Ctrl+Enter** or click **Save prompt** to save the draft into the selected local conversation. A clear button resets the draft. A saving indicator appears while the workspace write is in progress.
 
 2. **Conversation** — Shows the last assistant response (headline and body), a preview of your current draft, and a workspace summary. An **Open workspace** button launches the full detached conversation window.
 
@@ -55,19 +57,21 @@ Draft text, section collapse states, and conversation selection are all automati
 
 ## Common Uses
 
-- **Quick desktop AI assistant** — Keep an LLM conversation accessible from the bar without opening a browser. Compose a prompt, send it, and read the response in the flyout — all without leaving your current workflow.
-- **Scheduled background prompts** — Set up recurring prompts to generate summaries, check-ins, or reminders at regular intervals. The background scheduler runs even when the flyout is closed, and results appear in the conversation transcript.
+- **Prompt staging workspace** — Keep LLM-ready prompts and conversation context accessible from the bar without opening a separate note-taking surface. Compose a prompt, save it to the local conversation, and continue refining it in the flyout or detached workspace.
+- **Scheduled background notes** — Set up recurring prompt entries for summaries, check-ins, or reminders at regular intervals. The background scheduler runs even when the flyout is closed, and entries appear in the conversation transcript.
 - **Multi-model comparison** — Switch between different models (or different providers) using the account and model selectors to compare responses. Each conversation retains its full transcript.
 - **Attachment-aware conversations** — Attach files to your prompts for context-rich interactions. Choose to copy files into the workspace for portability or link them from their original location.
-- **Tool-augmented responses** — When host actions are available, the LLM can invoke FluidBars-provided tools (with your approval) to perform actions or retrieve information, extending the conversation beyond pure text.
+- **Approved host actions** — When host actions are available, you can approve and run FluidBars-provided tools from the panel, with results logged back into the local transcript.
 - **Dedicated workspace** — For longer, multi-turn conversations, open the detached workspace window. It provides a full conversation list, transcript view, and management controls that go beyond what the flyout offers.
 
 ## Tips
 
 - Draft text is auto-saved with a short debounce delay (400 ms), so your in-progress prompt is never lost if the flyout closes or the bar restarts.
+- **Save prompt** writes the current draft to the selected local conversation. Live provider responses are planned for a future release.
 - The flyout enforces a minimum size of 420×360 pixels and supports horizontal resizing, making it comfortable for longer prompts and responses.
 - If you have multiple LLM provider accounts configured, the plugin auto-resolves to the first enabled account when none is explicitly selected. You can override this at any time.
-- Model discovery is asynchronous — when you select an account, the model catalogue is fetched in the background and a progress indicator appears until it completes.
+- Model discovery is asynchronous. Cached catalogues come from Settings, and local Ollama or LM Studio accounts can also refresh live model suggestions from the panel model picker while their local servers are running.
+- LM Studio accounts use the OpenAI-compatible local server, default to `http://127.0.0.1:1234`, and do not require a stored API key.
 - Scheduled prompts track their next due time in UTC. If a prompt is past due when the background scheduler ticks (every 30 seconds by default), it fires immediately.
 - The two-tier tool approval model (account-wide vs. panel-origin) gives you granular control over what the LLM can do. Account-wide approval is more convenient; panel-origin approval is more restrictive.
 - Conversation data is stored locally under `%LOCALAPPDATA%\FluidBars`. See [LLM Chat Setup and Storage](LLM-Chat-Setup-and-Storage) and [Data Storage, Privacy, and Security](Data-Storage-Privacy-and-Security) for full details on data location and privacy.
