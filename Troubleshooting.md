@@ -44,6 +44,25 @@ This page covers common FluidBars issues and how to resolve them.
 | Configuration seems corrupted | FluidBars automatically falls back to the most recent valid backup if the main profile file fails to load. If all backups are also corrupted, you can import a previously exported bar to rebuild your setup. See [Profiles, Backup, Import, and Export](Profiles-Backup-Import-and-Export). |
 | Imported bar has wrong IDs | IDs are automatically de-duplicated on import. If you see unexpected behaviour after importing, check the imported bar's settings in the Bar Manager. |
 
+## Startup Failure On Launch
+
+If FluidBars opens a startup failure window instead of your bar layout, read the **startup phase** and the **startup log** path shown in the window before changing files. That information tells you whether the failure came from configuration loading, plug-in discovery, or another launch phase.
+
+| Symptom | Check |
+|---|---|
+| The startup window says the plug-in catalogue or plug-in loader failed | Close FluidBars and inspect `%LOCALAPPDATA%\FluidBars\startup.log`. If the message mentions `Reflection-based serialization has been disabled`, the build on disk is out of sync with the packaged plug-in metadata reader. Rebuild or reinstall FluidBars so the executable and packaged `plugins\` folder come from the same build. |
+| Launch fails after you installed or updated a plug-in | Temporarily move the newest folder out of `%LOCALAPPDATA%\FluidBars\Plugins\InstalledPackages\` and relaunch. If you use [Custom Plugin Search Paths](Custom-Plugin-Search-Paths), also remove any recently added path until launch succeeds. |
+| The startup window says configuration could not be loaded | Restore the newest valid backup from `%LOCALAPPDATA%\FluidBars\Profiles\Backups\{profileId}\` over the active profile file, or rename the active profile file in `%LOCALAPPDATA%\FluidBars\Profiles\` and relaunch to create a fresh starter layout. |
+| You are not sure what to send with a bug report | Include the full `%LOCALAPPDATA%\FluidBars\startup.log` file, the exact startup phase shown in the failure window, and whether the issue started after a rebuild, reinstall, or plug-in change. |
+
+### Launch Recovery Checklist
+
+1. Close FluidBars fully.
+2. Open `%LOCALAPPDATA%\FluidBars\startup.log` and note the first failing startup phase.
+3. If the failing phase is **initialise plugin loader**, rebuild or reinstall FluidBars first, then remove newly installed plug-ins from `%LOCALAPPDATA%\FluidBars\Plugins\InstalledPackages\` if needed.
+4. If the failing phase is **load configuration**, restore the newest valid JSON backup or rename the active profile file to force a clean layout.
+5. Relaunch FluidBars only after finishing the change you picked, so you can tell which recovery step actually fixed the problem.
+
 ## Auto-Hide Issues
 
 | Symptom | Check |

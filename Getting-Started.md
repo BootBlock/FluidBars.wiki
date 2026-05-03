@@ -23,7 +23,7 @@ These plugins work well as a starting set and give you a good feel for how bars 
 | Plugin | Why |
 |---|---|
 | [Clock](Clock) | Always-useful time display with customisable formats. |
-| [Calendar and Date](Calendar-and-Date) | Date display with a calendar flyout. |
+| [Calendar and Date](Calendar-and-Date) | Current date, month-grid calendar flyout, and an optional Agenda panel for upcoming events. |
 | [Quick Launch](Quick-Launch) | Pin shortcuts to apps, files, folders, or URLs. |
 | [Media Controls](Media-Controls) | Play/pause, skip, and track info for the current media session. |
 | [Network Status](Network-Status) | Connection type and status at a glance. |

@@ -12,6 +12,7 @@
 ## customise
 
 - [Bar Manager](Bar-Manager)
+- [Popouts](Popouts)
 - [Docking, Floating, and Auto-Hide](Docking-Floating-and-Auto-Hide)
 - [Appearance, Themes, and Backgrounds](Appearance-Themes-and-Backgrounds)
 - [Panels, Layout, and Alignment](Panels-Layout-and-Alignment)
@@ -29,16 +30,20 @@
 - [Focus Timer](Focus-Timer)
 - [Countdown Timer](Countdown-Timer)
 - [Stopwatch](Stopwatch)
+- [Time Tracking](Time-Tracking)
 - [Notes](Notes)
 - [Tasks](Tasks)
 - [Clipboard History](Clipboard-History)
 - [RSS Feeds](RSS-Feeds)
 - [Gmail](Gmail)
+- [Microsoft 365 Mail](Microsoft-365-Mail)
+- [Work Communication Status](Work-Communication-Status)
 - [GitHub Notifications](GitHub-Notifications)
 - [Currency Exchange](Currency-Exchange)
 
 ### Launch, Automation, and AI
 
+- [Marketplace](Marketplace)
 - [Quick Launch](Quick-Launch)
 - [Launcher](Launcher)
 - [Custom Command Runner](Custom-Command-Runner)
@@ -56,12 +61,17 @@
 - [Idle Inhibitor](Idle-Inhibitor)
 - [Mic/Camera Controls](Mic-Camera-Controls)
 - [Bluetooth](Bluetooth)
+- [Peripheral Hub](Peripheral-Hub)
 
 ### Network, Cloud, and Services
 
 - [Network Status](Network-Status)
 - [Network Bandwidth](Network-Bandwidth)
 - [Cloud Storage Quota](Cloud-Storage-Quota)
+- [Home Assistant](Panel-Home-Assistant)
+- [3D Printer](Panel-3D-Printer)
+- [Backup / Sync Health](Backup-Sync-Health)
+- [Container Runtime](Container-Runtime)
 - [Weather](Weather)
 - [Stock Ticker](Stock-Ticker)
 - [UK Grid](UK-Grid)
@@ -71,13 +81,15 @@
 - [Battery and Power](Battery-and-Power)
 - [System Monitor](System-Monitor)
 - [GPU Monitor](GPU-Monitor)
-- [Temperature](Temperature)
+- [Hardware Info](Hardware-Info)
 - [Disk Activity](Disk-Activity)
 - [Process Monitor](Process-Monitor)
 - [Privacy Indicators](Privacy-Indicators)
 - [Security Posture](Security-Posture)
 - [Windows Update Status](Windows-Update-Status)
+- [App / Package Updates](App-Package-Updates)
 - [Focused Window](Focused-Window)
+- [Cursor Boundary](Cursor-Boundary)
 - [Running Apps](Running-Apps)
 - [Virtual Desktops](Virtual-Desktops)
 - [Display Info](Display-Info)

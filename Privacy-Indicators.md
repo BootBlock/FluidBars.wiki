@@ -1,6 +1,6 @@
 # Privacy Indicators
 
-Privacy Indicators displays always-visible, colour-coded indicators for camera, microphone, screen capture, and location service usage. When any capability is active, the indicator lights up at full opacity and the flyout lists exactly which applications are using it.
+Privacy Indicators displays always-visible, colour-coded indicators for camera, microphone, screen capture, and location service usage. It also surfaces the current Windows Do Not Disturb state when available. When any capability is active, the indicator lights up at full opacity and the flyout lists exactly which applications are using it.
 
 ## At A Glance
 
@@ -8,7 +8,7 @@ Privacy Indicators displays always-visible, colour-coded indicators for camera, 
 |---|---|
 | Category | Privacy & Security |
 | Panel size | Compact (up to four indicator icons) |
-| Flyout | Per-capability active/inactive status with per-app details |
+| Flyout | Per-capability active/inactive status with per-app details and Do Not Disturb state |
 | Works well with | [Mic/Camera Controls](Mic-Camera-Controls), [Security Posture](Security-Posture), [Focused Window](Focused-Window) |
 
 ## What It Shows
@@ -22,6 +22,8 @@ The panel shows up to four capability icons, each colour-coded:
 | Screen Capture | Yellow | 🖥 |
 | Location | Blue | 📍 |
 
+It can also show a quiet-hours icon when Windows reports Do Not Disturb status support.
+
 ### Display Modes
 
 - **Show All Indicators** (default) — All enabled indicators are always visible. Active capabilities appear at full opacity; inactive ones appear at reduced opacity (25%). This gives you a persistent visual baseline so you can spot changes at a glance.
@@ -33,6 +35,7 @@ The flyout lists each enabled capability with its current state:
 
 - **Status** — "Not in use" or "In use (N)" where N is the number of active apps.
 - **Per-app list** — When a capability is active, the flyout shows the name of each application currently accessing it.
+- **Do Not Disturb state** — Shows whether Windows Do Not Disturb is enabled, disabled, or unavailable on the current OS build.
 
 ## Settings
 
@@ -42,6 +45,7 @@ The flyout lists each enabled capability with its current state:
 | Show Microphone | Boolean | `true` | Include the microphone indicator. |
 | Show Screen Capture | Boolean | `true` | Include the screen capture indicator. |
 | Show Location | Boolean | `true` | Include the location services indicator. |
+| Show Do Not Disturb State | Boolean | `true` | Show the current Windows Do Not Disturb state when supported. |
 | Refresh Interval (seconds) | Number | `2` | How often to poll capability status. Range: 1–30 seconds. |
 | Show All Indicators | Boolean | `true` | When enabled, all indicators are always visible at reduced opacity for inactive capabilities. When disabled, only active indicators are shown. |
 
@@ -51,6 +55,7 @@ The flyout lists each enabled capability with its current state:
 - **Screen-sharing visibility** — The screen capture indicator turns on when any application is capturing the screen, including meeting apps, streaming software, or remote desktop tools. This helps you avoid accidentally sharing your screen after a presentation ends.
 - **Unexpected access detection** — If a camera or microphone indicator lights up when you are not expecting it, open the flyout to see which application is responsible. This provides a lightweight privacy audit without opening Windows privacy settings.
 - **Location-aware work** — The location indicator shows when apps are using location services. This is useful if you prefer to limit location access and want visibility when an app requests it.
+- **Focus-session confidence** — Keep Do Not Disturb state visible so you can quickly confirm whether Windows quiet mode is active before calls, recording sessions, or focused work.
 - **Control cluster** — Pair with [Mic/Camera Controls](Mic-Camera-Controls) so you have both visibility (which apps are using the camera/mic) and control (mute/unmute) in the same region of the bar.
 
 ## Tips
@@ -60,6 +65,7 @@ The flyout lists each enabled capability with its current state:
 - If you only care about camera and microphone privacy (the most common concern), disable **Show Screen Capture** and **Show Location** to reduce visual clutter.
 - The **Show All Indicators** mode is recommended because it gives you a stable visual reference — when an indicator suddenly brightens, you notice the change. In active-only mode, indicators pop in and out, which can be either more or less noticeable depending on your preference.
 - The flyout avoids rebuilding while it is open to prevent accidental dismissal during a timer tick. If you want to see updated per-app details, close and reopen the flyout.
+- On some Windows versions, Do Not Disturb state values may not be exposed through the same registry paths; in that case the panel shows the state as unavailable.
 
 ## Related Pages
 

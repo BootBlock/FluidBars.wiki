@@ -1,0 +1,149 @@
+# 3D Printer Panel
+
+The 3D Printer panel is a built-in panel for monitoring printer profiles from the bar. It includes rich Bar Manager configuration, backend-neutral compact templates and chips, configurable flyout sections, bounded trend history, flyout-visible camera media, live Klipper/Moonraker, OctoPrint, RepRapFirmware/Duet, local-first PrusaLink, and read-only Bambu Lab LAN status backends, protected API-key/password/bearer-token/access-code references, and explicit opt-in discovery/cloud configuration.
+
+Live backend connections are created lazily only for the selected profile used by an active panel or for an explicit profile test. Discovery runs only when it is enabled in settings and the Discover action is pressed. Adding profiles, opening the plugin catalogue, or listing backend metadata does not probe all configured printers.
+
+## Supported Backend Families
+
+The settings surface currently exposes backend metadata for:
+
+- Klipper / Moonraker: live status, progress, temperature, event, camera descriptor, and gated command descriptors
+- OctoPrint: live polling status, job/progress/state, connection status, tool/bed/chamber temperatures, last error, webcam descriptors, protected API-key references, and gated pause/cancel/temperature/fan command descriptors
+- Bambu Lab LAN: read-only LAN MQTT status, job/progress/state, nozzle/bed/chamber temperatures, speed/fan/layer fields, AMS/material fields where reported, protected LAN access-code references, and no write commands yet
+- RepRapFirmware / Duet: live `rr_model` object-model polling, job/progress/state, tool/bed temperatures, fan/speed/layer/height fields where reported, message fields, protected machine-password session support, and confirmation-gated mapped G-code commands
+- PrusaLink / Prusa Connect: live local PrusaLink v1 status polling, job/progress/state, nozzle/bed temperatures, speed/fan/camera metadata where reported, protected local credential support, confirmation-gated job commands, and explicit Prusa Connect cloud metadata without background account discovery
+
+Klipper / Moonraker, OctoPrint, Bambu Lab LAN, RepRapFirmware / Duet, and local PrusaLink have live adapters. Prusa Connect cloud account support is intentionally explicit metadata only; use a local PrusaLink endpoint for live status.
+
+## Klipper / Moonraker Setup
+
+1. Make sure Moonraker is reachable on your LAN, commonly at `http://printer-host:7125/`.
+2. Open Bar Manager.
+3. Add or select a 3D Printer panel.
+4. Open the panel settings.
+5. In Connection Profiles, add a profile and choose Klipper / Moonraker.
+6. Enter the Moonraker base endpoint.
+7. Select the new profile for the panel.
+
+The compact panel and flyout will show live job state, progress, remaining time estimates where enough data exists, hotend/bed temperatures, fan/speed/flow data when reported by Klipper objects, recent status messages, and diagnostics.
+
+Moonraker authentication is intentionally limited: live connections support trusted LAN endpoints without panel-stored secret values.
+
+## OctoPrint Setup
+
+1. Make sure OctoPrint is reachable on your LAN, commonly at `http://octopi.local/`.
+2. In OctoPrint, create or copy an API key from the user or application key settings.
+3. Open Bar Manager and select a 3D Printer panel.
+4. In Connection Profiles, add a profile and choose OctoPrint.
+5. Enter the OctoPrint base endpoint.
+6. Set Authentication to `apiKey`, paste the API key into the Credential box, and choose Save Credential.
+7. Select the new profile for the panel and use Test to verify the endpoint and API-key permissions.
+
+The API key is stored outside the panel JSON as a current-user protected FluidBars secret reference. The panel settings document stores only the reference purpose and identifier. OctoPrint requests use the `X-Api-Key` header.
+
+OctoPrint status uses adaptive polling. It reads connection, job, printer, last-error, and settings/webcam API endpoints to populate normalized panel fields. Push updates are not enabled yet because a robust app-key/session flow remains future work.
+
+## Bambu Lab LAN Setup
+
+1. Enable LAN Only mode on the printer. On current Bambu firmware this exposes a LAN access code on the printer screen, and some models also expose a LAN liveview toggle.
+2. Find the printer IP address and serial/device ID. The serial/device ID is used in the MQTT topic path.
+3. Open Bar Manager and select a 3D Printer panel.
+4. In Connection Profiles, add a profile and choose Bambu Lab LAN.
+5. Enter the local MQTT endpoint with the serial/device ID in the path, for example `mqtts://192.168.1.50:8883/01P00ABC1234567`. The adapter also accepts `mqtt://printer.local:8883/?deviceId=01P00ABC1234567` for networks where a host name is more convenient.
+6. Set Authentication to `accessCode`, paste the LAN access code into the Credential box, and choose Save Credential.
+7. Leave Allow Self-Signed TLS enabled if the printer uses its local certificate, then use Test to verify the endpoint and access code.
+
+Bambu LAN status uses local MQTT topics `device/{serial}/report` and `device/{serial}/request` with username `bblp` and the saved LAN access code. FluidBars requests a status snapshot when the profile starts, then prefers report events and uses conservative fallback polling so it does not spam `pushall` requests.
+
+The Bambu adapter is intentionally read-only. Pause, resume, stop, temperature, fan, print-start, and other modifying commands are not exposed until command behavior is fixture-backed and validated across firmware variants. Camera/liveview is also not exposed yet because Bambu LAN camera behavior differs by model and is not a normal authenticated image URL.
+
+## RepRapFirmware / Duet Setup
+
+1. Make sure the Duet/RepRapFirmware HTTP interface is reachable on your LAN, commonly at `http://duet.local/`.
+2. Open Bar Manager and select a 3D Printer panel.
+3. In Connection Profiles, add a profile and choose RepRapFirmware / Duet.
+4. Enter the Duet base endpoint.
+5. If the controller uses a machine password, set Authentication to `basic` or `digest`, paste the machine password into the Credential box, and choose Save Credential. FluidBars stores the password as a protected `password` reference and uses a `rr_connect` session before reading `rr_model`.
+6. Use Test to verify the endpoint and password, then select the profile for the panel.
+
+The adapter polls the RepRapFirmware object model through `rr_model` and normalizes status, job progress, remaining time, tool and bed temperatures, speed/fan fields, layer/height data where available, messages, and camera descriptors when the object model reports them.
+
+Write actions are mapped to bounded RepRapFirmware G-code commands only. Pause/resume uses `M25`/`M24`, cancel uses `M0`, temperature set uses bounded `M104`/`M140`, fan set uses bounded `M106`/`M107`, and emergency stop uses `M112`. New panels keep commands disabled by default, and destructive or heater/fan actions remain confirmation-gated.
+
+## PrusaLink / Prusa Connect Setup
+
+1. Make sure the local PrusaLink service is reachable on your LAN, commonly at `http://prusa.local/` or the printer IP address.
+2. Open Bar Manager and select a 3D Printer panel.
+3. In Connection Profiles, add a profile and choose PrusaLink / Prusa Connect.
+4. Enter the local PrusaLink base endpoint.
+5. If your PrusaLink instance requires authentication, set Authentication to `digest`, paste the local password into the Credential box, and choose Save Credential. API-key and basic modes are also represented for firmware/API variants that expose them.
+6. Use Test to verify the local endpoint, then select the profile for the panel.
+
+The local adapter polls PrusaLink `/api/v1/status`, supplements it with `/api/v1/job` and `/api/version` when available, and normalizes job progress, remaining time, nozzle/bed temperatures, speed/fan fields, camera identifiers, and Prusa Connect status metadata reported by the local API.
+
+Prusa Connect cloud account behavior is explicit and user-configured only. Selecting a Prusa Connect endpoint or bearer-token/cloud-account profile records metadata and shows a clear guidance snapshot, but FluidBars does not discover cloud accounts in the background and does not poll cloud printer status.
+
+PrusaLink write actions are limited to fixture-backed local job commands. Pause/resume maps to the local job pause/resume endpoints and cancel maps to the local job delete endpoint. Commands stay disabled by default and cancel remains confirmation-gated.
+
+## Configure A Profile
+
+1. Open Bar Manager.
+2. Add a 3D Printer panel.
+3. Open the panel settings.
+4. Use Connection Profiles to add a printer profile.
+5. Choose the backend family and enter the endpoint URL.
+6. For Klipper / Moonraker, OctoPrint, Bambu Lab LAN, RepRapFirmware / Duet, or local PrusaLink, select the profile to let the active panel connect lazily and show live status.
+
+The profile editor stores endpoint, authentication kind, secret reference metadata, self-signed TLS preference, discovery metadata, and the selected profile ID in the panel settings document. Secret values themselves are stored separately when supported by the selected backend.
+
+## Layout Settings
+
+The rich settings workspace includes cards for:
+
+- Connection profiles
+- Live preview
+- Panel layout templates and chips
+- Flyout sections
+- Telemetry field browser
+- Commands and confirmation rules
+- Camera, history, and refresh settings
+- Diagnostics
+
+These settings are saved with the panel. Compact templates and chips render against normalized telemetry so future backends can feed the same UI without backend-specific panel templates.
+
+The Panel Layout card supports token-validated state templates, a visual field browser for inserting telemetry tokens, custom status icons, status colors, and compact chip settings. Each chip can set its field, label, priority, visibility, optional unit override, optional color override, and hide-when-stale behavior.
+
+The Flyout Layout card supports section add, remove, reorder, title, visibility, default collapsed state, field add/remove/reorder, and per-field trend toggles. Collapsed state is persisted so the flyout restores the user's last-known section state.
+
+## Camera And Trends
+
+Camera settings include enablement, preferred stream ID, preferred still-image ID, maximum frame rate guidance while the flyout is open, still-image fallback, and pause-when-hidden behavior.
+
+The panel does not initialize camera image surfaces while the flyout is hidden. When the flyout opens, the camera section selects the preferred stream descriptor or a still-image fallback reported by the backend. When the flyout closes, the surface is cleared again if pause-when-hidden is enabled. Authenticated camera descriptors are shown as unavailable for image rendering rather than opening a stream without the required headers.
+
+Trend history uses bounded in-memory buffers for opted-in telemetry fields. Enable history globally, set the maximum points per field, and toggle trends per flyout field from the Flyout Layout card. Trend buffers are not persisted across app restarts.
+
+## Discovery
+
+mDNS/Bonjour discovery is optional and never runs automatically. To use it:
+
+1. Open the 3D Printer panel settings.
+2. Select or add a connection profile.
+3. Enable the discovery action.
+4. Set the discovery source to mDNS/Bonjour and choose a timeout.
+5. Press Discover.
+
+Discovery results depend on printers advertising supported local services and the local network allowing multicast DNS traffic. Manual endpoint entry remains the most predictable setup path.
+
+## Current Limitations
+
+- No printer discovery is performed automatically; mDNS discovery is explicit and opt-in.
+- Prusa Connect cloud account support is explicit metadata only; live Prusa monitoring is local-first through PrusaLink.
+- Bambu Lab LAN commands and camera/liveview are not exposed yet.
+- Authenticated camera streams are listed but not opened as image surfaces because the current WinUI image surface cannot attach per-printer authentication headers.
+- New panels keep write commands disabled by default. Pause/resume appears only when the backend reports support, the command is enabled in settings, and a job is printing or paused. Cancel, temperature, fan, and emergency-stop style actions remain confirmation-gated by descriptor and are not surfaced as one-click actions.
+
+## Privacy And Safety
+
+Printer endpoints and profile metadata are stored in the panel settings document. OctoPrint API keys, RepRapFirmware/PrusaLink passwords, Prusa Connect bearer tokens, and Bambu LAN access codes are stored outside panel JSON as DPAPI/current-user protected secret files. Secret values are not logged or included in validation errors. Self-signed TLS allowance is scoped to the configured profile. Destructive or printer-altering command descriptors require confirmation tokens before a backend will execute them.
