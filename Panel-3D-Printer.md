@@ -1,6 +1,6 @@
 # 3D Printer Panel
 
-The 3D Printer panel is a built-in panel for monitoring printer profiles from the bar. It includes rich Bar Manager configuration, backend-neutral compact templates and chips, configurable flyout sections, bounded trend history, flyout-visible camera media, live Klipper/Moonraker, OctoPrint, RepRapFirmware/Duet, local-first PrusaLink, and read-only Bambu Lab LAN status backends, protected API-key/password/bearer-token/access-code references, and explicit opt-in discovery/cloud configuration.
+The 3D Printer panel is a built-in panel for monitoring printer profiles from the bar. It includes rich Bar Manager configuration, backend-neutral compact templates and chips, configurable flyout sections, bounded trend history, flyout-visible camera media, live Klipper/Moonraker, OctoPrint, RepRapFirmware/Duet, local-first PrusaLink, and read-only Bambu Lab LAN status and chamber-camera backends, protected API-key/password/bearer-token/access-code references, and explicit opt-in discovery/cloud configuration.
 
 Live backend connections are created lazily only for the selected profile used by an active panel or for an explicit profile test. Discovery runs only when it is enabled in settings and the Discover action is pressed. Adding profiles, opening the plugin catalogue, or listing backend metadata does not probe all configured printers.
 
@@ -16,7 +16,7 @@ The settings surface currently exposes backend metadata for:
 
 - Klipper / Moonraker: live status, progress, temperature, event, camera descriptor, and gated command descriptors
 - OctoPrint: live polling status, job/progress/state, connection status, tool/bed/chamber temperatures, last error, webcam descriptors, protected API-key references, and gated pause/cancel/temperature/fan command descriptors
-- Bambu Lab LAN: read-only LAN MQTT status, job/progress/state, nozzle/bed/chamber temperatures, speed/fan/layer fields, AMS/material fields where reported, protected LAN access-code references, and no write commands yet
+- Bambu Lab LAN: read-only LAN MQTT status, job/progress/state, nozzle/bed/chamber temperatures, speed/fan/layer fields, AMS/material fields where reported, protected LAN access-code references, local chamber-camera JPEG frames when the printer advertises `ipcam`, and no write commands yet
 - RepRapFirmware / Duet: live `rr_model` object-model polling, job/progress/state, tool/bed temperatures, fan/speed/layer/height fields where reported, message fields, protected machine-password session support, and confirmation-gated mapped G-code commands
 - PrusaLink / Prusa Connect: live local PrusaLink v1 status polling, job/progress/state, nozzle/bed temperatures, speed/fan/camera metadata where reported, protected local credential support, confirmation-gated job commands, and explicit Prusa Connect cloud metadata without background account discovery
 
@@ -52,26 +52,30 @@ OctoPrint status uses adaptive polling. It reads connection, job, printer, last-
 
 ## Bambu Lab LAN Setup
 
-1. Enable LAN mode or LAN Only mode on the printer and keep the printer awake while testing. On current Bambu firmware this exposes a LAN access code on the printer screen, and some models also expose a LAN liveview toggle.
+1. Enable LAN mode or LAN Only mode on the printer and keep the printer awake while testing. On current Bambu firmware this exposes a LAN access code on the printer screen, and some models also expose a LAN liveview or camera toggle.
 2. Confirm the FluidBars PC can reach the printer IP address on the local network and that TCP port 8883 is not blocked by a router, VLAN, guest-Wi-Fi isolation, or a local firewall rule.
 3. Copy the printer LAN access code from the printer screen. Do not use the Bambu account password, printer PIN, or cloud token.
 4. Find the printer IP address and serial/device ID. The serial/device ID is used in the MQTT topic path and must be copied exactly; it is not the printer display name.
 5. Open Bar Manager and select a 3D Printer panel.
 6. In Connection Profiles, add a profile and choose Bambu Lab LAN.
 7. Enter the local MQTT endpoint with the serial/device ID in the path, for example `mqtts://192.168.1.50:8883/01P00ABC1234567`. The adapter also accepts `mqtts://printer.local:8883/?deviceId=01P00ABC1234567` for networks where a host name is more convenient.
-8. Set Authentication to `accessCode`, paste the LAN access code into the Credential box, and choose Save Credential.
-9. Leave Allow Self-Signed TLS enabled for the printer's local certificate unless you have deliberately installed a trusted certificate path.
-10. Use Test to verify the endpoint, TLS setting, serial/device ID, and access code before selecting the profile for the active panel.
+8. FluidBars uses the serial/device ID as the TLS server name/SNI while connecting to the endpoint host or IP address. The ID in the endpoint path or `deviceId` query must match the printer certificate name exactly.
+9. Set Authentication to `accessCode`, paste the LAN access code into the Credential box, and choose Save Credential.
+10. Leave Allow Self-Signed TLS enabled for the printer's local certificate unless you have deliberately installed a trusted certificate path.
+11. Use Test to verify the endpoint, TLS setting, serial/device ID, and access code before selecting the profile for the active panel.
 
 Bambu LAN status uses local MQTT topics `device/{serial}/report` and `device/{serial}/request` with username `bblp` and the saved LAN access code. FluidBars requests a status snapshot when the profile starts, then prefers report events and uses conservative fallback polling so it does not spam `pushall` requests.
 
-The Bambu adapter is intentionally read-only. Pause, resume, stop, temperature, fan, print-start, and other modifying commands are not exposed until command behavior is fixture-backed and validated across firmware variants. Camera/liveview is also not exposed yet because Bambu LAN camera behavior differs by model and is not a normal authenticated image URL.
+The Bambu adapter is intentionally read-only. Pause, resume, stop, temperature, fan, print-start, and other modifying commands are not exposed until command behavior is fixture-backed and validated across firmware variants.
+The Bambu camera is exposed as a still-image source when the printer reports an onboard `ipcam` device. Bambu's LAN camera is not a normal HTTP image URL; FluidBars reads authenticated JPEG frames from the printer's local TLS camera service on TCP port 6000 using the saved LAN access code, then exposes those frames to the WinUI image surface through a private loopback URL. The loopback URL contains no access code and is bound to `127.0.0.1` for the current app session.
 
 ### Bambu LAN MQTT Troubleshooting
 
-If Test reports that the Bambu LAN MQTT broker could not be reached or rejected TLS, verify the printer IP or host name, TCP port 8883, LAN mode, network reachability from the FluidBars PC, and the Allow Self-Signed TLS setting. The printer's local certificate is usually not publicly trusted, so disabling self-signed TLS commonly causes TLS handshake failures.
+If Test reports that the Bambu LAN MQTT broker could not be reached or rejected TLS, verify the printer IP or host name, TCP port 8883, LAN mode, network reachability from the FluidBars PC, the serial/device ID used as TLS SNI, and the Allow Self-Signed TLS setting. The printer's local certificate is usually not publicly trusted, so disabling self-signed TLS commonly causes TLS handshake failures.
 
 If Test reports that the broker closed during MQTT CONNECT, subscription, or while waiting for a report, recheck the saved LAN access code and the serial/device ID in the endpoint path or `deviceId` query. Some Bambu firmware closes the MQTT connection instead of returning a detailed reason when the access code, topic device ID, or LAN mode state is wrong.
+
+If live status works but the camera section reports no descriptors, confirm the printer's camera/liveview option is enabled and that the full MQTT report includes `ipcam.ipcam_dev` set to `1`. If descriptors appear but frames do not render, confirm the FluidBars PC can reach the printer on TCP port 6000 as well as MQTT port 8883.
 
 ## RepRapFirmware / Duet Setup
 
@@ -159,7 +163,7 @@ Discovery results depend on printers advertising supported local services and th
 
 - No printer discovery is performed automatically; mDNS discovery is explicit and opt-in.
 - Prusa Connect cloud account support is explicit metadata only; live Prusa monitoring is local-first through PrusaLink.
-- Bambu Lab LAN commands and camera/liveview are not exposed yet.
+- Bambu Lab LAN commands are not exposed yet. Bambu camera support is a local still-frame bridge over the printer's LAN camera socket, not a generic RTSP or cloud liveview client.
 - Authenticated camera streams are listed but not opened as image surfaces because the current WinUI image surface cannot attach per-printer authentication headers.
 - New panels keep write commands disabled by default. Pause/resume appears only when the backend reports support, the command is enabled in settings, and a job is printing or paused. Cancel, temperature, fan, and emergency-stop style actions remain confirmation-gated by descriptor and are not surfaced as one-click actions.
 
