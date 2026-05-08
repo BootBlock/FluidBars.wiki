@@ -4,6 +4,12 @@ The 3D Printer panel is a built-in panel for monitoring printer profiles from th
 
 Live backend connections are created lazily only for the selected profile used by an active panel or for an explicit profile test. Discovery runs only when it is enabled in settings and the Discover action is pressed. Adding profiles, opening the plugin catalogue, or listing backend metadata does not probe all configured printers.
 
+## In-App Setup Guide
+
+The 3D Printer settings workspace includes a Printer Setup Guide card between the panel header and Connection Profiles. The guide changes with the currently selected connection profile and summarizes the selected backend's recommended endpoint format, authentication mode, self-signed TLS setting, and setup steps.
+
+When the selected backend changes and the profile still has a known placeholder endpoint, FluidBars updates the endpoint to the backend's expected scheme and example shape. For example, selecting Bambu Lab LAN changes an untouched placeholder endpoint to `mqtts://192.168.1.50:8883/01P00ABC1234567`, selects `accessCode` authentication, and enables self-signed TLS for the local printer certificate. Custom endpoints are preserved so existing real printer addresses are not overwritten.
+
 ## Supported Backend Families
 
 The settings surface currently exposes backend metadata for:
@@ -46,17 +52,26 @@ OctoPrint status uses adaptive polling. It reads connection, job, printer, last-
 
 ## Bambu Lab LAN Setup
 
-1. Enable LAN Only mode on the printer. On current Bambu firmware this exposes a LAN access code on the printer screen, and some models also expose a LAN liveview toggle.
-2. Find the printer IP address and serial/device ID. The serial/device ID is used in the MQTT topic path.
-3. Open Bar Manager and select a 3D Printer panel.
-4. In Connection Profiles, add a profile and choose Bambu Lab LAN.
-5. Enter the local MQTT endpoint with the serial/device ID in the path, for example `mqtts://192.168.1.50:8883/01P00ABC1234567`. The adapter also accepts `mqtt://printer.local:8883/?deviceId=01P00ABC1234567` for networks where a host name is more convenient.
-6. Set Authentication to `accessCode`, paste the LAN access code into the Credential box, and choose Save Credential.
-7. Leave Allow Self-Signed TLS enabled if the printer uses its local certificate, then use Test to verify the endpoint and access code.
+1. Enable LAN mode or LAN Only mode on the printer and keep the printer awake while testing. On current Bambu firmware this exposes a LAN access code on the printer screen, and some models also expose a LAN liveview toggle.
+2. Confirm the FluidBars PC can reach the printer IP address on the local network and that TCP port 8883 is not blocked by a router, VLAN, guest-Wi-Fi isolation, or a local firewall rule.
+3. Copy the printer LAN access code from the printer screen. Do not use the Bambu account password, printer PIN, or cloud token.
+4. Find the printer IP address and serial/device ID. The serial/device ID is used in the MQTT topic path and must be copied exactly; it is not the printer display name.
+5. Open Bar Manager and select a 3D Printer panel.
+6. In Connection Profiles, add a profile and choose Bambu Lab LAN.
+7. Enter the local MQTT endpoint with the serial/device ID in the path, for example `mqtts://192.168.1.50:8883/01P00ABC1234567`. The adapter also accepts `mqtts://printer.local:8883/?deviceId=01P00ABC1234567` for networks where a host name is more convenient.
+8. Set Authentication to `accessCode`, paste the LAN access code into the Credential box, and choose Save Credential.
+9. Leave Allow Self-Signed TLS enabled for the printer's local certificate unless you have deliberately installed a trusted certificate path.
+10. Use Test to verify the endpoint, TLS setting, serial/device ID, and access code before selecting the profile for the active panel.
 
 Bambu LAN status uses local MQTT topics `device/{serial}/report` and `device/{serial}/request` with username `bblp` and the saved LAN access code. FluidBars requests a status snapshot when the profile starts, then prefers report events and uses conservative fallback polling so it does not spam `pushall` requests.
 
 The Bambu adapter is intentionally read-only. Pause, resume, stop, temperature, fan, print-start, and other modifying commands are not exposed until command behavior is fixture-backed and validated across firmware variants. Camera/liveview is also not exposed yet because Bambu LAN camera behavior differs by model and is not a normal authenticated image URL.
+
+### Bambu LAN MQTT Troubleshooting
+
+If Test reports that the Bambu LAN MQTT broker could not be reached or rejected TLS, verify the printer IP or host name, TCP port 8883, LAN mode, network reachability from the FluidBars PC, and the Allow Self-Signed TLS setting. The printer's local certificate is usually not publicly trusted, so disabling self-signed TLS commonly causes TLS handshake failures.
+
+If Test reports that the broker closed during MQTT CONNECT, subscription, or while waiting for a report, recheck the saved LAN access code and the serial/device ID in the endpoint path or `deviceId` query. Some Bambu firmware closes the MQTT connection instead of returning a detailed reason when the access code, topic device ID, or LAN mode state is wrong.
 
 ## RepRapFirmware / Duet Setup
 
@@ -93,16 +108,20 @@ PrusaLink write actions are limited to fixture-backed local job commands. Pause/
 3. Open the panel settings.
 4. Use Connection Profiles to add a printer profile.
 5. Choose the backend family and enter the endpoint URL.
-6. For Klipper / Moonraker, OctoPrint, Bambu Lab LAN, RepRapFirmware / Duet, or local PrusaLink, select the profile to let the active panel connect lazily and show live status.
+6. Review the Printer Setup Guide above Connection Profiles for the selected backend's endpoint, authentication, and credential steps.
+7. For Klipper / Moonraker, OctoPrint, Bambu Lab LAN, RepRapFirmware / Duet, or local PrusaLink, select the profile to let the active panel connect lazily and show live status.
 
-The profile editor stores endpoint, authentication kind, secret reference metadata, self-signed TLS preference, discovery metadata, and the selected profile ID in the panel settings document. Secret values themselves are stored separately when supported by the selected backend.
+The profile editor stores endpoint, authentication kind, secret reference metadata, self-signed TLS preference, discovery metadata, and the selected profile ID in the panel settings document. Secret values themselves are stored separately when supported by the selected backend. For authenticated modes such as `accessCode`, paste the secret into Credential Value and choose Save Credential; the Saved credential line only reports whether a protected reference exists.
+
+Backend selection applies defaults only when the endpoint is empty or still matches a built-in placeholder such as `http://printer.local/`, `http://octopi.local/`, `http://duet.local/`, `http://prusa.local/`, or the documented Bambu MQTT example. If you have already entered a real host/IP, FluidBars leaves it alone and shows validation feedback if the scheme does not match the selected backend.
 
 ## Layout Settings
 
 The rich settings workspace includes cards for:
 
+- Printer setup guide
 - Connection profiles
-- Live preview
+- Template preview
 - Panel layout templates and chips
 - Flyout sections
 - Telemetry field browser
