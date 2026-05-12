@@ -54,24 +54,50 @@ FluidBars offers a library of built-in animated background presets, plus support
 | Preset | Description |
 |---|---|
 | None | No background effect — the bar uses only the theme and tint settings. |
-| Aurora Gradient | A shifting, multi-colour aurora effect. |
 | Custom Gradient | Define your own gradient using configurable colour stops (see below). |
-| Diagonal Stripes | Repeating diagonal stripe pattern. |
-| Soft Sheen | A subtle, moving highlight sweep. |
+| Aurora Gradient | A shifting, multi-colour aurora effect. |
 | Ambient Orbs | Floating, soft-edged orbs that drift across the bar. |
-| Signal Flow | A flowing data-stream animation. |
-| Northern Lights | An animated curtain of light inspired by the aurora borealis. |
 | Sunset Bloom | Warm, shifting sunset colours. |
-| Ocean Mist | Cool, blue-green mist tones. |
-| Midnight Pulse | Dark, pulsing glow with deep tones. |
+| Chrome Reflect | Reflective bands and glints with a polished surface feel. |
+| Neon Edge | Thin neon lines that move around the bar surface. |
+| Cinematic Drift | Long lens-flare streaks that slide slowly across the background. |
+| Prism Flux | Bright angular colour bands with faster animated motion. |
+| Ember Trace | Small warm dashes that move like ember trails. |
+| Waveform Glow | Layered pulse lanes inspired by audio or signal waveforms. |
+| Pixel Current | Pixel-like blocks that drift across the bar. |
+| Starfield | Animated stars, nebula clouds, and comet streaks. |
 
 ### Background Settings
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| Background Preset | Choice | `None` | Select one of the presets listed above. |
-| Background Blend | Decimal | `0.6` | How strongly the preset blends over the bar surface. `1.0` is fully visible; `0.0` is invisible. |
+| Style Preset | Choice | `None` | Select one of the presets listed above. |
+| Style Blend | Decimal | `0.6` | How strongly the preset blends over the bar surface. `1.0` is fully visible; `0.0` is invisible. |
 | Animation Speed | Decimal | `1.0` | Playback speed for animated presets. `0.5` is half speed; `2.0` is double speed. |
+
+### Style Customisation
+
+All built-in style presets can be tuned from the same Background page. These settings affect compositor-drawn visuals, so the presets continue to animate on the GPU-accelerated composition layer.
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Accent Colour | Colour | *(preset default)* | Optional primary colour used by preset highlights, particles, lines, or clouds. |
+| Secondary Accent Colour | Colour | *(preset default)* | Optional secondary colour used by supporting preset details. |
+| Style Intensity | Decimal | `1.0` | Brightness and opacity multiplier for preset visuals. |
+| Style Scale | Decimal | `1.0` | Size multiplier for animated shapes, bands, particles, and glints. |
+| Motion Drift | Decimal | `1.0` | Movement range multiplier. Set near `0.0` for almost-static motion. |
+| Visual Detail | Decimal | `1.0` | Amount of repeated detail drawn by the preset, such as pulses, pixels, and glints. |
+
+### Starfield
+
+The **Starfield** preset adds extra controls:
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Motion Direction | Choice | `Horizontal` | Choose whether stars and comets travel horizontally or vertically. |
+| Star Density | Decimal | `1.0` | Number of star sprites in the field. |
+| Nebula Strength | Decimal | `0.55` | Opacity of the soft nebula clouds behind the stars. |
+| Comet Activity | Decimal | `0.45` | Number and brightness of comet streaks. |
 
 ### Custom Gradient
 
