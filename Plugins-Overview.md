@@ -48,6 +48,7 @@ FluidBars ships with a broad built-in plugin surface. This page is the index; ev
 - [Network Bandwidth](Network-Bandwidth)
 - [Cloud Storage Quota](Cloud-Storage-Quota)
 - [Home Assistant](Panel-Home-Assistant)
+- [RTSP Camera Feeds](Panel-RTSP)
 - [3D Printer](Panel-3D-Printer)
 - [Backup / Sync Health](Backup-Sync-Health)
 - [Container Runtime](Container-Runtime)
