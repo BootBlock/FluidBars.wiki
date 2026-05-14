@@ -16,6 +16,7 @@
 - [Panel Flyouts](Panel-Flyouts)
 - [Docking, Floating, and Auto-Hide](Docking-Floating-and-Auto-Hide)
 - [Appearance, Themes, and Backgrounds](Appearance-Themes-and-Backgrounds)
+- [Bar Background Video](Bar-Background-Video)
 - [Block Fall Background](Block-Fall-Background)
 - [Panels, Layout, and Alignment](Panels-Layout-and-Alignment)
 - [Settings Reference](Settings-Reference)
