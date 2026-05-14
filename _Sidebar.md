@@ -13,8 +13,10 @@
 
 - [Bar Manager](Bar-Manager)
 - [Popouts](Popouts)
+- [Panel Flyouts](Panel-Flyouts)
 - [Docking, Floating, and Auto-Hide](Docking-Floating-and-Auto-Hide)
 - [Appearance, Themes, and Backgrounds](Appearance-Themes-and-Backgrounds)
+- [Block Fall Background](Block-Fall-Background)
 - [Panels, Layout, and Alignment](Panels-Layout-and-Alignment)
 - [Settings Reference](Settings-Reference)
 - [Profiles, Backup, Import, and Export](Profiles-Backup-Import-and-Export)

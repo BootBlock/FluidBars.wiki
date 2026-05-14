@@ -66,6 +66,8 @@ FluidBars offers a library of built-in animated background presets, plus support
 | Waveform Glow | Layered pulse lanes inspired by audio or signal waveforms. |
 | Pixel Current | Pixel-like blocks that drift across the bar. |
 | Starfield | Animated stars, nebula clouds, and comet streaks. |
+| Snow | Falling snowflakes with wind, gust, and swirl controls. |
+| Block Fall | A GPU-composited falling-block simulation with metallic glass blocks, visible rotations, line flashes, row removal, and gravity. |
 
 ### Background Settings
 
@@ -98,6 +100,17 @@ The **Starfield** preset adds extra controls:
 | Star Density | Decimal | `1.0` | Number of star sprites in the field. |
 | Nebula Strength | Decimal | `0.55` | Opacity of the soft nebula clouds behind the stars. |
 | Comet Activity | Decimal | `0.45` | Number and brightness of comet streaks. |
+
+### Block Fall
+
+The **Block Fall** preset runs a non-interactive falling-block sequence behind the bar. It uses seven four-cell piece shapes, visible rotations, a shuffled seven-piece bag for colour variety, full-row clears, and naive row gravity where blocks above cleared rows move down by the number of cleared rows beneath them. The animation is rendered with compositor visuals and keyframes, so the falling blocks, fast line flash, disappearance, and settling motion stay on the GPU composition layer.
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| Block Activity | Decimal | `0.65` | Density and pace of the falling-block sequence. Lower values keep the effect subtle. |
+| Block Colour Mode | Choice | `Classic-inspired` | Choose **Classic-inspired**, **Accent-tinted**, or **Monochrome metal** block colours. |
+
+For a quieter bar, keep **Style Blend** and **Block Activity** low. For a stronger arcade-like surface, increase **Style Blend**, **Animation Speed**, and **Block Activity** together.
 
 ### Custom Gradient
 
@@ -172,6 +185,7 @@ Each bar can show a semi-transparent display name overlay, useful for identifyin
 ## Related Pages
 
 - [Bar Manager](Bar-Manager)
+- [Block Fall Background](Block-Fall-Background)
 - [Docking, Floating, and Auto-Hide](Docking-Floating-and-Auto-Hide)
 - [Panels, Layout, and Alignment](Panels-Layout-and-Alignment)
 - [Create Your First Bar](Create-Your-First-Bar)
