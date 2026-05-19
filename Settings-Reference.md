@@ -18,7 +18,7 @@ The Settings window has a left-side navigation with these sections:
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| Start with Windows | Boolean | `false` | Register FluidBars to launch automatically when you sign in to Windows. |
+| Start with Windows | Boolean | `false` | Register FluidBars to launch automatically when you sign in to Windows. Toggling this writes (or removes) a per-user entry at `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\FluidBars` that points at the current executable. No elevation is required and no system-wide changes are made; another user account on the same machine is unaffected. FluidBars also re-syncs this entry on every launch, so if the setting is on but the entry was removed externally it is restored automatically. |
 | Show Tray Icon | Boolean | `true` | Show the FluidBars icon in the system notification area (tray). The tray icon provides access to the Bar Manager, Settings, and Exit. |
 | Minimise to Tray | Boolean | `true` | When closing the main window, minimise to the tray instead of exiting. |
 | Confirm on Exit | Boolean | `false` | Show a confirmation dialogue before exiting FluidBars. Useful if you do not want to accidentally close it. |

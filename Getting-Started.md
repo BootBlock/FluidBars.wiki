@@ -4,6 +4,8 @@ FluidBars lets you place one or more configurable bars on any edge of any monito
 
 ## First Launch
 
+> **New here?** On first launch FluidBars opens the [Setup Wizard](Setup-Wizard) automatically — a 7-step guided walkthrough that handles theming, bar creation, and recommended plug-ins. The steps below describe the equivalent manual flow if you prefer to set everything up yourself, or if you skipped the wizard.
+
 When you start FluidBars for the first time:
 
 1. **Start FluidBars** — Run `FluidBars.App.exe`. A system tray icon appears.

@@ -6,6 +6,7 @@
 - [Getting Started](Getting-Started)
 - [Installation and System Requirements](Installation-and-System-Requirements)
 - [Create Your First Bar](Create-Your-First-Bar)
+- [Setup Wizard](Setup-Wizard)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 
