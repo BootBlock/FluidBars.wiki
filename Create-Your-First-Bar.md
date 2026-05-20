@@ -51,7 +51,7 @@ Expand the bar's **Panels** section. Add your first few plugins. Some good start
 | Minimal status bar | [Clock](Clock), [Calendar and Date](Calendar-and-Date), [Network Status](Network-Status) |
 | Utility bar | [Quick Launch](Quick-Launch), [Clipboard History](Clipboard-History), [Notes](Notes) |
 | Media bar | [Media Controls](Media-Controls), [Volume](Volume), [Bluetooth](Bluetooth) |
-| System monitoring | [System Monitor](System-Monitor), [GPU Monitor](GPU-Monitor), [Disk Activity](Disk-Activity) |
+| System monitoring | [System Monitor](System-Monitor), [Hardware Info](Hardware-Info), [Disk Activity](Disk-Activity) |
 
 Each plugin appears as a sub-item under the Panels node in the tree. Select a plugin to configure its specific settings, layout, and sizing.
 

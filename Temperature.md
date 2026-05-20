@@ -29,4 +29,3 @@ Temperature is retired from the shipped FluidBars surface. Current packaged buil
 - [Plugins Overview](Plugins-Overview)
 - [Hardware Info](Hardware-Info)
 - [System Monitor](System-Monitor)
-- [GPU Monitor](GPU-Monitor)

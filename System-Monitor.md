@@ -10,7 +10,7 @@ System Monitor provides three dedicated panels — **CPU Usage**, **Memory Usage
 | Panels | CPU Usage, Memory Usage, Disk Usage (each a separate panel) |
 | Panel size | Compact (each) |
 | Flyout | Extended details per panel |
-| Works well with | [Process Monitor](Process-Monitor), [GPU Monitor](GPU-Monitor), [Disk Activity](Disk-Activity) |
+| Works well with | [Process Monitor](Process-Monitor), [Hardware Info](Hardware-Info), [Disk Activity](Disk-Activity) |
 
 ## Panels
 

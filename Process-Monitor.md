@@ -9,7 +9,7 @@ Process Monitor identifies and displays the top resource-consuming processes on 
 | Category | System |
 | Panel size | Compact |
 | Flyout | Ranked process list with CPU and memory columns |
-| Works well with | [System Monitor](System-Monitor), [GPU Monitor](GPU-Monitor), [Disk Activity](Disk-Activity) |
+| Works well with | [System Monitor](System-Monitor), [Hardware Info](Hardware-Info), [Disk Activity](Disk-Activity) |
 
 ## What It Shows
 

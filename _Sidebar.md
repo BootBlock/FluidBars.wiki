@@ -85,7 +85,6 @@
 
 - [Battery and Power](Battery-and-Power)
 - [System Monitor](System-Monitor)
-- [GPU Monitor](GPU-Monitor)
 - [Hardware Info](Hardware-Info)
 - [Disk Activity](Disk-Activity)
 - [Process Monitor](Process-Monitor)

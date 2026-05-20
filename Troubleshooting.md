@@ -33,7 +33,6 @@ This page covers common FluidBars issues and how to resolve them.
 | [Stock Ticker](Stock-Ticker) | Requires internet access for market data. |
 | [RSS Feeds](RSS-Feeds) | At least one feed URL must be configured, and the feed server must be reachable. |
 | [Bluetooth](Bluetooth) | The device must have a Bluetooth radio. |
-| [GPU Monitor](GPU-Monitor) | Requires a compatible GPU with driver support for performance counters. |
 | [Privacy Indicators](Privacy-Indicators) | Reads Windows Capability Access Manager data. If registry access is restricted by policy, the plugin may not detect active sessions. |
 
 ## Configuration Issues

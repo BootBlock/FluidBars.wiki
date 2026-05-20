@@ -30,8 +30,8 @@ The hover flyout extends that compact surface with three sections:
 | **Font family** | Font family | Cascadia Mono | The typeface used for the time display. Monospaced fonts such as the default Cascadia Mono keep character widths consistent so the panel does not visually jitter as digits change. |
 | **World clocks** | Text | *(empty)* | Additional time zones to show in the flyout. Separate entries with commas, semicolons, or new lines. Use either a raw time-zone ID (`Tokyo Standard Time`) or `Label=TimeZoneId` (`London=GMT Standard Time`). |
 | **Astronomy location label** | Text | *(empty)* | Optional label shown beside the sunrise and sunset coordinates in the flyout. |
-| **Latitude** | Text | *(empty)* | Optional decimal latitude used for sunrise and sunset calculations. |
-| **Longitude** | Text | *(empty)* | Optional decimal longitude used for sunrise and sunset calculations. |
+| **Latitude** | Coordinate | *(empty)* | Optional decimal latitude (−90 to 90) used for sunrise and sunset calculations. Edited with a number spinner; clear the field to disable solar calculations. |
+| **Longitude** | Coordinate | *(empty)* | Optional decimal longitude (−180 to 180) used for sunrise and sunset calculations. Edited with a number spinner; clear the field to disable solar calculations. |
 
 ## Common Uses
 

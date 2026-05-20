@@ -9,7 +9,7 @@ Disk Activity displays real-time disk read and write throughput with auto-scalin
 | Category | System |
 | Panel size | Compact |
 | Flyout | Per-drive breakdown, queue depth, peak speeds, histogram |
-| Works well with | [System Monitor](System-Monitor), [Process Monitor](Process-Monitor), [GPU Monitor](GPU-Monitor) |
+| Works well with | [System Monitor](System-Monitor), [Process Monitor](Process-Monitor), [Hardware Info](Hardware-Info) |
 
 ## What It Shows
 

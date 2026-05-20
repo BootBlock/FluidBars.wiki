@@ -23,7 +23,12 @@ The panel displays a volume icon that reflects the current level (muted, low, me
 
 ## Settings
 
-Volume has no additional configurable settings. The plugin controls the default Windows audio output device.
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| **Default device** | Choice | Playback | Whether the bar tile reflects the default *playback* (speakers/headphones) or *recording* (microphone) device. The flyout still shows both regardless of this choice. |
+| **Show "%" suffix** | Boolean | On | When enabled, the bar tile renders volume values as `42%`; when disabled, only the number is shown. |
+| **Muted label** | Text | `Mute` | Text rendered on the bar tile when the selected device is muted. Set to a short word, glyph, or even an empty string if you only want to rely on the muted icon. |
+| **Unavailable label** | Text | `--` | Text rendered on the bar tile when no compatible device is available (for example with no microphone for recording mode). |
 
 ## Common Uses
 

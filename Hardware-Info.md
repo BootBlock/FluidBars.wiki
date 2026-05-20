@@ -46,4 +46,3 @@ Hardware Info is the built-in hardware dashboard for current FluidBars releases.
 - [Plugins Overview](Plugins-Overview)
 - [Bar Manager](Bar-Manager)
 - [System Monitor](System-Monitor)
-- [GPU Monitor](GPU-Monitor)

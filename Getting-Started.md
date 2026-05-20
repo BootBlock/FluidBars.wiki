@@ -37,7 +37,7 @@ A few starting arrangements that demonstrate what FluidBars can do:
 - **Minimal top bar** — Clock, Calendar and Date, Network Status. A clean status strip across the top of your primary monitor.
 - **Utility edge bar** — Quick Launch, Clipboard History, Notes. Useful shortcuts and scratchpads docked to a side edge.
 - **Media side bar** — Media Controls, Volume, Bluetooth. A compact media cluster on a secondary monitor.
-- **Monitoring bar** — System Monitor, GPU Monitor, Disk Activity, Network Bandwidth. Real-time system telemetry on a dedicated display.
+- **Monitoring bar** — System Monitor, Hardware Info, Disk Activity, Network Bandwidth. Real-time system telemetry on a dedicated display.
 
 ## Good Next Steps
 
