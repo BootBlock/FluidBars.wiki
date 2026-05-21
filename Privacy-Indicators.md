@@ -35,6 +35,7 @@ The flyout lists each enabled capability with its current state:
 
 - **Status** — "Not in use" or "In use (N)" where N is the number of active apps.
 - **Per-app list** — When a capability is active, the flyout shows the name of each application currently accessing it. Recognised applications (browsers, video-conferencing clients, broadcasting tools, Windows built-ins, peripheral utilities, and similar common consumers) show a hover **tooltip** with the application's display name, publisher, a short description, and the typical reason it accesses the capability. Unknown applications are still listed, just without the descriptive tooltip.
+- **Clickable app rows** — Each application row in the flyout is clickable. Clicking a recognised application opens its publisher's website in your default browser. Clicking an unrecognised application opens a DuckDuckGo search for that application's name so you can quickly identify what it is. Only HTTPS web links are launched; the browser is invoked through the system shell so your default browser is always used.
 - **Do Not Disturb state** — Shows whether Windows Do Not Disturb is enabled, disabled, or unavailable on the current OS build.
 
 ## Settings
