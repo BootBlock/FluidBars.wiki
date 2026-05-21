@@ -39,6 +39,15 @@ Floating bars can be positioned anywhere on the desktop. They preserve their sav
 - You have a secondary monitor where a floating bar in a corner is more appropriate than a full-edge dock.
 - You want to position the bar near a specific region of the screen — for example, a small media controller near the bottom-right corner.
 
+### Edge-Dock Snap (Drag-to-Dock)
+
+When a floating bar is **unlocked** (the layout is not locked), dragging it close to a monitor edge will snap it to that edge and convert it to a docked bar with the correct orientation. The snap only fires when you release the bar, not while you are still dragging.
+
+- The tolerance (in pixels) is configurable in **Settings → Interface → Edge-Dock Snap Tolerance**. The default is 20 px.
+- Edge-dock snap can be disabled entirely from the same Interface settings page.
+- Hold **Shift** while dropping the bar to temporarily disable snap, even when the feature is enabled. This is useful when you want to park a floating bar near an edge without docking it.
+- Snap is suppressed automatically when the layout is locked, when the bar is already docked, or when window placement editing is not available for the bar's host window.
+
 ## Auto-Hide
 
 Auto-hide works with both docked and floating bars. When enabled, the bar is hidden from view until you hover the pointer near its edge (for docked bars) or its position (for floating bars). The bar then slides or fades into view.

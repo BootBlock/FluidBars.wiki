@@ -36,7 +36,7 @@ Some plugins choose not to allow resizing for very small or fixed-layout flyouts
 
 ## Right-Click Context Menu
 
-Right-click the drag bar to open the flyout's context menu. The menu always contains:
+Right-click the drag bar to open the flyout's context menu. The menu opens at the **cursor position**, not at the flyout's edge, so it appears exactly where you clicked. The menu always contains:
 
 | Item | What it does |
 |---|---|

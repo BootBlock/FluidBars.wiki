@@ -34,7 +34,7 @@ It can also show a quiet-hours icon when Windows reports Do Not Disturb status s
 The flyout lists each enabled capability with its current state:
 
 - **Status** — "Not in use" or "In use (N)" where N is the number of active apps.
-- **Per-app list** — When a capability is active, the flyout shows the name of each application currently accessing it.
+- **Per-app list** — When a capability is active, the flyout shows the name of each application currently accessing it. Recognised applications (browsers, video-conferencing clients, broadcasting tools, Windows built-ins, peripheral utilities, and similar common consumers) show a hover **tooltip** with the application's display name, publisher, a short description, and the typical reason it accesses the capability. Unknown applications are still listed, just without the descriptive tooltip.
 - **Do Not Disturb state** — Shows whether Windows Do Not Disturb is enabled, disabled, or unavailable on the current OS build.
 
 ## Settings
