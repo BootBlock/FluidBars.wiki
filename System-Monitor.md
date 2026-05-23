@@ -73,5 +73,5 @@ Shows the used percentage of a specified drive. The flyout provides total capaci
 
 - [Plugins Overview](Plugins-Overview)
 - [Process Monitor](Process-Monitor)
-- [GPU Monitor](GPU-Monitor)
+- [Hardware Info](Hardware-Info)
 - [Disk Activity](Disk-Activity)

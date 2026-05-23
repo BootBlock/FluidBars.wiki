@@ -1,10 +1,10 @@
-# Marketplace
+# Plugin Hub
 
-Marketplace is a first-party FluidBars feature plugin that opens a dedicated window for discovering, installing, updating, and managing plugins without using the bar manager tree directly.
+Plugin Hub (previously *Marketplace*) is a first-party FluidBars feature plugin that opens a dedicated window for discovering, installing, updating, and managing plugins without using the Bar Manager tree directly.
 
 ## What It Does
 
-The Marketplace window provides plugin catalogue operations across dedicated navigation nodes:
+The Plugin Hub window provides plugin catalogue operations across dedicated navigation nodes:
 
 - Browse
 - Staff Picks
@@ -12,17 +12,17 @@ The Marketplace window provides plugin catalogue operations across dedicated nav
 - Updates
 - Sources
 
-The window is single-instance. Reopening Marketplace activates the existing window instead of creating a duplicate.
+The window is single-instance. Reopening Plugin Hub activates the existing window instead of creating a duplicate.
 
 ## How To Open It
 
-You can open Marketplace from the built-in command route `plugins.marketplace.open`.
+You can open Plugin Hub from the built-in command route `plugins.marketplace.open` (route name retained for backwards compatibility).
 
 By default, the global shortcut is `Ctrl+Shift+M`. You can change or clear this in [Settings Reference](Settings-Reference) under the **Shortcuts** section.
 
 ## Current Behaviour
 
-Marketplace currently supports:
+Plugin Hub currently supports:
 
 - Searching plugin entries by display name, description, publisher, plugin ID, and tags
 - Source management in the Sources node (add/remove/edit HTTPS feed URLs)
@@ -40,13 +40,13 @@ Marketplace currently supports:
 - Persisting configured source URLs in app settings
 - Sources state export/import via clipboard JSON (sources, diagnostics state, recent operations)
 
-Marketplace uses host-managed installation/removal and then refreshes the plugin catalogue so UI state reflects runtime state.
+Plugin Hub uses host-managed installation/removal and then refreshes the plugin catalogue so UI state reflects runtime state.
 
 ## Notes
 
-- Marketplace is built in and not removable.
-- Marketplace is a **Feature** plugin rather than a bar panel, so it opens in its own window instead of appearing directly on a bar.
-- Marketplace sources must be absolute `https://` URLs.
+- Plugin Hub is built in and not removable.
+- Plugin Hub is a **Feature** plugin rather than a bar panel, so it opens in its own window instead of appearing directly on a bar.
+- Plugin Hub sources must be absolute `https://` URLs.
 - Each source can be enabled or disabled from the Sources view; disabled sources are excluded from refresh.
 - Source URLs can be edited in place from Sources. Updates are validated with the same HTTPS + normalization rules as adding sources.
 - Source order defines feed precedence when multiple sources publish the same plugin ID; higher rows win.
@@ -55,14 +55,6 @@ Marketplace uses host-managed installation/removal and then refreshes the plugin
 - Clearing diagnostics removes the stored per-source refresh status until the next refresh run.
 - While a source operation is running, source edit/list controls are temporarily locked to avoid overlapping operations; use the Sources toolbar **Cancel** action to stop long-running source work.
 - Sources includes a **Recent Source Operations** history card with newest-first entries and a **Clear History** action.
-- Recent source operation history is persisted in app settings and restored when Marketplace is reopened in a new app session.
+- Recent source operation history is persisted in app settings and restored when Plugin Hub is reopened in a new app session.
 - Source diagnostics history keeps a bounded recent timeline per source and is restored from persisted source state.
 - Use Sources toolbar **Export State** to copy a compact JSON snapshot to clipboard and **Import State** to apply a previously exported snapshot.
-- Built-in plugins are shown as installed but cannot be removed.
-- Update actions currently reuse the install flow for the selected plugin entry.
-
-## See Also
-
-- [Plugins Overview](Plugins-Overview)
-- [Settings Reference](Settings-Reference)
-- [Custom Plugin Search Paths](Custom-Plugin-Search-Paths)

@@ -47,7 +47,7 @@
 
 ### Launch, Automation, and AI
 
-- [Marketplace](Marketplace)
+- [Plugin Hub](Plugin-Hub)
 - [Quick Launch](Quick-Launch)
 - [Launcher](Launcher)
 - [Custom Command Runner](Custom-Command-Runner)

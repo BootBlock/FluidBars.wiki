@@ -22,7 +22,7 @@ FluidBars ships with a broad built-in plugin surface. This page is the index; ev
 
 ## Launch, Automation, and AI
 
-- [Marketplace](Marketplace)
+- [Plugin Hub](Plugin-Hub)
 - [Quick Launch](Quick-Launch)
 - [Launcher](Launcher)
 - [Custom Command Runner](Custom-Command-Runner)
@@ -60,7 +60,6 @@ FluidBars ships with a broad built-in plugin surface. This page is the index; ev
 
 - [Battery and Power](Battery-and-Power)
 - [System Monitor](System-Monitor)
-- [GPU Monitor](GPU-Monitor)
 - [Hardware Info](Hardware-Info)
 - [Disk Activity](Disk-Activity)
 - [Process Monitor](Process-Monitor)

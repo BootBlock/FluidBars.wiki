@@ -57,5 +57,5 @@ The panel highlights the single most resource-intensive process, showing its nam
 
 - [Plugins Overview](Plugins-Overview)
 - [System Monitor](System-Monitor)
-- [GPU Monitor](GPU-Monitor)
+- [Hardware Info](Hardware-Info)
 - [Disk Activity](Disk-Activity)

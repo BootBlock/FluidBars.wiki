@@ -72,7 +72,7 @@ A read-only cheatsheet of the global shortcuts FluidBars currently uses. The **C
 
 ![Setup wizard – Summary step](assets/setup-wizard/step-7-summary.png)
 
-The final page recaps the bars created or edited, theme and startup choices, a usage tip, and a pointer to the Marketplace. **Finish** writes `SetupWizardCompleted = true` so the wizard does not auto-launch again on next start.
+The final page recaps the bars created or edited, theme and startup choices, a usage tip, and a pointer to the Plugin Hub. **Finish** writes `SetupWizardCompleted = true` so the wizard does not auto-launch again on next start.
 
 ## Closing the wizard
 

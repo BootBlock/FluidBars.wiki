@@ -55,7 +55,7 @@ Edge borders are useful for visually separating groups of related panels without
 
 ## Layout Tips
 
-- **Group related plugins together** — Place plugins that serve the same purpose adjacent to each other (e.g. Clock + Calendar, System Monitor + GPU Monitor). Use edge borders or spacing to separate groups.
+- **Group related plugins together** — Place plugins that serve the same purpose adjacent to each other (e.g. Clock + Calendar, System Monitor + Hardware Info). Use edge borders or spacing to separate groups.
 - **Mix sizing modes carefully** — A bar with all auto-stretch panels distributes space evenly, which may not be what you want. Typically, one or two panels should auto-stretch while others use fixed or auto-size.
 - **Reserve the centre for at-a-glance info** — If you have a long horizontal bar, push status-type plugins (clock, network status) toward the centre where they are easy to scan, and action-type plugins (quick launch, media controls) toward the edges.
 - **Use auto-size for variable content** — Plugins that display dynamic text (clock, weather, stock tickers) work well with auto-size so the panel is never too wide or too narrow for the content.
