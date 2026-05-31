@@ -25,6 +25,8 @@ At the top of the flyout, a row of tabs lets you filter unread mail by Gmail's s
 
 The panel's unread count badge reflects your inbox-wide unread total, while each tab's count reflects the unread messages within that specific category.
 
+The tab strip is fully customisable per panel from the panel's settings — you can hide categories you never use, rename a tab's caption, change the left-to-right order, and choose which category is selected when the flyout first opens. See [Settings](#settings) below.
+
 ### Flyout Action Buttons
 
 The flyout's chrome (top-right corner) hosts action buttons. Hover any button for a tooltip describing exactly what it does:
@@ -44,11 +46,34 @@ The first time you use an action that changes a message (mark as read, star, arc
 
 ## Settings
 
+### Plugin Settings
+
 | Setting | Type | Default | Description |
 |---|---|---|---|
 | **Max messages** | Number | 20 | Maximum number of messages to display in the flyout list. Range: 5–50. |
 | **Refresh interval (minutes)** | Number | 2 | How often the plugin checks for new messages. Set to 0 to disable auto-refresh (manual refresh only). Range: 0–60. |
 | **Show sender only** | Boolean | On | When enabled, the flyout shows just the sender's display name. When off, it shows the full sender address. |
+
+### Categories
+
+The **Categories** card lists Gmail's five standard categories and lets you tailor the flyout's tab strip for this panel:
+
+- **Show tab** (tick box) — Untick a category to hide its tab. If you hide every category the flyout drops the tab strip and simply shows all unread Inbox mail.
+- **Tab caption** (text box) — Rename a tab. Leave it blank to keep the default name (for example, rename *Promotions* to *Deals*).
+- **Reorder** (up/down arrows) — Move a category earlier or later in the strip so the categories you check most often appear first.
+- **Default category** — Choose which tab is selected the first time the flyout opens. *Automatic* starts on Primary (or the first visible category if Primary is hidden).
+
+These choices apply to the selected panel only, so different Gmail panels can show different category layouts.
+
+### Flyout Display
+
+The **Flyout Display** card controls how much detail each row and tab shows:
+
+| Option | Default | Description |
+|---|---|---|
+| **Show message preview** | On | Shows the first line of each message's body beneath the subject. Turn off for a denser list or to avoid revealing content at a glance. |
+| **Show received date** | On | Shows when each message arrived in the top-right of its row. Turn off to give longer sender names and subjects more room. |
+| **Show unread counts on tabs** | On | Shows the unread count next to each category tab caption. Turn off for a cleaner tab strip. |
 
 ## Common Uses
 
