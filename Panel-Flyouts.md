@@ -40,6 +40,7 @@ Right-click the drag bar to open the flyout's context menu. The menu opens at th
 
 | Item | What it does |
 |---|---|
+| **Customise…** | Opens the per-flyout customisation window — a live-preview settings surface for this single flyout. See [Customising a Flyout](#customising-a-flyout) below. |
 | **Reset Position** | Clears the saved custom position so the flyout returns to its default placement next to its panel. Disabled if the flyout has not been moved, or if the flyout is locked. |
 | **Reset Size** | Clears the saved custom width and height so the flyout returns to the size the plugin computes from its content. Disabled if the flyout has not been resized, or if the flyout is locked. |
 | **Lock** | Toggle. When checked, the flyout cannot be moved or resized — the drag bar stops accepting drags and the sizing grips are hidden. The lock state is persisted and restored on next show. |
@@ -55,6 +56,43 @@ Locking is useful when you have arranged a flyout exactly where you want it and 
 - The sizing grips are hidden so the corners cannot be grabbed.
 - **Reset Position** and **Reset Size** are disabled while the flyout is locked.
 - If you lock a flyout while a drag or resize is in progress, the in-progress interaction ends immediately and the current position and size are saved.
+
+## Customising a Flyout
+
+Choosing **Customise…** from the context menu opens the **flyout customisation window** — a settings surface dedicated to *this one flyout instance*. It is laid out like the Bar Manager: a navigation tree on the left, the selected section's editors on the right.
+
+The window is **modeless and live**: the flyout it belongs to stays open while the window is up, and every change you make is applied to the flyout immediately and saved as you go. There is no separate "OK"/"Apply" step for individual fields — close the window when you are done.
+
+### Inherit / reset model
+
+Every setting in the window is an **override on top of the bar's appearance and behaviour defaults**. A field that you have not touched is *inherited* from the bar — its editor shows the inherited value and is labelled accordingly. As soon as you change a field it becomes an explicit override for this flyout and stops following the bar default.
+
+- Each section has a **Reset all overrides** button that clears that section's overrides and returns those fields to inheriting from the bar.
+- The window footer has a **Reset all overrides** button that clears *every* override for the flyout in one step, returning it to a pure bar-default flyout.
+- Resetting never changes the bar's own appearance defaults; it only removes this flyout's overrides. Precedence is always: this flyout's override → bar default.
+
+### Sections
+
+| Section | What you can change |
+|---|---|
+| **General** | The flyout's display name (used in diagnostics and window titles). |
+| **Appearance** | Backdrop material (Acrylic / Mica / Solid), background colour and opacity, and the other theme values, layered on top of the bar's appearance. |
+| **Behaviour & Timing** | Hover open delay and close delay (in milliseconds). |
+| **Geometry** | Repositioning and screen-constrain toggles, placement mode and gap, min/max width and height, and per-edge padding. Size and position changes preview live. |
+| **Chrome** | Whether the flyout starts pinned, and whether the pin button and drag handle are shown. These apply the next time the flyout opens. |
+| **Content** | Plugin-specific options, when the plugin supplies them. The section is hidden entirely for plugins that do not implement the customisation contract. (For example, the Stock Ticker flyout exposes toggles and counts here.) |
+
+### Apply scopes
+
+By default, changes apply to **this flyout only**. The window footer also lets you copy the current set of overrides outward:
+
+| Scope | Effect |
+|---|---|
+| **This flyout** (default) | Overrides stay on this single flyout instance. |
+| **Apply to this bar** | Copies this flyout's overrides onto every other flyout on the *same bar*. |
+| **Apply to all flyouts** | Copies this flyout's overrides onto *every* flyout across all bars. |
+
+Applying a scope copies the override bag onto the targeted flyouts and persists it for each — it does not change any bar's saved appearance defaults, so flyouts that you have not targeted keep inheriting as before.
 
 ## Persistence Notes
 

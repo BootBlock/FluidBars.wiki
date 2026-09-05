@@ -10,7 +10,7 @@
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 
-## customise
+## Customise
 
 - [Bar Manager](Bar-Manager)
 - [Popouts](Popouts)
@@ -99,6 +99,7 @@
 - [Display Info](Display-Info)
 - [Host Info](Host-Info)
 - [Keyboard Layout](Keyboard-Layout)
+- [Temperature](Temperature)
 - [Audio Visualiser](Audio-Visualiser)
 - [System Tray Mirror](System-Tray-Mirror)
 - [Recycle Bin](Recycle-Bin)

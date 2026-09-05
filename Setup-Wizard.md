@@ -72,7 +72,9 @@ A read-only cheatsheet of the global shortcuts FluidBars currently uses. The **C
 
 ![Setup wizard – Summary step](assets/setup-wizard/step-7-summary.png)
 
-The final page recaps the bars created or edited, theme and startup choices, a usage tip, and a pointer to the Plugin Hub. **Finish** writes `SetupWizardCompleted = true` so the wizard does not auto-launch again on next start.
+The final page recaps the bars created or edited, theme and startup choices, a couple of usage tips, and a pointer to the Plugin Hub. **Finish** writes `SetupWizardCompleted = true` so the wizard does not auto-launch again on next start.
+
+The tips remind you that you can right-click a panel on any bar to configure, resize, or remove it, and that you can right-click a flyout's **drag bar** for a context menu with **Customise…**, reset position/size, and lock. Per-flyout customisation is covered in full on the [Panel Flyouts](Panel-Flyouts#customising-a-flyout) page.
 
 ## Closing the wizard
 

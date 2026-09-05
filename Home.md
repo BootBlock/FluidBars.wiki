@@ -12,7 +12,7 @@ This wiki is the practical reference layer for the public project. Use it for se
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 
-## customise FluidBars
+## Customise FluidBars
 
 - [Bar Manager](Bar-Manager)
 - [Docking, Floating, and Auto-Hide](Docking-Floating-and-Auto-Hide)
