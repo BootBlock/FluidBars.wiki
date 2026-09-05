@@ -8,9 +8,14 @@ A profile is a single JSON document that stores:
 
 - **Profile ID and display name**
 - **Bars** — Every bar configuration, including layout, appearance, and all panel instances with their settings.
+- **Desktop surfaces** — Every desktop surface and the panels on it.
 - **Appearance defaults** — A profile-level default appearance that individual bars can inherit or override.
 - **Commands** — Keyboard command bindings.
 - **Diagnostics** — Per-profile diagnostics settings (retention days, crash dumps, fault thresholds).
+
+Desktop surfaces belong to a profile in the same way bars do. Activating another profile
+replaces the desktop surfaces on screen with that profile's own, and each profile remembers
+where you put its surfaces independently of the others.
 
 ## Storage Location
 
