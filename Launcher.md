@@ -22,6 +22,7 @@ The compact panel surface shows a launcher icon and an optional short label. Ope
 ## Keyboard Workflow
 
 - Type to filter results immediately.
+- The search box holds up to 256 characters. A longer paste is trimmed to that length.
 - Use the Up and Down arrow keys to move through the result list.
 - Press Enter to launch the selected result.
 - Press Escape to close the flyout.
