@@ -2,6 +2,37 @@
 
 FluidBars supports three positioning modes: docked bars that attach to a screen edge, floating bars that sit anywhere on the desktop, and auto-hide which keeps any bar hidden until you hover near it.
 
+## Choosing Which Displays a Bar Appears On
+
+Every bar has a **Target Display** setting on its Layout page. It decides which monitor — or monitors — the bar appears on.
+
+| Target Display | What you get |
+|---|---|
+| **Primary Display** | One bar on whichever monitor Windows currently treats as primary. Change the primary display and the bar follows. |
+| **Specific Monitor** | One bar pinned to a named monitor. If that monitor is disconnected, **Use Fallback** decides whether the bar moves to the primary display or disappears until the monitor is back. |
+| **Span All Displays** | One bar stretched across every display, as though they were a single wide screen. |
+| **Clone To All Displays** | A copy of the bar on every display, each one docked to that display's own edge. The copies share a single configuration, so editing the bar changes all of them at once. |
+
+**Span All Displays** and **Clone To All Displays** both need a docked bar, so they are unavailable while the bar's Dock Mode is Floating. A floating bar has one explicit position, which neither option can mean anything for.
+
+A few things worth knowing about the two multi-display options:
+
+- **Cloned bars share everything except position.** Panels, appearance, auto-hide and hotkeys are one configuration. A hotkey that shows, hides or toggles the bar acts on every copy at once.
+- **A spanned bar covers the whole desktop rectangle.** If your displays are not aligned in a neat row — one sitting higher than the other, or of different heights — a spanned bar will run through desktop space that no display occupies, and those parts of it are simply off-screen. Clone To All Displays is usually the better choice for a staggered arrangement.
+- **A spanned bar cannot reserve screen space while more than one display is connected.** Windows reserves work area one display at a time, and a window can hold only one reservation, so **Reserve Screen Space** has no effect on a bar spanning several displays, and maximised windows extend behind it. Use **Clone To All Displays** when you need every display's maximised windows to stop short of the bar, because each copy reserves space on its own display. On a single display there is nothing to span, so the bar reserves space normally.
+- **Spanned and per-display bars stack together.** A spanned bar and a bar docked to one display's matching edge share a single docking order along that edge, so they sit behind one another rather than overlapping.
+- **A spanned bar keeps clear of every taskbar it crosses.** One window cannot dodge a taskbar on one display and not on another, so a spanned bar stops short of the worst case on each side. On a setup where only one display has a taskbar, that leaves a matching strip unused on the others.
+
+## Layout Memory Across Display Changes
+
+FluidBars remembers where your bars sit under each display arrangement it has seen. Undock a laptop and the bars rearrange for the built-in screen; dock it again and they go back to where you had them, rather than piling onto the primary display.
+
+- An **arrangement** is the set of monitors present, their positions and sizes, and which one is primary. Changing a monitor's resolution or moving it in Windows' display settings makes a new arrangement.
+- FluidBars remembers the sixteen most recent arrangements. The least recently used one is forgotten when a new one arrives.
+- The memory covers where each bar sits: its target display, dock mode, edge, order, thickness and partial-span settings. Panels, appearance and behaviour settings are not affected, because they do not change with the displays.
+- An arrangement you have never used before starts from wherever your bars already are, so nothing moves unexpectedly the first time.
+- A bar you added since an arrangement was last used keeps its current position when that arrangement returns.
+
 ## Docked Bars
 
 Docked bars attach to the **Top**, **Bottom**, **Left**, or **Right** edge of a monitor. The bar stretches to fill the full length of that edge.
@@ -85,6 +116,17 @@ Auto-hide works with both docked and floating bars. When enabled, the bar is hid
 | Widget-like floating panel on a secondary monitor | Floating |
 | Space-constrained setup | Any mode with auto-hide |
 | Full-screen gaming or video | Auto-hide (reveals on hover) |
+
+## When a Bar Runs Out of Room
+
+A bar has a fixed length, and its panels can ask for more room than it has. The **Panel Overflow** setting on the Layout page decides what happens then.
+
+| Panel Overflow | What you get |
+|---|---|
+| **Clip Overflowing Panels** | The panels are squeezed into the room available, and whatever still does not fit is cut off at the end of the bar. This is the default. |
+| **Scroll Along The Bar** | Every panel keeps the size it asked for, and the bar scrolls along its length so you can reach the ones past the end. A slim scrollbar appears along the bar when there is more to see. |
+
+Use **Scroll Along The Bar** when you have more panels than a screen edge can hold and you would rather reach them than lose them. The bar's thickness is unaffected either way — a scrolling bar is exactly as thick as a clipping one.
 
 ## Orientation
 

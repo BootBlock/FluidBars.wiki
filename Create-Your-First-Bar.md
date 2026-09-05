@@ -18,6 +18,8 @@ Expand the bar in the tree and select **Layout**. Under **Target Display**, choo
 
 - **Primary Display** — Always targets whichever monitor Windows considers primary. If you rearrange displays, the bar follows.
 - **Specific Monitor** — Targets a named monitor by its device ID. If the monitor is disconnected, the bar can optionally fall back to the primary display.
+- **Span All Displays** — One bar stretched across every display, as though they were a single wide screen. Docked bars only.
+- **Clone To All Displays** — A copy of the bar on every display, each docked to that display's own edge. Docked bars only.
 
 ### 4. Set the Dock Mode
 
