@@ -21,6 +21,26 @@ The panel displays the current clipboard entry count (and optionally a short pre
 - **Pin** — Pin important entries so they remain in the list even as new entries push older ones out.
 - **Clear all** — Remove all non-pinned entries (with optional confirmation).
 
+## Passwords And Other Protected Content
+
+An application can mark what it copies so that clipboard history tools leave it alone. Password managers do this for a copied password, recovery code, or API token. Windows' own clipboard history (Windows key + V) honours those marks, and so does Clipboard History.
+
+Marked content is skipped in full. It is never added to the history, never shown in the flyout, never printed on the bar by **Show preview**, and never written into your profile by pinning.
+
+Three marks are honoured:
+
+- `ExcludeClipboardContentFromMonitorProcessing` — asks every clipboard monitor to ignore the content. Skipped silently, as Windows does.
+- `CanIncludeInClipboardHistory` set to zero — keeps the content out of clipboard history. Skipped silently, as Windows does.
+- `Clipboard Viewer Ignore` — the long-standing convention that asks clipboard managers to skip the content. Windows' own clipboard history does not honour this one, and browsers set it on every copy made in a private window, so the flyout says a copy was skipped rather than leaving you to wonder. The note says only that the application asked, never anything about the content.
+
+If the clipboard is replaced while a copy is still being read, that copy is discarded rather than recorded against the wrong content, so a very fast run of copies can occasionally leave one out.
+
+Very occasionally the panel cannot check a copy for these marks at all, usually because another application is holding the clipboard. It leaves that copy out rather than risk recording a password, and the flyout says so. That note never shows any of the content.
+
+This is a decision the copying application makes, not one you configure. An application that sets none of these marks is recorded as normal, so treat the history as readable by anyone who can see your screen. Use **Capture filter** if you want to narrow what is recorded to a specific pattern.
+
+The same rule applies wherever else FluidBars reads the clipboard on its own initiative. A panel tool that asks to read the clipboard is refused for marked content. Pasting by hand into a FluidBars field is unaffected: the marks ask monitors to stay out, not paste targets.
+
 ## Settings
 
 | Setting | Type | Default | Description |
@@ -49,6 +69,7 @@ The panel displays the current clipboard entry count (and optionally a short pre
 - If the flyout feels cluttered, reduce the max entries count or enable duplicate suppression.
 - The capture filter regex uses standard .NET regular expression syntax. For example, `https?://\S+` captures only URLs, and `^[A-Z]+-\d+$` captures Jira-style ticket IDs.
 - Clipboard History only captures text content. Images, files, and other non-text clipboard data are not recorded.
+- Content that a password manager marks as excluded is never captured. See [Passwords and other protected content](#passwords-and-other-protected-content).
 - Pair with [Notes](Notes) in a utility bar for a complete scratchpad-and-clipboard workflow.
 
 ## Related Pages
