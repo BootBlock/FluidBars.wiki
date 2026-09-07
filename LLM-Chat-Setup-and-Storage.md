@@ -27,6 +27,12 @@ The current release stores prompt entries locally. Live provider endpoint submis
 - Ollama is available as a local provider and refreshes models from its `/api/tags` endpoint.
 - Gemini OAuth uses the shared Google desktop registration used by Google-enabled FluidBars features.
 - Azure OpenAI OAuth uses the built-in Microsoft Entra device-code flow exposed through Settings.
+- Azure OpenAI has no default address, because every resource has its own. The endpoint field shows an example and you must enter your resource root, for example `https://your-resource.openai.azure.com`.
+- Anthropic and Gemini use the provider's own fixed address, so the Add or Edit account dialog hides the endpoint field for them. Changing an existing account's provider to one of these replaces the address the account held before. The LLM section of Settings always shows the address the account will actually use.
+- An account that authenticates with an API key must use an `https://` address, unless the address is on this machine. FluidBars checks this whether or not the endpoint field is on screen.
+- Changing an account's provider clears the endpoint, the API key and the default model, because each of these belongs to one provider. Select the original provider again and the dialog restores what you had entered for it.
+- A cached model list belongs to the server it was read from, so FluidBars discards it when you point an account at a different one. Use Refresh models to read the new server's list.
+- Model lists cached by an earlier release do not record which server they came from, so FluidBars does not reuse them. Each account needs Refresh models once after upgrading. Ollama and LM Studio accounts read their list again on their own.
 
 ## Storage
 
