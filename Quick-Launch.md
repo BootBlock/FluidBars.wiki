@@ -24,6 +24,20 @@ Quick Launch buttons can point to:
 - **Files** — Open a document, spreadsheet, image, or any file in its default application.
 - **Folders** — Open a directory in File Explorer.
 
+## Targets Quick Launch Will Not Run
+
+A bar can be exported to a file, shared, and imported on another machine, and its Quick Launch buttons travel with it. Every button is therefore checked before it is run, and three kinds of button are refused:
+
+- **Network and device paths.** A target written as a network share (`\\server\share\...`, or the same path written with forward slashes) or as a Windows device path is not run, so an imported bar cannot silently start a program held on another machine. A drive letter you have mapped yourself is not affected, so a shortcut to a document on a work drive still works.
+- **Protocol addresses on the wrong kind of button.** A **Website** button must open an `http` or `https` address, and nothing else. A **Music** button may open one too, so an internet radio stream still works. A **Program**, **File** or **Music** button must otherwise point at a file or folder on this machine, or at one of the Windows shell addresses that name a location rather than carrying a command: `mailto:`, `ms-settings:`, and `shell:` addresses such as `shell:AppsFolder\…` for a Store app. A target such as `some-app://command` is not run, because Windows would otherwise hand it to whichever application is registered for that protocol, together with the button's arguments and its **Run as administrator** setting.
+- **A working directory off this machine.** The **Working directory** setting must name a folder on this machine. Windows looks for the program there before it looks anywhere else, so a remote folder could start a remote program even when the target itself reads as local. Windows also looks there for the libraries a program loads, so a remote folder matters even when the target names its own full path.
+
+A refused button does nothing when you click it. Hover it to see the reason in its tooltip. The reason is also written to the diagnostic log when logging is enabled, along with the target that was refused.
+
+Change the button's target in Bar Manager to a program or file held on this machine, or delete the button.
+
+These rules govern what a button points at, not what it then does. A button that starts a program on this machine can still pass that program any arguments it likes, so treat an imported bar's buttons as you would any other file someone sends you.
+
 ## Settings
 
 | Setting | Type | Default | Description |
