@@ -20,8 +20,8 @@ FluidBars searches each path you list, and every folder inside it, for plugin ma
 
 | Limit | Behaviour |
 |---|---|
-| **Depth** | Folders more than 16 levels below a search path are not searched. |
-| **Total folders** | The search stops after visiting 20,000 folders across all search paths. |
+| **Depth** | Folders more than 64 levels below a search path are not searched. |
+| **Total folders** | The search stops after visiting 20,000 folders in one search path. Each path has its own allowance, so an oversized path does not stop the others. |
 | **Folder links** | A junction or symbolic link is followed only when it leads outside the search path that found it, and only the first time that target is reached. A link back into the same search path is left alone, because the folders it points at are already being searched under their real path. |
 
 A folder the search cannot use does not stop the rest of it. Every other plugin still loads, and the folder appears in [Settings](Settings-Reference) → Plugins as a blocked entry that names the folder and the reason, so you can see why a plugin is missing. These entries cover a search path that does not exist, a folder this Windows account cannot read, and the two limits above. **Copy blocked report** puts the full detail and a suggested fix for every blocked entry on the clipboard.
