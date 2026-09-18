@@ -34,13 +34,20 @@ The panel can display a colour swatch of the last picked colour and/or its value
 
 ## How to Pick a Colour
 
-1. Click or activate the Colour Picker panel to start the eyedropper.
-2. Move your cursor over any area of the screen — the eyedropper follows.
-3. Click to sample the colour at the cursor position.
-4. The sampled colour appears on the panel and in the flyout with all enabled format outputs.
-5. If **Copy on pick** is enabled, the value is already on your clipboard.
+1. Hover over the Colour Picker panel to open its flyout, then select **Pick Colour from Screen**.
+2. The flyout closes and the screen holds still while you pick. The pointer becomes a crosshair, and a readout beside it shows the colour under the pointer in your default format.
+3. Move the pointer to the colour you want and click. The pick is made when you release the button, and the readout stops following the pointer as soon as you press it.
+4. The picked colour appears on the panel and in the flyout, in every format you have turned on. If **Copy on pick** is on, the value is already on your clipboard.
 
-> **Note:** Colour Picker uses screen capture to sample the pixel under the cursor. This is the same mechanism that Windows and other screen tools use for pixel-level colour reading.
+To cancel, press **Esc**, or click the right or middle mouse button. Switching to another window also cancels the pick. If the flyout was pinned, it comes back pinned when the pick is over.
+
+> **Note:** While you pick, Colour Picker shows a still picture of your screen, taken the moment you start. Your click samples that picture and is never passed to the window underneath, so picking a colour cannot also press a button, close a window or send a message. Anything that moves during the pick, such as a video, is sampled as it looked when the pick began.
+
+### Limitations
+
+- A window that blocks screen capture, such as a protected video player, is sampled as black.
+- When the Colour Picker panel sits on a desktop surface rather than on a bar, it stays on screen while you pick, so you cannot sample the pixels behind it.
+- If the screen cannot be captured, the flyout says so and no pick starts.
 
 ## Common Uses
 
