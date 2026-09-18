@@ -20,6 +20,7 @@ This page covers common FluidBars issues and how to resolve them.
 | Plugin panel is empty or shows an error | Confirm the plugin is **enabled** in its panel settings. Check the plugin's specific requirements (see below). |
 | Plugin shows stale data | Some plugins refresh on a configurable interval. Check the plugin's refresh setting and reduce the interval if needed. Or close and reopen the flyout to trigger a refresh. |
 | Plugin is not listed in the Add Panel menu | The plugin may require a custom search path. See [Custom Plugin Search Paths](Custom-Plugin-Search-Paths). |
+| No plugin at all is listed, or one folder's plugins are missing | Open Settings → Plugins and look for a blocked entry naming a folder. FluidBars reports a search path it cannot use, and still loads every plugin it did find. See [Custom Plugin Search Paths](Custom-Plugin-Search-Paths). |
 
 ### Plugin-Specific Requirements
 

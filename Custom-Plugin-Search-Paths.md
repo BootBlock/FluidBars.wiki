@@ -14,6 +14,18 @@ Each plugin must contain a `plugin-manifest.json` file that describes the plugin
 - **Optional plugins outside the installation** — Keep optional or experimental plugins in a separate folder so they do not mix with the core installation.
 - **Separating stable from experimental** — Use one path for stable third-party plugins and another for plugins you are evaluating.
 
+## How Folders Are Searched
+
+FluidBars searches each path you list, and every folder inside it, for plugin manifests. The search has limits, because a search path is any folder you choose and can be far larger than a plugin collection:
+
+| Limit | Behaviour |
+|---|---|
+| **Depth** | Folders more than 16 levels below a search path are not searched. |
+| **Total folders** | The search stops after visiting 20,000 folders across all search paths. |
+| **Folder links** | A junction or symbolic link is followed only when it leads outside the search path that found it, and only the first time that target is reached. A link back into the same search path is left alone, because the folders it points at are already being searched under their real path. |
+
+A folder the search cannot use does not stop the rest of it. Every other plugin still loads, and the folder appears in [Settings](Settings-Reference) → Plugins as a blocked entry that names the folder and the reason, so you can see why a plugin is missing. These entries cover a search path that does not exist, a folder this Windows account cannot read, and the two limits above. **Copy blocked report** puts the full detail and a suggested fix for every blocked entry on the clipboard.
+
 ## Validation and Safety
 
 FluidBars applies several validation checks to discovered plugins:
@@ -31,7 +43,8 @@ FluidBars applies several validation checks to discovered plugins:
 - **Use trusted folders only** — Plugins run with the same permissions as FluidBars. Only load plugins from directories you control and trust.
 - **Keep paths organised** — One folder per plugin or per collection makes it easier to add, remove, and update individual plugins.
 - **Restart required** — Plugin discovery runs at startup. After changing the search paths, restart FluidBars for the changes to take effect.
-- **Troubleshooting discovery** — If a plugin does not appear after adding its path, check that the manifest file exists, is valid JSON, and passes version compatibility. Enable diagnostic logging in Settings → Debugging for detailed discovery output.
+- **Troubleshooting discovery** — If a plugin does not appear after adding its path, look for a blocked entry in Settings → Plugins first, then check that the manifest file exists, is valid JSON, and passes version compatibility. Enable diagnostic logging in Settings → Debugging for detailed discovery output.
+- **Point a path at the plugins, not the drive** — A search path at the root of a drive, or at a folder that holds one, makes FluidBars walk folders that hold no plugin, and can reach the 20,000-folder limit before it finds yours.
 - **Reduce paths when troubleshooting** — If you are experiencing plugin issues, temporarily remove all custom paths to confirm the problem is not caused by a third-party plugin.
 
 ## Related Pages
