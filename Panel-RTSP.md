@@ -22,7 +22,7 @@ The RTSP Camera Feeds panel is a built-in panel for local network camera feeds. 
 5. Use the camera address fields for manual entry, or choose Run discovery to look for local cameras. Enable Include IPv6 discovery only when you want IPv6 multicast/probing included in that run.
 6. Select a brand preset and enter the camera host and port, or select a discovered camera from the results shown on the Source step and choose Use selected camera. Discovery rows can also be double-clicked.
 7. Choose an ONVIF profile when available, or select a brand URI template or custom `rtsp://` URL.
-8. Enter optional camera credentials.
+8. Enter optional camera credentials. When you edit a saved feed, this step shows the credentials that feed already has.
 9. Run the short bounded VLC connection test if you want to verify the stream before saving.
 10. Name the feed and choose flyout, snapshot, audio, and PTZ metadata options.
 
@@ -109,9 +109,17 @@ Presets provide default ports, transport defaults, hints, and URI templates. Tem
 
 ## Credentials
 
-RTSP credentials are encrypted with the current Windows user account through DPAPI. The feed settings store the protected blob, not plaintext user names or passwords. Decryption failures are treated as missing credentials, and validation messages avoid echoing secret values.
+RTSP credentials are encrypted with the current Windows user account through DPAPI. The feed settings store the protected blob, not plaintext user names or passwords. Playback, snapshots, and PTZ treat credentials they cannot decrypt as missing credentials, and validation messages avoid echoing secret values.
 
 Credentials are resolved only when an explicit wizard test, flyout preview, or popout playback session starts. Saved RTSP URLs and companion HTTP(S) snapshot or ONVIF URLs must not contain embedded user-info.
+
+### Editing or removing a camera's credentials
+
+Open the feed in the wizard and go to the Credentials step. The username and password fields show what that camera already has, so you can correct one of them without retyping the other, and the step tells you what saving will do with them.
+
+To remove a camera's credentials, clear both fields and finish the wizard. The feed is then saved without credentials, which is what you want for a camera that no longer asks for them.
+
+If the saved credentials were encrypted by a different Windows account, FluidBars cannot read them and the camera cannot authenticate with them. The step says so and leaves both fields empty. Enter a username and password to replace them, tick **Remove the saved credentials** to discard them, or leave the step alone to keep them as they are.
 
 ## Third-Party Playback Notices
 
