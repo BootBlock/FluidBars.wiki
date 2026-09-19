@@ -42,6 +42,26 @@ Plugin Hub currently supports:
 
 Plugin Hub uses host-managed installation/removal and then refreshes the plugin catalogue so UI state reflects runtime state.
 
+## Package Verification
+
+Every plugin package that Plugin Hub installs or updates is verified before it is unpacked. Since 0.40.0:
+
+- The package is downloaded only over HTTPS. An entry whose download address is not an absolute `https://` URL cannot be installed, and a download that is redirected to a non-HTTPS address is refused.
+- The package must match the checksum its source publishes. The downloaded archive is hashed as it arrives and compared with the entry's checksum. On a mismatch, nothing is installed and the error shows both the expected and the received checksum.
+- An entry that publishes no checksum, or a malformed one, cannot be installed, because there is nothing to verify it against.
+- A package download that does not finish within 60 seconds is abandoned.
+
+### For feed publishers
+
+Each feed entry names its package with two fields:
+
+| Field | Required | Format |
+| --- | --- | --- |
+| `downloadUri` | Yes | An absolute `https://` URL for the package archive. |
+| `packageHash` | Yes | `sha256:` followed by the 64 hexadecimal digits of the SHA-256 hash of the archive file, for example `sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08`. |
+
+The hash covers the exact bytes of the archive that `downloadUri` serves. Publish a new checksum whenever the archive changes. On Windows, `Get-FileHash -Algorithm SHA256 <archive>` gives the digits to use.
+
 ## Notes
 
 - Plugin Hub is built in and not removable.
