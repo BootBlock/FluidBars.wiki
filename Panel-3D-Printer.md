@@ -147,6 +147,12 @@ The panel does not initialize camera image surfaces while the flyout is hidden. 
 
 Trend history uses bounded in-memory buffers for opted-in telemetry fields. Enable history globally, set the maximum points per field, and toggle trends per flyout field from the Flyout Layout card. Trend buffers are not persisted across app restarts.
 
+## When A Printer Cannot Be Reached
+
+A printer that does not answer needs no action from you. Every backend keeps trying on its own, whether the printer was switched off before FluidBars started, was rebooted, or dropped off the network later. The flyout status reports why the last attempt failed and how long the panel will wait before the next one, and that wait grows while the printer stays away. The panel returns to live status by itself once the printer answers.
+
+The Diagnostics card states which of these the panel is actually doing: holding a live backend connection, waiting to reconnect, or sitting on a backend with no registered provider. Refresh in the flyout still forces an immediate attempt if you would rather not wait.
+
 ## Discovery
 
 mDNS/Bonjour discovery is optional and never runs automatically. To use it:
