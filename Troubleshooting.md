@@ -18,6 +18,7 @@ This page covers common FluidBars issues and how to resolve them.
 | Symptom | Check |
 |---|---|
 | Plugin panel is empty or shows an error | Confirm the plugin is **enabled** in its panel settings. Check the plugin's specific requirements (see below). |
+| Plugin panel shows an error saying the plugin did not finish starting, or a plugin's tray icon never appears | FluidBars gives each plugin 30 seconds to start. If a plugin is still starting after that, FluidBars stops waiting for it and asks it to stop, so it cannot keep its panel from closing or FluidBars from exiting. Its panel shows the error in place of the plugin, and its tray icon is left out of the notification area. The cause is usually a network service the plugin waits for, or a fault in the plugin itself. Check that service, then restart FluidBars to try again. If it keeps happening, report it to the plugin's author. |
 | Plugin shows stale data | Some plugins refresh on a configurable interval. Check the plugin's refresh setting and reduce the interval if needed. Or close and reopen the flyout to trigger a refresh. |
 | Plugin is not listed in the Add Panel menu | The plugin may require a custom search path. See [Custom Plugin Search Paths](Custom-Plugin-Search-Paths). |
 | No plugin at all is listed, or one folder's plugins are missing | Open Settings → Plugins and look for a blocked entry naming a folder. FluidBars reports a search path it cannot use, and still loads every plugin it did find. See [Custom Plugin Search Paths](Custom-Plugin-Search-Paths). |
