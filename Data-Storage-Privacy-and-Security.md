@@ -50,6 +50,7 @@ No telemetry, usage data, or analytics are collected by FluidBars itself.
 - **Local-first design** — All configuration and plugin data defaults to local storage. Features that need network access are opt-in and per-plugin.
 - **Atomic writes** — Profile saves use a write-to-temporary-file-then-rename pattern to prevent corruption from partial writes.
 - **Automatic recovery** — If a profile file is corrupted, FluidBars automatically falls back to the most recent valid backup.
+- **Files from another version are kept, never overwritten** — A configuration or window-state file written by a different version of FluidBars is renamed rather than replaced, and a notification names the file. See [Profiles, Backup, Import, and Export](Profiles-Backup-Import-and-Export).
 
 ## Privacy Considerations
 

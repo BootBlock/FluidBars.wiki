@@ -61,6 +61,17 @@ The number of retained backups is configured in [Settings](Settings-Reference) �
 
 If the main configuration file fails to load, FluidBars automatically iterates through the backup files from newest to oldest and restores the first valid one. The restored backup is written back as the primary configuration file, so the recovery is transparent.
 
+### Files From a Different Version
+
+Every configuration file records the format version that wrote it. FluidBars reads its own format version only, so a file written by a different version is never partly applied.
+
+- **A file from a newer version** — If you run an older version after a newer one, the newer configuration is kept under a new name in the same folder, `{profileId}.newer-version.json`, and FluidBars starts from the newest backup it can read, or from a default layout. A notification tells you which file was kept. Reinstall the newer version and rename that file back to `{profileId}.json` to return to it.
+- **A file from a version before the workspace redesign** — Such a file is not migrated. It is kept as `{profileId}.pre-redesign.json` and a default layout is created, with the same notification.
+- **Desktop surface and popout window positions** — These are saved beside the configuration and follow the same rule. A file from a newer version is kept as `state.newer-version.json` in its own folder.
+- **Importing a settings or profile file** — A file written in a format version this build cannot read is reported in the Settings window with a message that names the version. Nothing is imported.
+
+FluidBars never deletes a file it has kept in this way, so the files stay until you remove them.
+
 ## Managing Saved Profiles
 
 Use [Settings Reference](Settings-Reference) → **Profiles** to:
