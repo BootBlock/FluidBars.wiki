@@ -103,6 +103,7 @@ Dropbox refresh tokens are stored under `%LOCALAPPDATA%\FluidBars\CloudStorage\.
 - Use `mostFull` for the compact panel when you want the most constrained account to stay visible automatically.
 - If you only care about one provider and want the shortest compact text, configure a single provider and select it explicitly as the compact provider.
 - Google Drive sign-out also signs out the shared Google account used by [Gmail](Gmail) and Agenda in [Calendar and Date](Calendar-and-Date).
+- For Google Drive, a temporary Google outage or rate limit does not ask you to sign in again. The provider card keeps its last snapshot with a warning, or shows **Unavailable** if nothing is cached yet, and asks for a new sign-in only when Google has refused the saved sign-in.
 - The panel keeps the last good snapshot when a provider refresh fails, so cached-data warnings are usually more useful than removing the provider and re-adding it.
 
 ## Related Pages

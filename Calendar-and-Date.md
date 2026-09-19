@@ -121,6 +121,7 @@ To enable ICS Agenda:
 - The format string follows standard .NET date-time patterns. Use `ddd` for abbreviated day names, `dddd` for full day names, `MMM` for abbreviated month names, and `MMMM` for full month names.
 - If you only need a minimal date label, a format like `d MMM` produces compact output such as "11 Apr".
 - The first-day-of-week setting only changes the calendar grid layout. It does not affect the date format string.
+- In Google mode, a temporary Google outage or rate limit does not ask you to sign in again. The panel shows the cached agenda with a warning, or **Unavailable** if nothing is cached yet, and asks for a new sign-in only when Google has refused the saved sign-in.
 - In Google mode, Agenda sign-out also signs out the shared Google account used by [Gmail](Gmail) and Google Drive in [Cloud Storage Quota](Cloud-Storage-Quota).
 - In ICS mode, the panel reads the configured feed URL directly and does not require sign-in.
 - This plugin pairs naturally with [Clock](Clock) — together they cover both time and date in a small footprint.
