@@ -58,7 +58,7 @@ The grid popout remembers bounds and lock state, but it does not restore open au
 
 The popout header includes a fullscreen button when the host supports it. The popout context menu also exposes Layout controls for fullscreen, window lock, and aspect-ratio locking. Aspect-ratio locking is enabled automatically only when the saved stream metadata includes real width and height values. The Order menu lets you switch always-on-top or always-on-bottom behavior, and those order choices persist with the popout state.
 
-Feeds with ONVIF PTZ metadata also show a PTZ overlay in the popout. The overlay uses the same hold-to-move behavior as the flyout, and keyboard arrow keys pan or tilt while a PTZ button has focus. Page Up and Page Down control zoom. Closing the popout or moving focus away from the overlay sends `Stop`.
+Feeds with ONVIF PTZ metadata also show a PTZ overlay in the popout. The overlay uses the same hold-to-move behavior as the flyout, and keyboard arrow keys pan or tilt while a PTZ button has focus. Page Up and Page Down control zoom. Closing the popout or moving focus away from the overlay sends `Stop`. If a stop fails, the overlay shows the same warning as the flyout row.
 
 Closing a flyout stops preview-only playback. Popout and grid playback remain attached until their windows close.
 
@@ -66,7 +66,14 @@ Closing a flyout stops preview-only playback. Popout and grid playback remain at
 
 PTZ is available only for feeds saved from an ONVIF profile that returned PTZ metadata and has an ONVIF endpoint. FluidBars sends ONVIF PTZ SOAP requests over HTTP(S) using the same saved credentials as playback tests and profile resolution.
 
-Movement uses ONVIF `ContinuousMove` with bounded pan, tilt, and zoom velocities, throttled to about 10 commands per second. Every movement surface is designed around stop safety: pointer release, pointer leave, pointer cancel, focus loss, flyout close, popout unload, and panel disposal all attempt an ONVIF `Stop` command. PTZ errors are shown as redacted status messages and do not echo camera credentials.
+Movement uses ONVIF `ContinuousMove` with bounded pan, tilt, and zoom velocities, throttled to about 10 commands per second for each camera. Every movement surface is designed around stop safety: pointer release, pointer leave, pointer cancel, focus loss, flyout close, popout unload, and panel disposal all send an ONVIF `Stop` command. PTZ errors are shown as redacted status messages and do not echo camera credentials.
+
+FluidBars treats a camera as possibly moving from the moment it sends a movement command until the camera confirms a stop:
+
+- If a movement command times out or its reply is lost, the camera may still have acted on it, so FluidBars sends `Stop` straight away. A movement command the camera refuses, for example because the credentials are wrong, needs no stop.
+- A stop that fails or times out is retried up to three times. If none of the attempts reaches the camera, the feed shows **PTZ stop failed. The camera may still be moving.** The warning stays until the camera confirms a stop or a movement, and every later release or focus change sends the stop again.
+- Removing the panel or exiting FluidBars sends the stop before anything else closes, and waits up to four seconds for the camera to confirm it. A stop still in progress after that keeps trying in the background while FluidBars runs.
+- A stop always goes to the camera the last movement went to. If you change a feed's ONVIF endpoint, profile, or credentials, the next stop still reaches a camera that may still be moving, and it uses the feed's current credentials. A previous camera the feed no longer points at gets one full round of stop attempts. If those fail, the warning is shown, and FluidBars then stops tracking that camera.
 
 ## Diagnostics
 
@@ -129,6 +136,8 @@ If discovery finds no devices, check that the camera and Windows machine are on 
 If playback does not start, try TCP transport first. Auto transport uses TCP-first behavior; UDP can be useful on some cameras but is more likely to be blocked by firewalls or network equipment. Some cameras require choosing the sub-stream or a lower-resolution profile if the main stream codec is unsupported by the bundled LibVLC build.
 
 If snapshots do not appear, confirm the camera's ONVIF snapshot URI is reachable and that the saved credentials are valid. Snapshot refresh runs only while the flyout is open.
+
+If the feed shows **PTZ stop failed. The camera may still be moving.**, FluidBars could not confirm that the camera stopped. Check that the camera is reachable and that the saved credentials are valid, then press and release any PTZ button to send the stop again. If the camera's password changed, update it in the feed's settings first. The next stop uses the new password.
 
 If PTZ controls are missing, re-run ONVIF profile resolution or edit the feed and choose a profile that returns `PTZConfiguration`. Some cameras expose video through RTSP but do not expose PTZ through ONVIF, or require a different user permission for movement commands.
 
