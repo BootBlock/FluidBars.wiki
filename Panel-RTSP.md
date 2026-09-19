@@ -28,7 +28,7 @@ The RTSP Camera Feeds panel is a built-in panel for local network camera feeds. 
 
 The wizard saves only sanitized RTSP URLs. If a template or custom URL contains `user:password@`, FluidBars strips that user-info before persistence. Enter credentials in the Credentials step instead.
 
-If an ONVIF camera rejects unauthenticated profile resolution, the wizard keeps the discovered ONVIF endpoint, moves to the Credentials step, and retries profile enumeration after you enter the camera username and password. Authentication failures, empty profile responses, and service/transport failures are reported separately without echoing credential values.
+If an ONVIF camera rejects unauthenticated profile resolution, the wizard keeps the discovered ONVIF endpoint, moves to the Credentials step, and retries profile enumeration after you enter the camera username and password. When the feed already has credentials, the wizard resolves profiles with them and reports a rejection on the Profile step. A rejected retry does not hold you on the Credentials step: the wizard reports it and lets you continue with a template or a custom URL. Authentication failures, empty profile responses, and service/transport failures are reported separately without echoing credential values.
 
 ## Runtime Panel
 
