@@ -44,6 +44,19 @@ When you open a message to read it, additional action buttons appear for that me
 
 The first time you use an action that changes a message (mark as read, star, archive, or delete), the plugin requests Gmail's modify permission through Google's incremental authorization.
 
+### When Gmail Cannot Be Checked
+
+If a check fails, the panel keeps the last mail it loaded rather than showing an empty inbox. This can happen when Gmail is limiting requests, Gmail or Google sign-in is temporarily unavailable, the network or a proxy is down, or Google no longer accepts the saved sign-in.
+
+- The mail icon and the unread count turn red. The count is the last one Gmail reported.
+- The flyout says that Gmail could not be refreshed, why, and the time of the mail it is showing. If nothing has loaded yet, it says that Gmail could not be loaded, and it does not show **No unread messages.**
+- **No unread messages.** only ever means that Gmail reported no unread mail.
+- The next successful check clears the warning. Select **Refresh** to try again at once.
+- If more messages fail to load as you scroll, a note under the list says so. Scroll again to retry.
+- If an action on an open message fails (mark as read, star, archive or delete), the message stays where it was, and a note under its date says why.
+
+A temporary Google outage or rate limit does not sign you out. The flyout asks you to sign out and sign in again only when Google has refused the saved sign-in.
+
 ## Settings
 
 ### Plugin Settings
