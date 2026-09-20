@@ -55,7 +55,7 @@ Hovering over the panel opens a flyout with a full overview:
 - The Carbon Intensity API updates every 30 minutes (each half-hour settlement period). Setting the refresh interval below 30 minutes will not produce fresher data, but it ensures you pick up new data soon after it is published.
 - The API is free and requires no authentication or API key. However, outbound HTTPS access to `api.carbonintensity.org.uk` is required.
 - If you only care about renewable share, disable the fossil fuels and other sources panels in settings to keep the bar compact.
-- The flyout sections are collapsible — collapse categories you rarely inspect to keep the flyout tidy.
+- The flyout sections are collapsible — collapse categories you rarely inspect to keep the flyout tidy. FluidBars remembers which sections you collapsed, including after a restart.
 
 ## Data Source
 
