@@ -94,9 +94,13 @@ By default, changes apply to **this flyout only**. The window footer also lets y
 
 Applying a scope copies the override bag onto the targeted flyouts and persists it for each — it does not change any bar's saved appearance defaults, so flyouts that you have not targeted keep inheriting as before.
 
+## Collapsible Sections
+
+Many flyouts group their content into sections with a header you can click to collapse or expand. Each panel remembers which of its sections you left collapsed, and restores them the next time the flyout opens and after a restart.
+
 ## Persistence Notes
 
-Flyout position, width, height, and lock state are stored in the panel's settings under a dedicated subkey. Importing or exporting a profile carries this layout state with it. Resetting a panel's settings via the Bar Manager clears the saved flyout layout along with the rest of the panel's state.
+Flyout position, width, height, and lock state are stored in the panel's settings under a dedicated subkey, and the collapsed sections alongside them. Importing or exporting a profile carries this layout state with it. Resetting a panel's settings via the Bar Manager clears the saved flyout layout along with the rest of the panel's state.
 
 ## See Also
 
