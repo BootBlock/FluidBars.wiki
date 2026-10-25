@@ -29,7 +29,7 @@ Right-click an item (or press the context-menu key) to open its menu. The summar
 | **Remove read** | Removes every item you have already opened. |
 | **Remove all** | Removes every item in the list, read or not. New items still appear as the feeds publish them. |
 | **Copy URL** | Copies the item's link to the clipboard. |
-| **Block ▸ Author / Category / Title** | Never shows items by that author, in that category, or with that title again. An item in several categories lists each one under **Category**. Blocks ignore upper and lower case. |
+| **Block ▸ Author / Category / Title** | Never shows items by that author, in that category, or with that title again. **Author** and **Category** show the value they block at the right of the menu, so you can see what a click blocks before you make it. A long value is cut short there, and its tooltip shows it in full. An item in several categories lists each one under **Category**. Blocks ignore upper and lower case and extra spaces. |
 
 ## Favourites
 
