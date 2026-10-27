@@ -47,6 +47,8 @@ Common locations include:
 - `exports\...`
 - `Secrets\...`
 
+`store.json` records the format version that wrote it. If a newer version of FluidBars wrote it in a format this version cannot read, FluidBars leaves the file unchanged, does not fall back to an older copy, and reports the problem in LLM Chat and in Settings. Settings that a newer version added in the same format are kept and written back unchanged. See [Settings a Newer Version Added](Profiles-Backup-Import-and-Export#settings-a-newer-version-added).
+
 ## Security Notes
 
 - Plaintext provider secrets are not stored in panel settings.
