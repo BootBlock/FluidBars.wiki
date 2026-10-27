@@ -24,7 +24,11 @@ Yes. Each bar contains independent **panel instances**. You can add the same plu
 
 ### What happens if I start FluidBars while it is already running?
 
-Only one copy of FluidBars runs in each Windows session, so two copies never write the same settings at once. Starting it again brings the running copy forward instead. If you start it while it is still closing, the new launch waits for the old copy to finish and then starts (from 0.40.0).
+Only one copy of FluidBars runs in each Windows session, so two copies never write the same settings at once. Starting it again brings the running copy forward instead. From 0.40.0:
+
+- If you start it while it is still starting, the running copy comes forward as soon as it is ready.
+- If you start it while it is closing, the new launch waits for the old copy to finish, then starts.
+- This works whether or not either copy runs as administrator.
 
 ## Configuration
 
