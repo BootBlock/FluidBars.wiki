@@ -64,7 +64,7 @@ OctoPrint status uses adaptive polling. It reads connection, job, printer, last-
 10. Leave Allow Self-Signed TLS enabled for the printer's local certificate unless you have deliberately installed a trusted certificate path.
 11. Use Test to verify the endpoint, TLS setting, serial/device ID, and access code before selecting the profile for the active panel.
 
-Bambu LAN status uses local MQTT topics `device/{serial}/report` and `device/{serial}/request` with username `bblp` and the saved LAN access code. FluidBars requests a status snapshot when the profile starts, then prefers report events and uses conservative fallback polling so it does not spam `pushall` requests.
+Bambu LAN status uses local MQTT topics `device/{serial}/report` and `device/{serial}/request` with username `bblp` and the saved LAN access code. FluidBars requests a status snapshot when the profile starts, then prefers report events. If the report connection drops, it reconnects to report events by itself, and it keeps any fallback polling conservative so it does not spam `pushall` requests.
 
 The Bambu adapter exposes only chamber-light on/off commands through the local MQTT `system.ledctrl` command. Enable `Chamber light on` and `Chamber light off` in the Commands card to show the flyout buttons. Pause, resume, stop, temperature, fan, print-start, and other modifying commands remain unavailable until command behavior is fixture-backed and validated across firmware variants.
 The Bambu camera is exposed as a still-image source when the printer reports an onboard `ipcam` device. Bambu's LAN camera is not a normal HTTP image URL; FluidBars reads authenticated JPEG frames from the printer's local TLS camera service on TCP port 6000 using the saved LAN access code, then exposes those frames to the WinUI image surface through a private loopback URL. The loopback URL contains no access code and is bound to `127.0.0.1` for the current app session.
@@ -150,6 +150,8 @@ Trend history uses bounded in-memory buffers for opted-in telemetry fields. Enab
 ## When A Printer Cannot Be Reached
 
 A printer that does not answer needs no action from you. Every backend keeps trying on its own, whether the printer was switched off before FluidBars started, was rebooted, or dropped off the network later. The flyout status reports why the last attempt failed and how long the panel will wait before the next one, and that wait grows while the printer stays away. The panel returns to live status by itself once the printer answers.
+
+Klipper / Moonraker and Bambu Lab LAN printers push live updates over an event stream: the Moonraker WebSocket, or Bambu LAN MQTT report events. When that stream drops, for example during a router reboot, a short Wi-Fi outage or a printer that loses power, the panel says so at once and keeps the printer current by polling it. It then reopens the stream, and returns to live push updates as soon as the printer accepts it, so one short outage no longer leaves a Bambu panel on its five-minute polling interval for the rest of the session. A stream that keeps dropping, or a printer that keeps refusing it, is retried less and less often, but never less often than the printer is polled. Since 0.40.0.
 
 The Diagnostics card states which of these the panel is actually doing: holding a live backend connection, waiting to reconnect, or sitting on a backend with no registered provider. Refresh in the flyout still forces an immediate attempt if you would rather not wait.
 
