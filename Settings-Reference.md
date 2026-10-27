@@ -30,6 +30,7 @@ The Settings window has a left-side navigation with these sections:
 | Application Theme | Choice | `System` | The theme for the Settings window and Bar Manager UI. Options: **System** (follow Windows), **Light**, **Dark**. This does not affect individual bar themes — those are configured per-bar in the [Bar Manager](Bar-Manager). |
 | Edge-Dock Snap | Boolean | `true` | When enabled, dragging an unlocked floating bar near a monitor edge snaps it to that edge and converts it to a docked bar with the correct orientation. Snap is evaluated only when you release the bar, not while you are still dragging. |
 | Edge-Dock Snap Tolerance | Number (px) | `20` | How close (in pixels) the bar must be to a monitor's work-area edge before it snaps on release. Clamped to `0`–`200`. |
+| Hold the Control key to enable panel dragging within a Bar | Boolean | `true` | While the Bar Manager is closed, a panel moves along its bar only when you hold **Ctrl** as you start the drag. Turn it off to drag panels freely. While the Bar Manager is open, panels can always be dragged. See [Moving Panels on the Bar](Panels-Layout-and-Alignment#moving-panels-on-the-bar). |
 
 > Hold **Shift** while dropping a bar to temporarily disable edge-dock snap, even when the feature is turned on.
 

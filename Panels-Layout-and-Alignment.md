@@ -25,7 +25,7 @@ You can control where a panel sits within the bar's layout:
 | **Horizontal Position** | Default, Start, End | Where the panel is placed along the horizontal axis. Use Start to push it to the left, End to push it to the right. |
 | **Vertical Position** | Default, Start, End | Where the panel is placed along the vertical axis. Use Start to push it to the top, End to push it to the bottom. |
 
-**Default** places the panel in its natural order alongside other panels. **Start** and **End** let you anchor panels to specific sides of the bar — for example, placing a clock at the right end of a horizontal bar.
+**Default** places the panel in its natural order alongside other panels. **Start** and **End** let you anchor panels to specific sides of the bar — for example, placing a clock at the right end of a horizontal bar. The Clock and Volume panels sit at the end of the bar by default; every other panel sits at the start.
 
 ## Sharing a Slot
 
@@ -33,13 +33,20 @@ Panels normally sit one after another along the bar, each in a **slot** of its o
 
 To put panels in one slot:
 
-- **On the bar** — drag a panel (hold Ctrl first while the Bar Manager is closed) onto the left or right side of another panel (top or bottom side in a horizontal bar). A blue edge shows where it will go. Drop it on the top or bottom part instead (left or right part in a horizontal bar) to place it before or after the other panel's whole slot.
+- **On the bar** — drag a panel onto the left or right side of another panel (top or bottom side in a horizontal bar). A blue edge shows where it will go. Drop it on the top or bottom part instead (left or right part in a horizontal bar) to place it before or after the other panel's whole slot. Dropping it on the grip between two panels that already share a slot places it beside the panel on that side of the grip.
 - **In the Bar Manager tree** — drag a panel onto the middle of another panel's row to place it beside that panel. Drop it on the top or bottom edge of a row to place it before or after that slot. A link icon marks every panel that shares a slot, and its tooltip names the other panels.
 - **With a command** — right-click a panel in the tree, or open its **Detail** page, and choose **Place beside previous panel**, **Place beside next panel** or **Move to its own slot**.
 
-Panels in a slot share the bar's width (or height) equally at first. While the Bar Manager is open, a grip sits between them: drag it to change how much space each panel gets.
+Panels in a slot share the bar's width (or height) equally at first. While the Bar Manager is open, a grip sits between them: drag it to change how much space each panel gets. The grips are hidden while the bar's panels or the whole layout are locked.
 
-A slot takes the length along the bar of its longest panel. When every panel in a slot has a fixed length, the resize grip between slots resizes all of them together. A slot sits at the same end of the bar as its first panel, so a panel that joins a slot takes that panel's **Horizontal Position** and **Vertical Position**.
+A slot takes the length along the bar of its longest panel. When every panel in a slot has a fixed length, the resize grip between slots resizes all of them together; a panel that stretches or sizes itself keeps its own length. All the panels of a slot sit at the same end of the bar:
+
+- A panel that joins a slot moves to the end of the bar the slot is at, even when its own **Default** position would put it at the other end (for example, a panel placed beside Volume).
+- Changing **Horizontal Position** or **Vertical Position** for any panel in a slot moves the whole slot.
+
+## Moving Panels on the Bar
+
+While the [Bar Manager](Bar-Manager) is open, drag any panel on the bar to move it. While the Bar Manager is closed, hold **Ctrl** as you start the drag, so an ordinary click or drag still reaches the panel and the bar. Right-click the bar to see the reminder **Hold Ctrl and drag a panel to move it**. To drag panels without holding Ctrl, turn off **Hold the Control key to enable panel dragging within a Bar** in [Settings](Settings-Reference#interface). A bar whose panels are locked never moves its panels.
 
 ## Content Alignment
 
