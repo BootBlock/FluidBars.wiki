@@ -29,6 +29,7 @@ FluidBars ships with a broad built-in plugin surface. This page is the index; ev
 - [Web Search](Web-Search)
 - [App Menu](App-Menu)
 - [LLM Chat](LLM-Chat)
+- [Claude Analytics](Claude-Analytics)
 
 ## Media, Power, and Controls
 

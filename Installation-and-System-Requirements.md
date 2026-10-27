@@ -20,7 +20,7 @@ FluidBars is distributed as an installer, `FluidBars-Setup-<version>.exe`, attac
 2. Choose whether to install for your account only (no administrator rights needed) or for every account on the PC (Windows asks for administrator approval).
 3. Accept the licence agreement, choose a folder and optional shortcuts, and finish. The last page offers to launch FluidBars.
 
-If the Microsoft Edge WebView2 Runtime is missing, the installer downloads and installs it. Only the Claude.ai sign-in of the **Claude Analytics** plugin needs it, so FluidBars still installs if that step fails, and the installer says how to add the runtime later.
+If the Microsoft Edge WebView2 Runtime is missing, the installer downloads and installs it. Only the Claude.ai sign-in of the [Claude Analytics](Claude-Analytics#setting-up-claudeai-account-mode) plugin needs it, so FluidBars still installs if that step fails, and the installer says how to add the runtime later.
 
 ### Upgrading
 
