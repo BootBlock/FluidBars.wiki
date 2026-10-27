@@ -15,7 +15,13 @@ RSS Feeds reads RSS and Atom feeds with configurable auto-refresh, displaying he
 
 On a vertical bar the panel lists the latest headlines under a header with a favourites button and a refresh button. On a horizontal bar the headlines scroll past as a ticker. New items are highlighted until a later refresh brings newer ones, and items you have opened are dimmed so unread items stand out.
 
-Hover an item to open its summary. With **Align Preview With Hovered Item** turned on, the summary opens level with the item under the pointer; otherwise it opens at the start of the panel.
+Hover an item to open its summary. The item is lit while you point at it and while its summary is open, so you can always see which item the summary belongs to. You can move the pointer straight from the item onto the summary: the summary stays open while the pointer crosses the gap between the panel and the summary. With **Align Preview With Hovered Item** turned on, the summary opens level with the item under the pointer; otherwise it opens at the start of the panel.
+
+## Grouping a Feed
+
+Turn on **Show in Its Own Group** for a feed on the panel's **Items** tab, and the panel shows that feed's items under a small header with the feed's name and its count of unread items. Click the header to fold the group's items away, and click it again to show them. The panel remembers which groups you folded.
+
+Groups appear in the order of the feed list. The items of every feed that is not grouped stay together in one list, where the first of those feeds appears in the feed list. **Max items** applies to each group, and to the list of items that are not grouped, so a busy feed never pushes a quiet group out of view. On a horizontal bar the ticker shows each group's name before its items.
 
 ## The Item Menu
 
@@ -43,17 +49,30 @@ Open the panel in the Bar Manager and choose the **Items** tab. Besides the list
 - **Blocked** — see, add or lift the blocked authors, categories and titles. Lifting a block brings its items back.
 - **Read and Removed Items** — mark every item as unread, or bring back every removed item. The panel keeps up to 2,000 of each and forgets the oldest first.
 
+## Mouse Buttons
+
+The **Mouse Buttons** card on the panel's **Settings** tab sets what the middle button and the two side buttons of the mouse do when you press them inside the panel:
+
+| Action | What it does |
+|---|---|
+| **No action** | The button does nothing in the panel. This is the default. |
+| **Remove read** | Removes every item you have already opened, the same as the item menu's **Remove read**. |
+| **Remove all** | Removes every item in the list, the same as the item menu's **Remove all**. |
+| **Remove under pointer** | Removes the item under the pointer. A press on a group header or on empty space does nothing. |
+
+The buttons do nothing while the panel shows your favourites.
+
 ## Settings
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| **Max items** | Number | 50 | Maximum number of feed items to display. |
+| **Max items** | Number | 50 | Maximum number of feed items to display in each group, and in the list of feeds that are not grouped. |
 | **Sort order** | Choice | Newest | How items are sorted. **Newest** shows the most recent items first. **Oldest** reverses the order. **Alphabetical** sorts by title. |
 | **Refresh interval (minutes)** | Number | 15 | How often feeds are re-fetched. Set to 0 to disable auto-refresh (manual refresh only). |
 | **Wrap items** | Boolean | Off | Allow feed item titles to wrap to multiple lines. When off, long titles are truncated. |
 | **Align Preview With Hovered Item** | Boolean | Off | Open an item's summary level with the item under the pointer, instead of at the start of the panel. |
 
-Feed URLs and their display names are set on the panel's **Items** tab in the Bar Manager.
+The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2)** actions are set on the **Mouse Buttons** card (see above). Feed URLs, their display names and **Show in Its Own Group** are set on the panel's **Items** tab in the Bar Manager.
 
 ## Common Uses
 
@@ -65,6 +84,8 @@ Feed URLs and their display names are set on the panel's **Items** tab in the Ba
 ## Tips
 
 - Start with a small number of high-value feeds rather than subscribing to dozens at once. Too many feeds can make the item list noisy and hard to scan.
+- Group a feed that publishes a lot, such as a Reddit feed, so its items stay together and you can fold them away when you want to read the rest.
+- Set the middle button to **Remove under pointer** to clear items you have no interest in with one click.
 - Block a noisy category or a recurring title, such as a daily digest, rather than removing its items one by one.
 - **Newest** sort order is usually the best default — it surfaces the most recent content at the top so you see what is new immediately.
 - Set the refresh interval based on how often the feeds you follow publish new content. News feeds might benefit from 15–30 minute intervals, while blogs that update weekly can use 60 minutes or more.
