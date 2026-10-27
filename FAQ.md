@@ -22,6 +22,10 @@ Yes. Each bar has its own set of plugins, its own appearance settings (theme, ba
 
 Yes. Each bar contains independent **panel instances**. You can add the same plugin to multiple bars, and each instance has its own settings. For example, you could have a Clock in a top bar showing 24-hour format and another Clock in a side bar showing 12-hour format.
 
+### What happens if I start FluidBars while it is already running?
+
+Only one copy of FluidBars runs in each Windows session, so two copies never write the same settings at once. Starting it again brings the running copy forward instead. If you start it while it is still closing, the new launch waits for the old copy to finish and then starts (from 0.40.0).
+
 ## Configuration
 
 ### Where are my settings stored?
