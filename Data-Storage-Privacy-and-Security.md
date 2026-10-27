@@ -61,7 +61,7 @@ No telemetry, usage data, or analytics are collected by FluidBars itself.
 - **Gmail** uses OAuth authentication with Google. FluidBars stores only the OAuth token locally — it does not store your Google password.
 - **LLM Chat** sends your prompts and attachments to the configured AI provider. Conversation data is stored locally. Review your provider's privacy policy for how they handle prompts.
 - **Clipboard History** stores clipboard content locally. If you copy sensitive data, it will appear in the clipboard history until it is cleared or ages out. Content that the copying application marks as excluded is the exception: password managers mark a copied password so that clipboard history tools leave it alone, and Clipboard History honours those marks in the same way Windows' own clipboard history does. See [Clipboard History](Clipboard-History) for what is and is not covered.
-- **Claude Analytics** stores only the claude.ai session cookie after you sign in, encrypted for your Windows account. It never sees your claude.ai password or two-factor code. See [Claude Analytics](Claude-Analytics#data-and-privacy).
+- **Claude Analytics** stores only the claude.ai session cookie and the organisation and device identifiers claude.ai sets, encrypted for your Windows account. It never sees your claude.ai password or two-factor code. See [Claude Analytics](Claude-Analytics#data-and-privacy).
 - **Privacy Indicators** reads Windows Capability Access Manager registry keys to detect camera, microphone, screen capture, and location usage. No data is sent externally.
 
 ## Tips
