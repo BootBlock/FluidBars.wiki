@@ -69,6 +69,13 @@ Every configuration file records the format version that wrote it. FluidBars rea
 - **A file from a version before the workspace redesign** — Such a file is not migrated. It is kept as `{profileId}.pre-redesign.json` and a default layout is created, with the same notification.
 - **Desktop surface and popout window positions** — These are saved beside the configuration and follow the same rule. A file from a newer version is kept as `state.newer-version.json` in its own folder.
 - **Importing a settings or profile file** — A file written in a format version this build cannot read is reported in the Settings window with a message that names the version. Nothing is imported.
+- **Importing a theme file** — A theme file written in a format version this build cannot read is refused in the same way, with a message that names the version.
+
+### Settings a Newer Version Added
+
+A newer version of FluidBars can add settings that an older version does not know about. When FluidBars opens a file that holds such settings, it keeps them and writes them back unchanged the next time it saves, even after you edit the same bar, panel or profile. It does not apply them, because it does not know what they do.
+
+This applies to your configuration, settings and profile files you import or export, exported bars, theme files, LLM Chat storage, and the Home Assistant panel's chip and badge settings. A theme or a profile that someone shares with you therefore keeps everything they put in it, even if your version cannot use all of it, and passes it on intact when you export it again. Settings are kept from 0.40.0 onwards.
 
 FluidBars never deletes a file it has kept in this way, so the files stay until you remove them.
 
