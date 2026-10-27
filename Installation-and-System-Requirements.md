@@ -14,12 +14,25 @@ FluidBars is a self-contained application. It does not require a separate .NET r
 
 ## Installation
 
-FluidBars is distributed as a self-contained build. To install:
+FluidBars is distributed as an installer, `FluidBars-Setup-<version>.exe`, attached to each [release](https://github.com/BootBlock/FluidBars/releases). To install:
 
-1. Extract the distribution archive to a folder of your choice.
-2. Run `FluidBars.App.exe` from the extracted folder.
+1. Download the installer from the latest release and run it.
+2. Choose whether to install for your account only (no administrator rights needed) or for every account on the PC (Windows asks for administrator approval).
+3. Accept the licence agreement, choose a folder and optional shortcuts, and finish. The last page offers to launch FluidBars.
 
-There is no traditional installer — the application runs directly from the extracted directory.
+If the Microsoft Edge WebView2 Runtime is missing, the installer downloads and installs it. Only the Claude.ai sign-in of the **Claude Analytics** plugin needs it, so FluidBars still installs if that step fails, and the installer says how to add the runtime later.
+
+### Upgrading
+
+Run a newer installer over the installed version. It reuses the same folder, install type and shortcuts, closes FluidBars if it is running, and removes the files of the earlier version before it installs the new ones, so nothing a newer version no longer ships is left behind. Your settings, profiles and plugin data are kept.
+
+FluidBars can also update itself. When **Check for Updates** is on in [Settings](Settings-Reference) → Advanced, it checks for a new release at startup, and the **Check now** button checks at any time. Choose **Download & install** in the window that announces the update: FluidBars downloads the installer, checks it against the checksum published with the release (and, for a signed build, checks that the same publisher signed it), closes, installs the update with a progress window, and starts again.
+
+If you run an installer that is older than the installed version, it asks before it replaces the newer version.
+
+### Uninstalling
+
+Uninstall FluidBars from **Settings → Apps → Installed apps** in Windows, or from its Start menu folder. The uninstaller asks whether to remove your personal data as well: your settings, profiles, plugin state and sign-in data in `%LOCALAPPDATA%\FluidBars`. Leave the box clear to keep them for a later reinstall.
 
 ### Optional: Start with Windows
 

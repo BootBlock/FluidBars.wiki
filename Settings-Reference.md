@@ -121,7 +121,7 @@ If a shortcut conflicts with another application's hotkey, the registration may 
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| Check for Updates | Boolean | `true` | Enable automatic release checks. The same card also shows the current version, last check result, and manual **Check now** action. |
+| Check for Updates | Boolean | `true` | Enable automatic release checks. The same card also shows the current version, last check result, and manual **Check now** action. When an update is found, **Download & install** downloads, verifies and installs it, then restarts FluidBars. See [Upgrading](Installation-and-System-Requirements#upgrading). |
 | Configuration Backup Count | Number | `3` | Number of automatic profile backups to retain. Range: 0–50. FluidBars creates a timestamped backup before every save. Older backups beyond this count are automatically deleted. See [Profiles, Backup, Import, and Export](Profiles-Backup-Import-and-Export). |
 | Plugin Search Paths | Multi-line text | *(empty)* | Additional directories where FluidBars should look for plugins, one path per line. See [Custom Plugin Search Paths](Custom-Plugin-Search-Paths). |
 
