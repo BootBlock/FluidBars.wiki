@@ -69,8 +69,8 @@ The panel shows `—` until it has data, and a short error message if a refresh 
 
 - **Plan usage limits** — **Current session** (the 5-hour rolling window) with a ring and the time until it resets, then **Weekly (all models)**, and **Weekly (Opus only)** and **Weekly (Sonnet only)** where your plan has those separate limits.
 - **Daily routine runs** — Claude Code routine runs today against your plan's daily limit.
-- **Extra Usage & Credits** — Extra-usage spend against your monthly extra-usage cap, and any prepaid credit balance. Shown when **Show Extra Usage & Credits** is on.
-- **Usage History** — A chart of your session usage, one value per day. It appears once FluidBars has at least two days of history.
+- **Extra Usage** — Extra-usage spend against your monthly extra-usage cap, and any prepaid credit balance. Shown when **Show Extra Usage & Credits** is on.
+- **Usage History** — A chart of your session usage, one value per day, in the **Chart Style** you choose. It appears once FluidBars has at least two days of history.
 
 When the 5-hour session resets, the panel plays a short ring-burst animation, unless **Session Reset Effect** is off.
 
@@ -111,7 +111,7 @@ Choose a 7-day or 30-day window at the top of the window. **Rescan** reads the s
 
 The tray icon does not fetch data itself. It shows the data of the profile's Claude Analytics account, so add a Claude Analytics panel in **Claude.ai Account** mode and sign in first. Until then, the icon's tooltip asks you to sign in.
 
-Click the icon to refresh it, and double-click it to open the Bar Manager. Right-click it to choose a metric under **Show metric**, to **Refresh now**, or to **Open Manager**. The tooltip always shows the reset time.
+Click the icon to refresh it, and double-click it to open the Bar Manager. Right-click it to choose a metric under **Show metric**, to **Refresh now**, or to **Open Manager**. Once data arrives, the tooltip shows the percentage used and when the limit resets.
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
@@ -134,13 +134,13 @@ The panel's settings are in the **Plugin Settings** card in the Bar Manager. The
 | **Show Top Model** | Boolean | Off | Show today's most-used model on the panel. |
 | **Show Budget %** | Boolean | Off | Show this month's spend as a percentage of the monthly budget on the panel. Needs **Monthly Budget (USD)**. |
 | **Monthly Budget (USD)** | Number | 0 | Your monthly spending limit. 0 turns budget tracking off. |
-| **Chart Style** | Choice | sparkline | The style of the usage trend chart in the flyout: **sparkline** or **bar**. |
+| **Chart Style** | Choice | sparkline | The style of the **Usage Trend** chart (Admin API Key mode) and the **Usage History** chart (Claude.ai Account mode): **sparkline** or **bar**. |
 | **Default Date Range** | Choice | today | The period the model breakdown shows first: **today**, **sevenDays**, **thirtyDays** or **thisMonth**. You can also change it in the flyout. |
 | **Pause While Away** | Boolean | On | Pause background refreshes while your PC is locked or you have been idle for several minutes, and refresh as soon as you return. Applies in both modes. |
 | **Show Extra Usage & Credits** | Boolean | Off | Show extra-usage spend and the prepaid credit balance on the panel and in the flyout. Claude.ai Account mode only. |
 | **Session Reset Effect** | Boolean | On | Play the ring-burst animation when the 5-hour session resets. Claude.ai Account mode only. |
 
-**Refresh Interval**, **Pause While Away**, **Show Extra Usage & Credits** and **Session Reset Effect** also affect Claude.ai Account mode, but the card shows them only while **Admin API Key** is selected. To change one for Claude.ai Account mode, select **Admin API Key**, change the setting, and select **Claude.ai Account** again. Your claude.ai session is kept.
+**Refresh Interval**, **Chart Style**, **Pause While Away**, **Show Extra Usage & Credits** and **Session Reset Effect** also affect Claude.ai Account mode, but the card shows them only while **Admin API Key** is selected. To change one for Claude.ai Account mode, select **Admin API Key**, change the setting, and select **Claude.ai Account** again. Your claude.ai session is kept.
 
 ### Claude.ai Account Mode
 
