@@ -27,7 +27,7 @@ Yes. Each bar contains independent **panel instances**. You can add the same plu
 Only one copy of FluidBars runs in each Windows session, so two copies never write the same settings at once. Starting it again brings the running copy forward instead. From 0.40.0:
 
 - If you start it while it is still starting, the running copy comes forward as soon as it is ready.
-- If you start it while it is closing, the new launch waits for the old copy to finish, then starts.
+- If you start it while it is closing, the new launch waits for the old copy to finish, then starts. If FluidBars is closing because it is being updated, the launch closes instead, and the installer starts FluidBars again when it finishes.
 - This works whether or not either copy runs as administrator.
 
 ## Configuration
@@ -46,7 +46,13 @@ Yes. Use the **Export** button in the [Bar Manager](Bar-Manager) to save a bar a
 
 ### Do I need to click Save after making changes?
 
-No. The Bar Manager auto-saves changes after a short debounce delay. The live bar updates in real time as you edit.
+No. The Bar Manager auto-saves changes after a short debounce delay. The live bar updates in real time as you edit. A change made just before you close the Bar Manager or exit FluidBars is still saved.
+
+### What happens to my changes when Windows shuts down or signs out?
+
+From 0.40.0, FluidBars saves everything it is holding before Windows ends the session: open popouts and desktop surfaces, where each bar and window is, and what each panel and tray icon keeps, such as timer progress and note text. It does the same when an installer closes it to update it. While it saves, which usually takes well under a second, Windows lists FluidBars with the message "FluidBars is saving your settings."
+
+If an installer closed FluidBars, FluidBars starts again once the installer has finished.
 
 ## Plugins
 
