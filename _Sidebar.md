@@ -54,6 +54,7 @@
 - [Web Search](Web-Search)
 - [App Menu](App-Menu)
 - [LLM Chat](LLM-Chat)
+- [Claude Analytics](Claude-Analytics)
 
 ### Media, Power, and Controls
 

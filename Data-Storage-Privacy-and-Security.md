@@ -16,6 +16,7 @@ All FluidBars data is stored under:
 |---|---|
 | `Profiles\` | Main configuration documents (one JSON file per profile). |
 | `Profiles\Backups\{profileId}\` | Timestamped automatic backups of each profile, created before every save. |
+| `Profiles\{profileId}\ClaudeAnalytics\` | The [Claude Analytics](Claude-Analytics) account, usage history and encrypted claude.ai session for a profile. |
 | `Plugins\{pluginId}\` | Per-plugin data directories for plugins that need local storage (e.g. LLM conversation data, clipboard history). |
 | `UiState\` | Transient UI state such as the Bar Manager tree expanded/collapsed state. |
 
@@ -40,6 +41,7 @@ Most plugins operate entirely locally with no network access. The following plug
 | [Currency Exchange](Currency-Exchange) | Exchange rate API | Currency pair queries. |
 | [Stock Ticker](Stock-Ticker) | Market data API | Ticker symbol queries. |
 | [RSS Feeds](RSS-Feeds) | Feed servers | HTTP requests to configured RSS/Atom feed URLs. |
+| [Claude Analytics](Claude-Analytics) | Anthropic Admin API or claude.ai | Admin API key requests for usage and cost reports, or plan-usage reads through your signed-in claude.ai session. Its local Claude Code analysis sends nothing. |
 
 No telemetry, usage data, or analytics are collected by FluidBars itself.
 
@@ -59,6 +61,7 @@ No telemetry, usage data, or analytics are collected by FluidBars itself.
 - **Gmail** uses OAuth authentication with Google. FluidBars stores only the OAuth token locally — it does not store your Google password.
 - **LLM Chat** sends your prompts and attachments to the configured AI provider. Conversation data is stored locally. Review your provider's privacy policy for how they handle prompts.
 - **Clipboard History** stores clipboard content locally. If you copy sensitive data, it will appear in the clipboard history until it is cleared or ages out. Content that the copying application marks as excluded is the exception: password managers mark a copied password so that clipboard history tools leave it alone, and Clipboard History honours those marks in the same way Windows' own clipboard history does. See [Clipboard History](Clipboard-History) for what is and is not covered.
+- **Claude Analytics** stores only the claude.ai session cookie and the organisation and device identifiers claude.ai sets, encrypted for your Windows account. It never sees your claude.ai password or two-factor code. See [Claude Analytics](Claude-Analytics#data-and-privacy).
 - **Privacy Indicators** reads Windows Capability Access Manager registry keys to detect camera, microphone, screen capture, and location usage. No data is sent externally.
 
 ## Tips
