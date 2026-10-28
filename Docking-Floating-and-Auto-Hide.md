@@ -43,9 +43,13 @@ Docked bars attach to the **Top**, **Bottom**, **Left**, or **Right** edge of a 
 |---|---|
 | **Edge** | Which screen edge the bar attaches to: Top, Bottom, Left, or Right. |
 | **Docking Order** | When multiple bars dock to the same edge of the same monitor, this integer controls their stacking order. Lower numbers are closer to the screen edge. |
-| **Docked Thickness** | The height (for horizontal bars) or width (for vertical bars) in pixels. Leave blank for the default of 48 px. You can also set separate thicknesses for horizontal and vertical orientations if the bar switches between them. |
+| **Docked Thickness** | The height (for horizontal bars) or width (for vertical bars) in pixels, up to 240 px. Leave blank for the default of 48 px. You can also set separate thicknesses for horizontal and vertical orientations if the bar switches between them. |
 | **Reserve Screen Space** | When enabled, the bar reserves screen real estate — maximised windows will not overlap it, similar to the Windows taskbar. When disabled, maximised windows extend behind the bar. |
 | **Allow Taskbar Overlap** | When enabled, the bar can overlap the Windows taskbar area. This is useful when docking to the same edge as the taskbar. |
+
+### Resizing a Docked Bar on the Desktop
+
+Drag the inner edge of a docked bar (the edge away from the screen edge) to make it thicker or thinner. The outer edge stays on the screen edge. The drag stops at 240 px, the largest thickness a bar can keep, and the thickness you leave the bar at is saved and restored when FluidBars starts again.
 
 ### When to Use Docked
 
@@ -72,12 +76,18 @@ Floating bars can be positioned anywhere on the desktop. They preserve their sav
 
 ### Edge-Dock Snap (Drag-to-Dock)
 
-When a floating bar is **unlocked** (the layout is not locked), dragging it close to a monitor edge will snap it to that edge and convert it to a docked bar with the correct orientation. The snap only fires when you release the bar, not while you are still dragging.
+When a floating bar is **unlocked** (see [Locking a Bar](#locking-a-bar)), dragging it close to a monitor edge will snap it to that edge and convert it to a docked bar with the correct orientation. The snap only fires when you release the bar, not while you are still dragging.
 
 - The tolerance (in pixels) is configurable in **Settings → Interface → Edge-Dock Snap Tolerance**. The default is 20 px.
 - Edge-dock snap can be disabled entirely from the same Interface settings page.
 - Hold **Shift** while dropping the bar to temporarily disable snap, even when the feature is enabled. This is useful when you want to park a floating bar near an edge without docking it.
-- Snap is suppressed automatically when the layout is locked, when the bar is already docked, or when window placement editing is not available for the bar's host window.
+- Snap is suppressed automatically when the bar is locked, when the bar is already docked, or when window placement editing is not available for the bar's host window.
+
+## Locking a Bar
+
+Right-click a bar and choose **Layout > Lock** to lock it. A locked bar cannot be dragged, resized or docked by dragging, and its panels cannot be reordered or resized. Choose **Layout > Lock** again to unlock it.
+
+The lock belongs to the bar, so each bar locks on its own, and it is saved: a locked bar stays locked when FluidBars starts again. The **Layout > Dock** and **Layout > Orientation** menu items still apply to a locked bar, because they are deliberate choices rather than accidental drags.
 
 ## Auto-Hide
 
