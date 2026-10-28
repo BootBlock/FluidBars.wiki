@@ -15,13 +15,15 @@ RSS Feeds reads RSS and Atom feeds with configurable auto-refresh, displaying he
 
 On a vertical bar the panel lists the latest headlines under a header with a favourites button and a refresh button. On a horizontal bar the headlines scroll past as a ticker, which pauses while you point at it so you can hover a headline to read its summary. When a refresh brings new items, they show in full white and the items from before them dim, so you can see at a glance what is new. The earlier items stay dimmed until you have read every new item, and a later refresh that brings newer items dims everything before those instead. Items you have read dim further still, so unread items always stand out.
 
+The header shows a feed icon and the word **Feeds**, or **Favourites** while the panel shows your favourites. Turn off the panel's **Show Icon** or **Show Text** setting to hide the icon or the word. The favourites and refresh buttons stay.
+
 Hover an item to open its summary. The item is lit while you point at it and while its summary is open, so you can always see which item the summary belongs to. You can move the pointer straight from the item onto the summary: the summary stays open while the pointer crosses the gap between the panel and the summary. With **Align Preview With Hovered Item** turned on, the summary opens level with the item under the pointer; otherwise it opens at the start of the panel.
 
 The panel loads all of its feeds at once, so one slow feed does not hold up the others. A feed that cannot be loaded keeps the headlines it last showed, with the reason under the list, and auto-refresh tries a feed that keeps failing less often until it loads again.
 
 ## Grouping a Feed
 
-Turn on **Show in Its Own Group** for a feed on the panel's **Items** tab, and the panel shows that feed's items under a small header with the feed's name and its count of unread items. Click the header to fold the group's items away, and click it again to show them. The panel remembers which groups you folded.
+Turn on **Show in Its Own Group** for a feed on the panel's **Items** tab, and the panel shows that feed's items under a small header with the feed's name and its count of unread items. Click the header to fold the group's items away, and click it again to show them. The panel remembers which groups you folded. **Group Name Colour** sets the colour of the group names, in the list and in the ticker, apart from the colour of the items.
 
 Groups appear in the order of the feed list. The items of every feed that is not grouped stay together in one list, where the first of those feeds appears in the feed list. **Max items** applies to each group, and to the list of items that are not grouped, so a busy feed never pushes a quiet group out of view. On a horizontal bar the ticker shows each group's name before its items.
 
@@ -74,6 +76,8 @@ The buttons do nothing while the panel shows your favourites.
 | **Sort order** | Choice | Newest | How items are sorted. **Newest** shows the most recent items first. **Oldest** reverses the order. **Alphabetical** sorts by title. |
 | **Refresh interval (minutes)** | Number | 15 | How often feeds are re-fetched. Set to 0 to disable auto-refresh (manual refresh only). Auto-refresh waits while the bar is hidden or there is no network connection, and refreshes as soon as the bar shows again if a refresh fell due. |
 | **Wrap items** | Boolean | Off | Allow feed item titles to wrap to multiple lines. When off, long titles are truncated. |
+| **Group Name Colour** | Colour | White, partly transparent | The colour of the feed group names, such as Reddit, in the list and in the ticker. Feed items keep their own colour. |
+| **Vertical Scroll Bar** | Choice | auto | Whether the list shows its vertical scroll bar. **auto** shows it while the items overflow, **visible** always shows it, and **hidden** never shows it. A list with a hidden scroll bar still scrolls with the mouse wheel. |
 | **Align Preview With Hovered Item** | Boolean | Off | Open an item's summary level with the item under the pointer, instead of at the start of the panel. |
 
 The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2)** actions are set on the **Mouse Buttons** card (see above). Feed URLs, their display names and **Show in Its Own Group** are set on the panel's **Items** tab in the Bar Manager.
