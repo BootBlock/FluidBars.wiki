@@ -118,6 +118,8 @@ Supported modifiers: `Ctrl` (or `Control`), `Alt`, `Shift`, `Win`. Hotkeys are r
 
 If a shortcut conflicts with another application's hotkey, the registration may fail silently. Try a different combination if the shortcut does not work.
 
+Because a global shortcut takes its key from every other application, a shortcut field shows a warning when you bind a combination that other applications use for an everyday command, such as `Ctrl+X` (Cut), `Ctrl+C` (Copy), `Ctrl+V` (Paste), `Ctrl+Z` (Undo), `Ctrl+A` (Select all), `Ctrl+S` (Save), `F5` (Refresh) and the common tab and text-navigation keys. FluidBars still accepts the binding, but while FluidBars runs those applications cannot receive it. The same warning appears in every shortcut field, including command bindings, desktop surface toggles and plugin hotkeys.
+
 ## Advanced
 
 | Setting | Type | Default | Description |
