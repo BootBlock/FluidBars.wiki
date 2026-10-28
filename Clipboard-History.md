@@ -66,6 +66,7 @@ The same rule applies wherever else FluidBars reads the clipboard on its own ini
 ## Tips
 
 - Pinned entries survive the clear-all action, so use pinning for anything you want to keep available for the entire session.
+- Pinned entries are stored encrypted for your Windows account, and they are never written into an exported bar or profile.
 - If the flyout feels cluttered, reduce the max entries count or enable duplicate suppression.
 - The capture filter regex uses standard .NET regular expression syntax. For example, `https?://\S+` captures only URLs, and `^[A-Z]+-\d+$` captures Jira-style ticket IDs.
 - Clipboard History only captures text content. Images, files, and other non-text clipboard data are not recorded.

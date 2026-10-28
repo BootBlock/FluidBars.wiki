@@ -47,7 +47,7 @@ No telemetry, usage data, or analytics are collected by FluidBars itself.
 
 ## Security Principles
 
-- **Credentials are not exported** — Sensitive credentials (OAuth tokens, API keys) are not included in bar exports or profile backups in a usable form. Export files contain bar configuration only.
+- **Credentials are protected and never exported** — A credential you type into a panel's settings, such as the Claude Analytics Admin API key or the GitHub personal access token, is stored encrypted for your Windows account, in the profile and in its backups alike. Pinned Clipboard History entries and the Agenda panel's ICS feed address are stored the same way. None of these is written into an exported bar, profile or settings file, so after an import you enter them again. Sign-in tokens for accounts such as Gmail, Outlook and OneDrive are kept outside the profile altogether. (From 0.40.0.)
 - **Plugin search path safety** — Custom plugin search paths are validated to prevent path traversal. See [Custom Plugin Search Paths](Custom-Plugin-Search-Paths).
 - **Local-first design** — All configuration and plugin data defaults to local storage. Features that need network access are opt-in and per-plugin.
 - **Crash-safe writes** — Every file FluidBars and its plug-ins save, from profiles and window positions to feed lists, card states and sign-in tokens, is written to a temporary file, flushed to the disk, and only then renamed over the old file. A crash, a blue screen or a power cut leaves either the old version or the new one, never an empty or zero-filled file. FluidBars keeps no settings file open while it runs. (From 0.40.0.)
