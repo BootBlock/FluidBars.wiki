@@ -1,6 +1,6 @@
 # RSS Feeds
 
-RSS Feeds reads RSS and Atom feeds with configurable auto-refresh, displaying headlines with new-item highlighting. Hover an item to see its summary, right-click it for a menu of actions, keep the items you want as favourites, and block authors, categories or titles you never want to see.
+RSS Feeds reads RSS and Atom feeds with configurable auto-refresh, displaying headlines and making the newest ones stand out. Hover an item to see its summary, right-click it for a menu of actions, keep the items you want as favourites, and block authors, categories or titles you never want to see.
 
 ## At A Glance
 
@@ -13,7 +13,7 @@ RSS Feeds reads RSS and Atom feeds with configurable auto-refresh, displaying he
 
 ## What It Shows
 
-On a vertical bar the panel lists the latest headlines under a header with a favourites button and a refresh button. On a horizontal bar the headlines scroll past as a ticker. New items are highlighted until a later refresh brings newer ones, and items you have opened are dimmed so unread items stand out.
+On a vertical bar the panel lists the latest headlines under a header with a favourites button and a refresh button. On a horizontal bar the headlines scroll past as a ticker. When a refresh brings new items, they show in full white and the items from before them dim, so you can see at a glance what is new. The earlier items stay dimmed until you have read every new item, and a later refresh that brings newer items dims everything before those instead. Items you have read dim further still, so unread items always stand out.
 
 Hover an item to open its summary. The item is lit while you point at it and while its summary is open, so you can always see which item the summary belongs to. You can move the pointer straight from the item onto the summary: the summary stays open while the pointer crosses the gap between the panel and the summary. With **Align Preview With Hovered Item** turned on, the summary opens level with the item under the pointer; otherwise it opens at the start of the panel.
 
@@ -31,8 +31,10 @@ Right-click an item (or press the context-menu key) to open its menu. The summar
 |---|---|
 | **Open link…** | Opens the item in your browser, the same as clicking it, and marks it as read. |
 | **Add to Favourites** | Saves the item, with all of its details, to your favourites. Reads **Remove from Favourites** when the item is already a favourite. |
+| **Mark as read** | Marks the item as read without opening it. Reads **Mark as unread** when the item is already read. |
+| **Mark all as read** | Marks every item in the list as read, the ones in folded groups and beyond **Max items** included. |
 | **Remove selected** | Removes the item from the list. |
-| **Remove read** | Removes every item you have already opened. |
+| **Remove read** | Removes every item you have read. |
 | **Remove all** | Removes every item in the list, read or not. New items still appear as the feeds publish them. |
 | **Copy URL** | Copies the item's link to the clipboard. |
 | **Block ▸ Author / Category / Title** | Never shows items by that author, in that category, or with that title again. **Author** and **Category** show the value they block at the right of the menu, so you can see what a click blocks before you make it. A long value is cut short there, and its tooltip shows it in full. An item in several categories lists each one under **Category**. Blocks ignore upper and lower case. |
@@ -56,7 +58,7 @@ The **Mouse Buttons** card on the panel's **Settings** tab sets what the middle 
 | Action | What it does |
 |---|---|
 | **No action** | The button does nothing in the panel. This is the default. |
-| **Remove read** | Removes every item you have already opened, the same as the item menu's **Remove read**. |
+| **Remove read** | Removes every item you have read, the same as the item menu's **Remove read**. |
 | **Remove all** | Removes every item in the list, the same as the item menu's **Remove all**. |
 | **Remove under pointer** | Removes the item under the pointer. A press on a group header or on empty space does nothing. |
 
