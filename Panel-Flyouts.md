@@ -30,6 +30,7 @@ Two small triangular **sizing grips** sit in the bottom-left and bottom-right co
 - The bottom-right grip resizes from the right and bottom edges — the top-left corner stays put.
 - The bottom-left grip resizes from the left and bottom edges — the **top-right corner stays put**, so the right edge of the flyout does not jump while you drag.
 - The cursor changes to the matching diagonal-resize cursor while hovering over a grip.
+- There is no smallest or largest size: a flyout can be made as small or as large as you like.
 - Width and height are persisted independently from position, so the flyout keeps the size you gave it the next time it is shown.
 
 Some plugins choose not to allow resizing for very small or fixed-layout flyouts. In that case, the grips are hidden.
@@ -78,7 +79,7 @@ Every setting in the window is an **override on top of the bar's appearance and 
 | **General** | The flyout's display name (used in diagnostics and window titles). |
 | **Appearance** | Backdrop material (Acrylic / Mica / Solid), background colour and opacity, and the other theme values, layered on top of the bar's appearance. |
 | **Behaviour & Timing** | Hover open delay and close delay (in milliseconds). |
-| **Geometry** | Repositioning and screen-constrain toggles, placement mode and gap, min/max width and height, and per-edge padding. Size and position changes preview live. |
+| **Geometry** | Repositioning and screen-constrain toggles, placement mode and gap, min/max width and height (any number of pixels, with 0 meaning no limit), and per-edge padding. Size and position changes preview live. |
 | **Chrome** | Whether the flyout starts pinned, and whether the pin button and drag handle are shown. These apply the next time the flyout opens. |
 | **Content** | Plugin-specific options, when the plugin supplies them. The section is hidden entirely for plugins that do not implement the customisation contract. (For example, the Stock Ticker flyout exposes toggles and counts here.) |
 

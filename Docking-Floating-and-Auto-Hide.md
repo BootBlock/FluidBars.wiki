@@ -43,13 +43,13 @@ Docked bars attach to the **Top**, **Bottom**, **Left**, or **Right** edge of a 
 |---|---|
 | **Edge** | Which screen edge the bar attaches to: Top, Bottom, Left, or Right. |
 | **Docking Order** | When multiple bars dock to the same edge of the same monitor, this integer controls their stacking order. Lower numbers are closer to the screen edge. |
-| **Docked Thickness** | The height (for horizontal bars) or width (for vertical bars) in pixels, up to 240 px. Leave blank for the default of 48 px. You can also set separate thicknesses for horizontal and vertical orientations if the bar switches between them. |
+| **Docked Thickness** | The height (for horizontal bars) or width (for vertical bars) in pixels, at any size from 1 px up. The top and bottom edges share one thickness and the left and right edges share another, so a bar you move between a horizontal and a vertical edge keeps the thickness you gave each. A bar takes 48 px on the top or bottom edge and 104 px on the left or right edge until you change it. |
 | **Reserve Screen Space** | When enabled, the bar reserves screen real estate — maximised windows will not overlap it, similar to the Windows taskbar. When disabled, maximised windows extend behind the bar. |
 | **Allow Taskbar Overlap** | When enabled, the bar can overlap the Windows taskbar area. This is useful when docking to the same edge as the taskbar. |
 
 ### Resizing a Docked Bar on the Desktop
 
-Drag the inner edge of a docked bar (the edge away from the screen edge) to make it thicker or thinner. The outer edge stays on the screen edge. The drag stops at 240 px, the largest thickness a bar can keep, and the thickness you leave the bar at is saved and restored when FluidBars starts again.
+Drag the inner edge of a docked bar (the edge away from the screen edge) to make it thicker or thinner. The outer edge stays on the screen edge. The bar can be any thickness up to the size of its monitor, and the thickness you leave the bar at is saved and restored when FluidBars starts again. You can drag a bar as thin as 1 px: the grip then takes the inner half of the bar, so you can still drag it thicker.
 
 ### When to Use Docked
 
@@ -60,6 +60,8 @@ Drag the inner edge of a docked bar (the edge away from the screen edge) to make
 ## Floating Bars
 
 Floating bars can be positioned anywhere on the desktop. They preserve their saved window position and size between sessions.
+
+Drag any edge or corner of a floating bar to resize it. There is no smallest or largest size: a bar can be larger than its monitor, and it keeps that size when FluidBars starts again. If the monitor arrangement changes so that the bar is no longer on screen, FluidBars moves it back onto its monitor without changing its size.
 
 ### Floating Settings
 

@@ -14,7 +14,7 @@ Every panel uses one of three sizing modes:
 
 ### Preferred Length
 
-When using **Fixed Preferred Length** mode, you set the preferred length in pixels. This is the width for horizontal bars and the height for vertical bars. The default is 120 px. If the bar is too short to accommodate all panels at their preferred lengths, panels may be compressed.
+When using **Fixed Preferred Length** mode, you set the preferred length in pixels. This is the width for horizontal bars and the height for vertical bars. The default is 120 px, and there is no smallest or largest length: drag the resize grip beside a panel while the Bar Manager is open to make it any length. If the bar is too short to accommodate all panels at their preferred lengths, panels may be compressed.
 
 ## Position
 
@@ -37,7 +37,7 @@ To put panels in one slot:
 - **In the Bar Manager tree** — drag a panel onto the middle of another panel's row to place it beside that panel. Drop it on the top or bottom edge of a row to place it before or after that slot. A link icon marks every panel that shares a slot, and its tooltip names the other panels.
 - **With a command** — right-click a panel in the tree, or open its **Detail** page, and choose **Place beside previous panel**, **Place beside next panel** or **Move to its own slot**.
 
-Panels in a slot share the bar's width (or height) equally at first. While the Bar Manager is open, a grip sits between them: drag it to change how much space each panel gets. The grips are hidden while the bar's panels or the whole layout are locked.
+Panels in a slot share the bar's width (or height) equally at first. While the Bar Manager is open, a grip sits between them: drag it to change how much space each panel gets. Each panel can be made as narrow or as wide as you like. The grips are hidden while the bar is locked.
 
 A slot takes the length along the bar of its longest panel. When every panel in a slot has a fixed length, the resize grip between slots resizes all of them together; a panel that stretches or sizes itself keeps its own length. All the panels of a slot sit at the same end of the bar:
 
