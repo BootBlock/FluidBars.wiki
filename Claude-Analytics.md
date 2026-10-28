@@ -127,7 +127,7 @@ The panel's settings are in the **Plugin Settings** card in the Bar Manager. The
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| **Admin API Key** | Text | Empty | Your Anthropic Admin API key. **Test API Key** checks it. Leave it empty to keep the panel inactive. |
+| **Admin API Key** | Masked text | Empty | Your Anthropic Admin API key, stored encrypted. **Test API Key** checks it. Leave it empty to keep the panel inactive. |
 | **Refresh Interval (minutes)** | Number | 0 | How often to refresh. 0 chooses an automatic interval for the mode. A value from 5 to 60 sets your own interval, and FluidBars varies each refresh slightly around it. This setting applies in both modes and, when it is above 0, replaces the **Polling Interval** range. |
 | **Show Today's Spend** | Boolean | On | Show today's API cost on the panel. |
 | **Show Today's Tokens** | Boolean | Off | Show today's total tokens on the panel. |
@@ -171,7 +171,7 @@ When **Refresh Interval** is 0, Admin API Key mode refreshes at a random time wi
 
 ## Data and Privacy
 
-- **Admin API Key mode** sends requests to the Anthropic Admin API with your key. The key is stored unencrypted, in the profile with the panel's settings and in the `account.json` file of the Claude Analytics folder.
+- **Admin API Key mode** sends requests to the Anthropic Admin API with your key. FluidBars encrypts the key for your Windows account, both in the profile with the panel's settings and in the `account.json` file of the Claude Analytics folder, and leaves it out of every exported file. A key that an earlier version stored unencrypted is encrypted the first time 0.40.0 starts. (From 0.40.0.)
 - **Claude.ai Account mode** reads your plan usage from claude.ai through a hidden embedded browser that uses your stored session. FluidBars encrypts the stored session for your Windows account.
 - **Local Claude Code analysis** reads the Claude Code session logs on this PC and sends nothing.
 - The account, the usage history (up to 90 days of API trend data and 30 days of Claude.ai snapshots) and the claude.ai session are kept under `%LOCALAPPDATA%\FluidBars\Profiles\{profileId}\ClaudeAnalytics\`.

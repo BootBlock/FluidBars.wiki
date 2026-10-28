@@ -43,7 +43,7 @@ Automatic backups are stored alongside the host configuration document:
 %LOCALAPPDATA%\FluidBars\Profiles\Backups\{profileId}\{timestamp}.json
 ```
 
-Each backup is a timestamped copy of the host configuration document as it existed just before a save operation.
+Each backup is a timestamped copy of the host configuration document as it existed just before a save operation. A credential in a panel's settings is stored encrypted for your Windows account, in the backups as in the profile, so a backup restores it on the same Windows account but cannot reveal it anywhere else. When you first start 0.40.0, it encrypts any credential that an earlier version saved in the profile and in its backups.
 
 ## Automatic Backups
 
@@ -102,7 +102,7 @@ Import and export operate at the **bar level**, not the full profile level. This
 3. Click the **Export** button (📤) in the toolbar.
 4. Choose a save location and filename. The bar is saved as a standalone `.json` file.
 
-The exported file contains a single bar's complete configuration: layout, appearance, all panel instances, and their settings.
+The exported file contains a single bar's complete configuration: layout, appearance, all panel instances, and their settings. It never contains a credential, such as an API key or an access token, or a pinned Clipboard History entry, so you can share the file safely. After you import it, enter each credential again in the panel's settings. (From 0.40.0.)
 
 ### Importing a Bar
 

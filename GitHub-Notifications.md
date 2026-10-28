@@ -20,7 +20,7 @@ Recommended token scopes:
 - `notifications` for standard notification access.
 - `repo` if you also want notifications for private repositories and commits that GitHub treats as repo-scoped.
 
-Save the token in the panel settings in Bar Manager. The panel remains offline until the token is configured.
+Save the token in the panel settings in Bar Manager. The field is masked, and FluidBars stores the token encrypted for your Windows account and leaves it out of exported files. The panel remains offline until the token is configured.
 
 ## What It Shows
 
@@ -37,7 +37,7 @@ The compact panel shows a bell icon and, by default, your unread notification co
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| **Personal access token** | Text | Empty | Classic GitHub personal access token with the `notifications` scope. Leave empty to keep the panel disabled. |
+| **Personal access token** | Masked text | Empty | Classic GitHub personal access token with the `notifications` scope, stored encrypted. Leave empty to keep the panel disabled. |
 | **Refresh interval (minutes)** | Number | 5 | How often the panel polls GitHub. Range: 1–60. |
 | **Show count** | Boolean | On | Show the unread notification count on the compact panel. |
 | **Max notifications** | Number | 20 | Maximum number of filtered notifications to show in the flyout. Range: 5–100. |

@@ -62,7 +62,7 @@ The agenda flyout shows:
 | **Provider** | Choice | `googlecalendar` | Select which agenda source to query: `googlecalendar`, `microsoft365`, or `ics`. |
 | **Microsoft Public Client ID** | Text | Empty | Used when provider is `microsoft365`. Add your Microsoft Entra public client ID. |
 | **Microsoft Tenant** | Text | `common` | Used when provider is `microsoft365`. Keep `common` for most setups, or provide a specific tenant ID. |
-| **ICS feed URL** | Text | Empty | Used when provider is `ics`. Supports `https://` URLs, `file:///` URLs, and local `.ics` paths. |
+| **ICS feed URL** | Masked text | Empty | Used when provider is `ics`. Supports `https://` URLs, `file:///` URLs, and local `.ics` paths. A private calendar address works like a password, so FluidBars stores it encrypted for your Windows account and leaves it out of exported files. |
 | **Maximum events** | Number | `5` | Maximum number of upcoming events shown in the agenda flyout. Range 1-12. |
 | **Look-ahead window (hours)** | Number | `72` | How far ahead the agenda panel queries the selected provider. Range 1-336. |
 | **Refresh interval (minutes)** | Number | `15` | How often the agenda panel refreshes event data. Range 5-240. |
