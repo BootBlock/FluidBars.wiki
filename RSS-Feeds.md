@@ -21,6 +21,8 @@ Hover an item to open its summary. The item is lit while you point at it and whi
 
 The panel loads all of its feeds at once, so one slow feed does not hold up the others. A feed that cannot be loaded keeps the headlines it last showed, with the reason under the list, and auto-refresh tries a feed that keeps failing less often until it loads again.
 
+FluidBars keeps a copy of each feed on your computer. When it starts, the panel shows the headlines it had last time straight away, then asks each feed's site whether anything changed, which is quicker than downloading every feed again. Items a feed published since then show as new. A feed you just added starts with nothing marked as new. A feed that no panel has used for 30 days is no longer kept.
+
 ## Grouping a Feed
 
 Turn on **Show in Its Own Group** for a feed on the panel's **Items** tab, and the panel shows that feed's items under a small header with the feed's name and its count of unread items. Click the header to fold the group's items away, and click it again to show them. The panel remembers which groups you folded. **Group Name Colour** sets the colour of the group names, in the list and in the ticker, apart from the colour of the items.
