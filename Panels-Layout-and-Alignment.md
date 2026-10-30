@@ -50,16 +50,25 @@ While the [Bar Manager](Bar-Manager) is open, drag any panel on the bar to move 
 
 ## Content Alignment
 
-The **Content Alignment** setting controls how the plugin's content is aligned within its panel boundary:
+Two settings control where the plugin's content sits within its panel boundary: **Horizontal Alignment** across the panel's width, and **Vertical Alignment** across its height.
 
-| Option | Description |
-|---|---|
-| Default | The plugin decides its own alignment (most plugins centre their content). |
-| Start | Content aligns to the left (horizontal bars) or top (vertical bars). |
-| Centre | Content is centred within the panel. |
-| End | Content aligns to the right (horizontal bars) or bottom (vertical bars). |
+| Option | Horizontal Alignment | Vertical Alignment |
+|---|---|---|
+| Default | See below. | See below. |
+| Left / Top | Content aligns to the left. | Content aligns to the top. |
+| Centre | Content is centred across the width. | Content is centred across the height. |
+| Right / Bottom | Content aligns to the right. | Content aligns to the bottom. |
+| Stretch | Content fills the width. | Content fills the height. |
 
-This is useful when a panel has more space than its content needs (e.g. an auto-stretch panel displaying a short label).
+**Default** starts content at the beginning of its slot along the bar:
+
+- On a **vertical bar**, content starts at the top of its slot, and keeps the plugin's own horizontal alignment.
+- On a **horizontal bar**, content starts at the left of its slot, and is centred vertically.
+- Content that is built to fill its panel, such as a feed list or a chart, still fills the slot.
+
+So a panel whose content shrinks, for example an RSS panel whose items you removed, stays at the top of its slot rather than moving to the middle of the bar.
+
+These settings are useful when a panel has more space than its content needs (e.g. an auto-stretch panel displaying a short label). A change applies to the bar at once.
 
 ## Edge Borders
 

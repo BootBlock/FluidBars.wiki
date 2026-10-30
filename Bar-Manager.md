@@ -37,7 +37,7 @@ Each bar in the tree expands into the following structure:
 
 | Sub-Page | What it shows |
 |---|---|
-| **Detail** | Sizing mode (fixed, auto-stretch, auto-size), preferred length, horizontal and vertical position, content alignment, edge borders. |
+| **Detail** | Sizing mode (fixed, auto-stretch, auto-size), preferred length, horizontal and vertical position, horizontal and vertical content alignment, edge borders. |
 | **Settings** | Plugin-specific configuration rendered from the plugin's settings schema. |
 | **Items** | Shown only for plugins with managed item lists (e.g. Quick Launch shortcuts, RSS Feed URLs). |
 | **Advanced** | Read-only instance IDs (panel instance, plugin, panel type) and a raw JSON editor for direct settings editing. |
