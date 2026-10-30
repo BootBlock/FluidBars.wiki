@@ -39,6 +39,7 @@ Background video is rendered exclusively on the bar surface. It is **never** pro
 
 * The native video runtime (libVLC) is loaded only when the first bar enables a background video, and is released when the last bar disables it. Disabling background video on every bar fully releases the native libraries.
 * Hardware-accelerated decoding is enabled by default, so a typical 1080p file uses very little CPU.
+* The video pauses while nobody can see the bar: when the bar is hidden, when auto-hide has slid it off the screen, or when it steps aside for a full-screen app. It plays again when the bar shows. A clip that was still starting when the bar hid begins again from the start.
 * Use a small, well-compressed video file. A short looping clip in `.mp4` (H.264 or H.265) is the recommended format.
 * The video is rendered behind the bar's content but in front of the solid background colour and acrylic. Reduce **Video Opacity** if you want acrylic and tint to remain visible through the video.
 
