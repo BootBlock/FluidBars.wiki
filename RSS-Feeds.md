@@ -39,7 +39,7 @@ Right-click an item (or press the context-menu key) to open its menu. The summar
 | **Mark all as read** | Marks every item in the list as read, the ones in folded groups and beyond **Max items** included. |
 | **Remove selected** | Removes the item from the list. |
 | **Remove read** | Removes every item you have read. |
-| **Remove all** | Removes every item in the list, read or not. New items still appear as the feeds publish them. |
+| **Remove all** | Removes every item in the same group as the item you right-clicked, read or not. The feeds that are not grouped count as one group, so with no grouped feeds it removes every item. New items still appear as the feeds publish them. |
 | **Copy URL** | Copies the item's link to the clipboard. |
 | **Block ▸ Author / Category / Title** | Never shows items by that author, in that category, or with that title again. **Author** and **Category** show the value they block at the right of the menu, so you can see what a click blocks before you make it. A long value is cut short there, and its tooltip shows it in full. An item in several categories lists each one under **Category**. Blocks ignore upper and lower case. |
 
@@ -63,7 +63,7 @@ The **Mouse Buttons** card on the panel's **Settings** tab sets what the middle 
 |---|---|
 | **No action** | The button does nothing in the panel. This is the default. |
 | **Remove read** | Removes every item you have read, the same as the item menu's **Remove read**. |
-| **Remove all** | Removes every item in the list, the same as the item menu's **Remove all**. |
+| **Remove all** | Removes every item in the group under the pointer, the same as the item menu's **Remove all**. A press away from the items removes every item. |
 | **Remove under pointer** | Removes the item under the pointer. A press on a group header or on empty space does nothing. |
 
 The buttons do nothing while the panel shows your favourites.

@@ -13,6 +13,10 @@ This page documents the chrome shared by every panel flyout: how to move, resize
 | State persistence | Position, width, height, and lock state are restored on next show and across app restarts |
 | Scope | Per-panel-instance — every panel remembers its own flyout layout |
 
+## Settings and Pin Buttons
+
+The **Settings** and **Pin** buttons at the top-right of a flyout stay hidden until the pointer enters the flyout. They fade in as the pointer enters and fade out as it leaves. They also show while one of them has the keyboard focus. On a desktop surface, every button at the top-right fades in the same way.
+
 ## Moving a Flyout
 
 The thin strip across the top of every flyout is the **drag bar**. Press and hold the left mouse button on it, then drag to reposition the flyout anywhere on screen.
