@@ -40,6 +40,20 @@ When the panel has nothing to show, it says why:
 
 FluidBars keeps a copy of each feed on your computer. When it starts, the panel shows the headlines it had last time straight away, then asks each feed's site whether anything changed, which is quicker than downloading every feed again. Items a feed published since then show as new. A feed you just added starts with nothing marked as new. A feed that no panel has used for 30 days is no longer kept.
 
+## Adding a Feed
+
+Open the panel's **Items** tab in the Bar Manager, select the add button under the feed list, select the new feed, and enter its address under **URL**. The address is saved when you press Enter or move to another box, so the panel never tries to load an address you are still typing. It must be a full web address that starts with `https://` or `http://`; anything else is not saved, and a note under the box says so. **Display Name** is saved the same way. An address or name you typed is always saved to the feed you typed it for, even when you select another feed straight away.
+
+You do not need to know the feed's own address. Paste the address of the site or the page, such as a blog's home page, and the Bar Manager looks for the feeds the page offers as soon as the address is saved:
+
+- When the page offers one feed, the Bar Manager uses that feed's address in place of the page's, and gives the feed its title when you have not named it.
+- When the page offers several, such as one for posts and one for comments, they are listed under the box. Select the one you want.
+- When the page offers none, the Bar Manager says "No feed found on this page." Look on the site for an RSS, Atom or JSON Feed link instead.
+
+When the address is a feed already, the Bar Manager says so and keeps it. Select **Find Feeds** beside the address to look again at any time. A ring turns beside the button while it looks, which takes up to 30 seconds. It finds the feeds a page lists for browsers and feed readers. When a page lists none, it also tries the places sites most often keep a feed, such as `/feed` and `/rss.xml`, on the same site. Each feed it offers is one it has loaded and can read.
+
+When a feed signs in (see [Feeds That Need Sign-In](#feeds-that-need-sign-in)), **Find Feeds** sends the sign-in only to the site of the feed's saved address, and never to another site the page links to.
+
 ## Grouping a Feed
 
 Turn on **Show in Its Own Group** for a feed on the panel's **Items** tab, and the panel shows that feed's items under a small header with the feed's name and its count of unread items. Click the header to fold the group's items away, and click it again to show them. The panel remembers which groups you folded. **Group Name Colour** sets the colour of the group names, in the list and in the ticker, apart from the colour of the items. To tell the groups apart, give a grouped feed a colour of its own with **Group Name Colour** under its **Show in Its Own Group** switch on the **Items** tab. **Use Panel Colour** clears it, and the group name takes the panel's **Group Name Colour** again.
@@ -231,7 +245,7 @@ The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2
 - Set the refresh interval based on how often the feeds you follow publish new content. News feeds might benefit from 15–30 minute intervals, while blogs that update weekly can use 60 minutes or more. Give a feed its own interval when it publishes much more or much less often than the rest.
 - The panel supports RSS 2.0, RSS 1.0, the older RSS 0.90, 0.91 and 0.92, Atom, and JSON Feed. Most blogs and news sites provide one or more of them. A JSON Feed item with no title shows the start of its text instead.
 - An item keeps its read, removed and favourite state when its feed changes the tracking parameters (such as `utm_source`) or the `#` part of the item's link, so it does not come back as a new item.
-- If the panel says an address is a web page, not a feed, the address opens a site's page rather than its feed. Open the page in your browser, look for its RSS, Atom or JSON Feed link (often a feed icon, or a link named RSS or Feed), and give the panel that address instead.
+- If the panel says an address is a web page, not a feed, the address opens a site's page rather than its feed. Select the feed on the panel's **Items** tab and select **Find Feeds** to replace the address with the page's feed (see [Adding a Feed](#adding-a-feed)).
 - A feed with a malformed date or link still loads. The item shows without the date, or without a link to open.
 - A busy feed server can ask the panel to wait before it asks again. The panel waits, even when you press refresh, and shows when it may ask again, for example "News: the server asked FluidBars to wait until 14:05." The items it last loaded stay listed. A server that says it is busy without naming a time is asked less and less often until it answers again.
 - When a feed's server moves the feed to a new address for good, the panel asks the new address from then on. You keep the address you entered, and every item keeps its read, removed and favourite state.
