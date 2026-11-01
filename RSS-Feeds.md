@@ -57,13 +57,25 @@ Some feeds need you to sign in, such as a private project feed or a paid newslet
 - **User Name and Password** sends a user name and password the way a browser does when a site asks for them (HTTP Basic sign-in).
 - **Custom Header** sends a key or token in a header the feed's server names, such as `X-Api-Key`. Enter the header's name under **Header Name** and the key under **Header Value**.
 
-The password or header value is saved when you press Enter or move to another box. The box never shows it again: it says **Saved** instead. To change it, type a new one. To stop signing in, set **Sign-In** to **None**.
+The password or header value is saved when you press Enter, move to another box or select another feed. It is always saved to the feed you typed it for. The box never shows it again: it says **Saved** instead. To change it, type a new one. To stop signing in, set **Sign-In** to **None**.
 
 The password or header value stays on this computer, protected for your Windows account. It is never written into the profile, a profile export or a backup, and never into the copy of the feed the panel keeps. The panel sends it only to the feed's own site: if the site sends the request on to another site, the sign-in is not sent there, and it is never sent over an insecure (`http`) connection after a secure (`https`) one.
 
 A profile export or a backup carries how each feed signs in and the user name or header name, but not the password or header value. On another computer, or under another Windows account, the panel says "sign-in details are missing on this computer" until you enter it again in the Bar Manager. When the site does not accept what you entered, the panel says "the server refused the credentials". A password or key you replace or remove is deleted from this computer the next time FluidBars starts, unless another panel, another profile or one of the configuration backups still uses it. A profile export made before then needs it entered again after it is imported.
 
 A feed whose address already carries a key or token, such as `?token=…`, keeps working as before and needs no sign-in.
+
+## Importing and Exporting Feeds
+
+Most feed readers, such as Feedly, Inoreader and NetNewsWire, can save their feeds as an OPML file, and can read one back. Use these files to move your feeds between FluidBars and another reader, or from one panel to another.
+
+To add the feeds in an OPML file, open the panel's **Items** tab and select **Import OPML…** under the feed list. Each feed in the file is added to the end of the list with the name the file gives it. The panel shows each feed's items on their own, so the folders a reader sorts its feeds into are not kept: every feed in every folder is added. A bar under the buttons then says how many feeds were added, how many were skipped because the panel already has them, and how many were skipped because their address is not a web (`http` or `https`) address. A feed already counts as present when its address differs only in capital letters in the site's name, or in the tracking parameters or the `#` part. The import is one change, which the Bar Manager can undo in one step.
+
+A panel can hold hundreds of feeds. FluidBars keeps its copy of the items for 128 feeds between runs, so with more than that the others load fresh each time FluidBars starts, and the bar says so.
+
+To save the panel's feeds as an OPML file, select **Export OPML…**. The file is a flat list of each feed's address and name, titled with the panel's name. It never holds a feed's sign-in: a feed that signs in is exported with its address only, and a user name or password written into an address is left out of it. Enter the sign-in again in the reader that imports the file. A feed with no valid address is left out, and the bar says how many were.
+
+The file must be an OPML file no larger than 5 MB. When it cannot be read, the bar says why, such as a file that is not OPML or one that is damaged, and nothing is added.
 
 ## The Item Menu
 
@@ -196,6 +208,7 @@ The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2
 - Set the middle button to **Remove under pointer** to clear items you have no interest in with one click.
 - Block a noisy category or a recurring title, such as a daily digest, or write a rule that hides it, rather than removing its items one by one.
 - Use a **Contains the whole word** rule rather than **Contains** for a short word, so it does not match inside longer words.
+- Moving from another feed reader? Export its feeds as an OPML file and import that file on the panel's **Items** tab rather than adding each feed by hand.
 - **Newest** sort order is usually the best default — it surfaces the most recent content at the top so you see what is new immediately.
 - Set the refresh interval based on how often the feeds you follow publish new content. News feeds might benefit from 15–30 minute intervals, while blogs that update weekly can use 60 minutes or more. Give a feed its own interval when it publishes much more or much less often than the rest.
 - The panel supports RSS 2.0, RSS 1.0, the older RSS 0.90, 0.91 and 0.92, Atom, and JSON Feed. Most blogs and news sites provide one or more of them. A JSON Feed item with no title shows the start of its text instead.
