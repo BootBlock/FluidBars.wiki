@@ -52,7 +52,7 @@ You do not need to know the feed's own address. Paste the address of the site or
 
 When the address is a feed already, the Bar Manager says so and keeps it. Select **Find Feeds** beside the address to look again at any time. A ring turns beside the button while it looks, which takes up to 30 seconds. It finds the feeds a page lists for browsers and feed readers. When a page lists none, it also tries the places sites most often keep a feed, such as `/feed` and `/rss.xml`, on the same site. Each feed it offers is one it has loaded and can read.
 
-When a feed signs in (see [Feeds That Need Sign-In](#feeds-that-need-sign-in)), **Find Feeds** sends the sign-in only to the site of the feed's saved address, and never to another site the page links to.
+When a feed signs in (see [Feeds That Need Sign-In](#feeds-that-need-sign-in)), **Find Feeds** sends the sign-in only to a page on the same site as the feed's address before you changed it, and never to another site the page links to.
 
 ## Grouping a Feed
 
