@@ -68,7 +68,7 @@ When a feed signs in (see [Feeds That Need Sign-In](#feeds-that-need-sign-in)), 
 
 Turn on **Show in Its Own Group** for a feed on the panel's **Items** tab, and the panel shows that feed's items under a small header with the feed's name and its count of unread items. Click the header to fold the group's items away, and click it again to show them. The panel remembers which groups you folded. **Group Name Colour** sets the colour of the group names, in the list and in the ticker, apart from the colour of the items. To tell the groups apart, give a grouped feed a colour of its own with **Group Name Colour** under its **Show in Its Own Group** switch on the **Items** tab. **Use Panel Colour** clears it, and the group name takes the panel's **Group Name Colour** again.
 
-Groups appear in the order of the feed list. The items of every feed that is not grouped stay together in one list, where the first of those feeds appears in the feed list. **Max items** applies to each group, and to the list of items that are not grouped, so a busy feed never pushes a quiet group out of view. On a horizontal bar the ticker shows each group's name before its items.
+Groups appear in the order of the feed list. The items of every feed that is not grouped stay together in one list, where the first of those feeds appears in the feed list. **Max Items** applies to each group, and to the list of items that are not grouped, so a busy feed never pushes a quiet group out of view. On a horizontal bar the ticker shows each group's name before its items.
 
 ## Searching
 
@@ -85,7 +85,7 @@ Screen readers announce how many items match after you stop typing.
 
 ## How Often Each Feed Refreshes
 
-The panel checks each feed for new items on its own schedule. A feed uses the panel's **Refresh interval** unless you give it one of its own: select the feed on the panel's **Items** tab, clear **Use the panel setting**, and set **Refresh Every (minutes)**. Set it to 0 and the panel checks that feed only when you press refresh. A busy news feed can refresh every few minutes while a quiet blog in the same panel refreshes once an hour.
+The panel checks each feed for new items on its own schedule. A feed uses the panel's **Auto-Refresh Interval** unless you give it one of its own: select the feed on the panel's **Items** tab, clear **Use the panel setting**, and set **Refresh Every (minutes)**. Set it to 0 and the panel checks that feed only when you press refresh. A busy news feed can refresh every few minutes while a quiet blog in the same panel refreshes once an hour.
 
 A feed can ask to be checked less often. When an RSS feed says how long its items stay current, the panel waits at least that long between checks, up to a day, even if its interval is shorter. When a feed names hours or days to leave it alone (in UTC), the panel waits until they have passed. The refresh button checks every feed at once whatever they ask, except a feed whose server asked the panel to wait.
 
@@ -125,7 +125,7 @@ Right-click an item, or press the Menu key or Shift+F10 on the item that has the
 | **Open link…** | Opens the item in your browser, the same as clicking it, and marks it as read. |
 | **Add to Favourites** | Saves the item, with all of its details, to your favourites. Reads **Remove from Favourites** when the item is already a favourite. |
 | **Mark as read** | Marks the item as read without opening it. Reads **Mark as unread** when the item is already read. |
-| **Mark all as read** | Marks every item in the list as read, the ones in folded groups and beyond **Max items** included. |
+| **Mark all as read** | Marks every item in the list as read, the ones in folded groups and beyond **Max Items** included. |
 | **Remove selected** | Removes the item from the list. |
 | **Remove read** | Removes every item you have read. |
 | **Remove all** | Removes every item in the same group as the item you right-clicked, read or not. The feeds that are not grouped count as one group, so with no grouped feeds it removes every item. New items still appear as the feeds publish them. |
@@ -165,7 +165,7 @@ The panel can show a Windows notification when a refresh brings new items. Notif
 
 A refresh shows at most one notification, and each one replaces the panel's last, so a busy feed never piles them up:
 
-- **One new item** shows its title, the start of its summary and the feed's name. Click the notification to open the item in your browser.
+- **One new item** shows its title and the start of its summary. Click the notification to open the item in your browser.
 - **Two or three new items** show "3 new items" with each title on a line of its own.
 - **Four or more** show the count, then how many each feed brought, the busiest feed first, such as "5 in News, 3 in Tech, 1 in Science and 2 more". Clicking one of these opens nothing.
 
@@ -260,10 +260,10 @@ The buttons do nothing while the panel shows your favourites. A removal by a mou
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| **Max items** | Number | 50 | Maximum number of feed items to display in each group, and in the list of feeds that are not grouped. |
-| **Sort order** | Choice | Newest | How items are sorted. **Newest** shows the most recent items first. **Oldest** reverses the order. **Alphabetical** sorts by title. |
-| **Refresh interval (minutes)** | Number | 15 | How often the panel checks each feed for new items. A feed can set its own interval on the **Items** tab, and a feed can ask to be checked less often (see [How Often Each Feed Refreshes](#how-often-each-feed-refreshes)). Set to 0 to check only the feeds with an interval of their own; the refresh button still checks them all. Auto-refresh waits while the bar is hidden or there is no network connection, and checks the feeds that fell due as soon as the bar shows again. |
-| **Wrap items** | Boolean | Off | Allow feed item titles to wrap to multiple lines. When off, a long title ends with an ellipsis (…) where it is cut. The ticker always shows titles in full. |
+| **Max Items** | Number | 50 | Maximum number of feed items to display in each group, and in the list of feeds that are not grouped. |
+| **Sort Order** | Choice | newest | How items are sorted. **newest** shows the most recent items first. **oldest** reverses the order. **alphabetical** sorts by title. |
+| **Auto-Refresh Interval (minutes)** | Number | 15 | How often the panel checks each feed for new items. A feed can set its own interval on the **Items** tab, and a feed can ask to be checked less often (see [How Often Each Feed Refreshes](#how-often-each-feed-refreshes)). Set to 0 to check only the feeds with an interval of their own; the refresh button still checks them all. Auto-refresh waits while the bar is hidden or there is no network connection, and checks the feeds that fell due as soon as the bar shows again. |
+| **Wrap Feed Items** | Boolean | Off | Allow feed item titles to wrap to multiple lines. When off, a long title ends with an ellipsis (…) where it is cut. The ticker always shows titles in full. |
 | **Show Thumbnails** | Boolean | Off | Show each item's picture as a small thumbnail at the start of the item on a vertical bar. An item with no picture keeps an empty space, so the titles line up. The ticker never shows thumbnails, and the list shows none while **Load Remote Images** is off. |
 | **Show Item Age** | Boolean | On | Show how long ago each item was published at the end of the item on a vertical bar: **now**, **5m**, **3h** or **2d**, then the date for an item a week old or more. The ages stay up to date as time passes. The ticker never shows them. |
 | **Group Name Colour** | Colour | White, partly transparent | The colour of the feed group names, such as Reddit, in the list and in the ticker. A grouped feed's own **Group Name Colour** on the **Items** tab takes its place for that feed. Feed items keep their own colour. |
@@ -293,7 +293,7 @@ The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2
 - To find an item again later in the session, press **Ctrl+F** and type a word from its title or its feed's name. To stop seeing a kind of item for good, write a rule instead.
 - Use a **Contains the whole word** rule rather than **Contains** for a short word, so it does not match inside longer words.
 - Moving from another feed reader? Export its feeds as an OPML file and import that file on the panel's **Items** tab rather than adding each feed by hand.
-- **Newest** sort order is usually the best default — it surfaces the most recent content at the top so you see what is new immediately.
+- **newest** sort order is usually the best default — it surfaces the most recent content at the top so you see what is new immediately.
 - Set the refresh interval based on how often the feeds you follow publish new content. News feeds might benefit from 15–30 minute intervals, while blogs that update weekly can use 60 minutes or more. Give a feed its own interval when it publishes much more or much less often than the rest.
 - The panel supports RSS 2.0, RSS 1.0, the older RSS 0.90, 0.91 and 0.92, Atom, and JSON Feed. Most blogs and news sites provide one or more of them. A JSON Feed item with no title shows the start of its text instead.
 - An item keeps its read, removed and favourite state when its feed changes the tracking parameters (such as `utm_source`) or the `#` part of the item's link, so it does not come back as a new item.
