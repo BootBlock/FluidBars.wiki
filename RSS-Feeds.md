@@ -1,17 +1,20 @@
 # RSS Feeds
 
-RSS Feeds reads RSS and Atom feeds with configurable auto-refresh, displaying headlines and making the newest ones stand out. Hover an item to see its summary, right-click it for a menu of actions, keep the items you want as favourites, and block authors, categories or titles you never want to see.
+RSS Feeds reads RSS, Atom and JSON Feed feeds with configurable auto-refresh, displaying headlines and making the newest ones stand out. Hover an item to see its summary, right-click it for a menu of actions, keep the items you want as favourites, and block authors, categories or titles you never want to see.
 
 ## At A Glance
 
 | Detail | Value |
 |---|---|
 | Category | Information |
+| Feed formats | RSS 0.9x, 1.0 and 2.0, Atom and JSON Feed |
 | Panel size | A headline list on a vertical bar, a scrolling ticker on a horizontal bar |
 | Flyout | Summary of the hovered item, with its image, date, author and source |
 | Works well with | [Clock](Clock), [Calendar and Date](Calendar-and-Date), [Notes](Notes) |
 
 ## What It Shows
+
+The panel reads RSS 0.9x, RSS 1.0 (RDF), RSS 2.0, Atom and JSON Feed 1.0 and 1.1. It works out which format a feed uses from the feed itself, so a feed loads even when its site labels it as the wrong type of file.
 
 On a vertical bar the panel lists the latest headlines under a header with a favourites button and a refresh button. On a horizontal bar the headlines scroll past as a ticker, which pauses while you point at it so you can hover a headline to read its summary. When a refresh brings new items, they show in full white and the items from before them dim, so you can see at a glance what is new. The earlier items stay dimmed until you have read every new item, and a later refresh that brings newer items dims everything before those instead. Items you have read dim further still, so unread items always stand out.
 
@@ -109,9 +112,9 @@ The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2
 - Block a noisy category or a recurring title, such as a daily digest, rather than removing its items one by one.
 - **Newest** sort order is usually the best default — it surfaces the most recent content at the top so you see what is new immediately.
 - Set the refresh interval based on how often the feeds you follow publish new content. News feeds might benefit from 15–30 minute intervals, while blogs that update weekly can use 60 minutes or more.
-- The plugin supports RSS 2.0, the older RSS 0.91 and 0.92, and Atom. Most blogs and news sites provide one or more of them.
+- The panel supports RSS 2.0, RSS 1.0, the older RSS 0.90, 0.91 and 0.92, Atom, and JSON Feed. Most blogs and news sites provide one or more of them. A JSON Feed item with no title shows the start of its text instead.
 - An item keeps its read, removed and favourite state when its feed changes the tracking parameters (such as `utm_source`) or the `#` part of the item's link, so it does not come back as a new item.
-- If the panel says an address is a web page, not a feed, the address opens a site's page rather than its feed. Open the page in your browser, look for its RSS or Atom link (often a feed icon, or a link named RSS or Feed), and give the panel that address instead.
+- If the panel says an address is a web page, not a feed, the address opens a site's page rather than its feed. Open the page in your browser, look for its RSS, Atom or JSON Feed link (often a feed icon, or a link named RSS or Feed), and give the panel that address instead.
 - A feed with a malformed date or link still loads. The item shows without the date, or without a link to open.
 
 ## Related Pages
