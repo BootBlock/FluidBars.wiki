@@ -39,7 +39,7 @@ The panel loads all of its feeds at once, so one slow feed does not hold up the 
 
 When a feed cannot be loaded, a warning sign with a count appears: in the header on a vertical bar, and beside the refresh button on a horizontal bar. The count is the number of problems. Point at the sign to read each feed's name and what went wrong, or click it to open the list with a **Manage feeds** button that takes you to the panel in the Bar Manager. Screen readers announce the same list. The sign goes away once every feed loads again.
 
-While the panel loads its feeds, the refresh button shows a spinning ring in place of its icon. Point at the refresh button to see when the feeds last loaded, such as "Updated 5 minutes ago".
+While the panel loads its feeds, the refresh button shows a spinning ring in place of its icon. The button stays in view while the ring turns, even when the pointer and the keyboard focus are elsewhere, so you can see an automatic refresh happen, and fades away again when the refresh ends. Screen readers do not announce each refresh; on the button they hear "Refreshing" while one runs. Point at the refresh button to see when the feeds last loaded, such as "Updated 5 minutes ago".
 
 When the panel has nothing to show, it says why:
 
@@ -165,11 +165,11 @@ The panel can show a Windows notification when a refresh brings new items. Notif
 
 A refresh shows at most one notification, and each one replaces the panel's last, so a busy feed never piles them up:
 
-- **One new item** shows its title and the start of its summary. Click the notification to open the item in your browser.
+- **One new item** shows its title, then "New in" and the feed's name, then the start of its summary. Click the notification to open the item in your browser.
 - **Two or three new items** show "3 new items" with each title on a line of its own.
 - **Four or more** show the count, then how many each feed brought, the busiest feed first, such as "5 in News, 3 in Tech, 1 in Science and 2 more". Clicking one of these opens nothing.
 
-Some items never notify: the items of a feed the panel loads for the first time, such as one you have just added, the items of a muted feed, and items you have read, removed or hidden with a rule. When FluidBars starts, the items the panel kept from the last session do not notify either; items published since then do, in one notification. Clicking a notification does not mark the item as read.
+Some items never notify: the items of a feed the panel loads for the first time, such as one you have just added, the items of a muted feed, and items you have read, removed or hidden with a rule. When FluidBars starts, the items the panel kept from the last session do not notify either. The items the feeds published while FluidBars was closed do, in one notification, as each feed is first checked; turn off **Notify About Items From While Closed** to be notified only about items that arrive while FluidBars runs. Those items still show as new in the panel. Clicking a notification does not mark the item as read.
 
 Windows holds notifications back while Do Not Disturb or Focus Assist is on, while you present or run a full-screen app, and while the session is locked. Each panel's notifications are its own, so two RSS panels never replace each other's.
 
@@ -270,6 +270,7 @@ The buttons do nothing while the panel shows your favourites. A removal by a mou
 | **Vertical Scroll Bar** | Choice | auto | Whether the list shows its vertical scroll bar. **auto** shows it while the items overflow, **visible** always shows it, and **hidden** never shows it. A list with a hidden scroll bar still scrolls with the mouse wheel. |
 | **Label Count** | Choice | unread | The number beside the panel's title, or before the ticker on a horizontal bar. **unread** counts the items the panel lists that you have not read, **new** counts the ones among them that the latest refresh brought, and **none** shows no number. The count falls as soon as you read an item, removed items, items a rule hides and the items of a muted feed never count, and above 99 it shows 99+. It counts the feeds even while the panel shows your favourites, and it stays beside the icon when the panel's text is hidden. Screen readers hear it as part of the panel's name, such as "RSS Feeds, 5 unread". |
 | **Notify About New Items** | Choice | none | Show a Windows notification when a refresh brings new items. **all** notifies about every new item, **rules** only about the items a rule with the **Notify me when the item arrives** action matches, and **none** shows no notifications. See [Notifications](#notifications). |
+| **Notify About Items From While Closed** | Boolean | On | Include the items that feeds published while FluidBars was closed in the notification of new items, once the panel first checks each feed after FluidBars starts. Turn it off to be notified only about items that arrive while FluidBars runs; the items from while it was closed still show as new. It applies only when **Notify About New Items** is **all** or **rules**. |
 | **Ticker Speed (pixels per second)** | Number | 10 | How fast the headlines scroll across a horizontal bar, from 5 to 60. Under reduced motion the ticker shows one headline at a time instead. |
 | **Align Preview With Hovered Item** | Boolean | Off | Open an item's summary level with the item under the pointer, instead of at the start of the panel. |
 | **Load Remote Images** | Boolean | On | Download the pictures feed items name, for the summary and the thumbnails. A picture must be an image of 2 MB or less. Turn this off to download no pictures at all. |
