@@ -16,11 +16,11 @@ RSS Feeds reads RSS, Atom and JSON Feed feeds with configurable auto-refresh, di
 
 The panel reads RSS 0.9x, RSS 1.0 (RDF), RSS 2.0, Atom and JSON Feed 1.0 and 1.1. It works out which format a feed uses from the feed itself, so a feed loads even when its site labels it as the wrong type of file.
 
-On a vertical bar the panel lists the latest headlines under a header with a favourites button and a refresh button. The buttons appear while you point at the panel or while the keyboard focus is in it. On a horizontal bar the headlines scroll past as a ticker, which pauses while you point at it, while a headline has the keyboard focus, or while a summary or an item's menu is open, so you can hover a headline to read its summary. The ticker runs in a continuous loop: after the last headline the first comes round again with no jump back. Set how fast it moves with **Ticker Speed**. When a refresh brings new items, they show in full white and the items from before them dim, so you can see at a glance what is new. The earlier items stay dimmed until you have read every new item, and a later refresh that brings newer items dims everything before those instead. Items you have read dim further still, so unread items always stand out.
+On a vertical bar the panel lists the latest headlines under a header with a search button, a favourites button and a refresh button. The buttons appear while you point at the panel or while the keyboard focus is in it. On a horizontal bar the headlines scroll past as a ticker, which pauses while you point at it, while a headline has the keyboard focus, or while a summary or an item's menu is open, so you can hover a headline to read its summary. The ticker runs in a continuous loop: after the last headline the first comes round again with no jump back. Set how fast it moves with **Ticker Speed**. When a refresh brings new items, they show in full white and the items from before them dim, so you can see at a glance what is new. The earlier items stay dimmed until you have read every new item, and a later refresh that brings newer items dims everything before those instead. Items you have read dim further still, so unread items always stand out.
 
 When Windows has its animation effects turned off (**Settings** > **Accessibility** > **Visual effects** > **Animation effects**), or the bar has **Reduced Motion** turned on, the ticker does not scroll. It shows one headline at a time, with its feed's name when the feed has its own group, and moves to the next headline every 6 seconds without any animation. It holds the headline while you point at it or a summary or menu is open. The ticker follows a change to the bar's **Reduced Motion** option straight away, and to Windows' animation effects as soon as Windows announces the change to running apps, with no restart.
 
-The header shows a feed icon and the word **Feeds**, or **Favourites** while the panel shows your favourites. Turn off the panel's **Show Icon** or **Show Text** setting to hide the icon or the word. The favourites and refresh buttons stay.
+The header shows a feed icon and the word **Feeds**, or **Favourites** while the panel shows your favourites. Turn off the panel's **Show Icon** or **Show Text** setting to hide the icon or the word. The search, favourites and refresh buttons stay.
 
 Hover an item to open its summary. The preview shows the summary the feed gives the item or, for a feed that sends no summary, the start of the article text. The summary follows the bar's theme, with dark text on a light bar and light text on a dark one. The item is lit while you point at it and while its summary is open, so you can always see which item the summary belongs to. You can move the pointer straight from the item onto the summary: the summary stays open while the pointer crosses the gap between the panel and the summary. With **Align Preview With Hovered Item** turned on, the summary opens level with the item under the pointer; otherwise it opens at the start of the panel.
 
@@ -35,6 +35,7 @@ When the panel has nothing to show, it says why:
 - **No feeds yet. Add one in the Bar Manager.** The panel has no feeds. The refresh button becomes a **Manage feeds** button.
 - **Nothing new. Removed items and items a rule hides are not shown.** The feeds loaded, but every item is one you removed or a rule hides, or the feeds have no items.
 - **No favourites yet.** You are looking at your favourites and have not added any.
+- **No items match "your search".** A search is open, and none of the items shown matches it. See [Searching](#searching).
 
 FluidBars keeps a copy of each feed on your computer. When it starts, the panel shows the headlines it had last time straight away, then asks each feed's site whether anything changed, which is quicker than downloading every feed again. Items a feed published since then show as new. A feed you just added starts with nothing marked as new. A feed that no panel has used for 30 days is no longer kept.
 
@@ -43,6 +44,19 @@ FluidBars keeps a copy of each feed on your computer. When it starts, the panel 
 Turn on **Show in Its Own Group** for a feed on the panel's **Items** tab, and the panel shows that feed's items under a small header with the feed's name and its count of unread items. Click the header to fold the group's items away, and click it again to show them. The panel remembers which groups you folded. **Group Name Colour** sets the colour of the group names, in the list and in the ticker, apart from the colour of the items. To tell the groups apart, give a grouped feed a colour of its own with **Group Name Colour** under its **Show in Its Own Group** switch on the **Items** tab. **Use Panel Colour** clears it, and the group name takes the panel's **Group Name Colour** again.
 
 Groups appear in the order of the feed list. The items of every feed that is not grouped stay together in one list, where the first of those feeds appears in the feed list. **Max items** applies to each group, and to the list of items that are not grouped, so a busy feed never pushes a quiet group out of view. On a horizontal bar the ticker shows each group's name before its items.
+
+## Searching
+
+On a vertical bar, click the search button in the header (the magnifying glass), or press **Ctrl+F** anywhere in the panel, and a search box opens under the header. As you type, the list shows only the items that match. An item matches when every word you type appears in its title, summary, author, feed name or one of its categories, in any mix of capitals and small letters. A word can match part of a longer word, so **rel** finds "release".
+
+- Each grouped feed's header shows how many of its items match, such as **2 of 12**. A group with no match is hidden.
+- Folded groups open while you search, so no match is hidden. Clicking a group's header during a search folds it for that search only. When the search ends, your groups are folded as they were before.
+- Press **Down** in the search box to move to the first match. Press **Esc** to clear the search and close the box. The focus goes back to the items, or to the search button when the panel has no items to show.
+- Searching changes only what the panel shows. It does not remove, hide or mark anything, and the panel does not keep the search: it is gone when FluidBars restarts.
+- A search also works on your favourites while the panel shows them.
+- The ticker on a horizontal bar has no search. Moving the panel to a horizontal bar clears an open search.
+
+Screen readers announce how many items match after you stop typing.
 
 ## How Often Each Feed Refreshes
 
@@ -111,7 +125,8 @@ Press Tab to move into the panel. Only one item at a time is in the tab order, s
 | **Enter** | Opens the item in your browser and marks it as read. |
 | **Space** | Marks the item as read, or as unread when it is already read. |
 | **Delete** | Removes the item, the same as the item menu's **Remove selected**. It does nothing while the panel shows your favourites. |
-| **Ctrl+Z** | Undoes the latest removal, **Mark all as read** or block. It works wherever the focus is in the panel. See [Undo](#undo). |
+| **Ctrl+Z** | Undoes the latest removal, **Mark all as read** or block. It works wherever the focus is in the panel. In the search box it undoes your typing instead. See [Undo](#undo). |
+| **Ctrl+F** | Opens the search box, or selects its text when it is already open. It works wherever the focus is in the panel, on a vertical bar only. See [Searching](#searching). |
 | **F** | Adds the item to your favourites, or removes it when it is already one. |
 | **Menu key** / **Shift+F10** | Opens the item menu. |
 | **Esc** | Closes the summary. The item keeps the focus. |
@@ -207,6 +222,7 @@ The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2
 - Group a feed that publishes a lot, such as a Reddit feed, so its items stay together and you can fold them away when you want to read the rest.
 - Set the middle button to **Remove under pointer** to clear items you have no interest in with one click.
 - Block a noisy category or a recurring title, such as a daily digest, or write a rule that hides it, rather than removing its items one by one.
+- To find an item again later in the session, press **Ctrl+F** and type a word from its title or its feed's name. To stop seeing a kind of item for good, write a rule instead.
 - Use a **Contains the whole word** rule rather than **Contains** for a short word, so it does not match inside longer words.
 - Moving from another feed reader? Export its feeds as an OPML file and import that file on the panel's **Items** tab rather than adding each feed by hand.
 - **Newest** sort order is usually the best default — it surfaces the most recent content at the top so you see what is new immediately.
