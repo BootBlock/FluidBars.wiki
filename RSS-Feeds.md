@@ -50,6 +50,21 @@ The panel checks each feed for new items on its own schedule. A feed uses the pa
 
 A feed can ask to be checked less often. When an RSS feed says how long its items stay current, the panel waits at least that long between checks, up to a day, even if its interval is shorter. When a feed names hours or days to leave it alone (in UTC), the panel waits until they have passed. The refresh button checks every feed at once whatever they ask, except a feed whose server asked the panel to wait.
 
+## Feeds That Need Sign-In
+
+Some feeds need you to sign in, such as a private project feed or a paid newsletter. Select the feed on the panel's **Items** tab and choose how it signs in under **Sign-In**:
+
+- **User Name and Password** sends a user name and password the way a browser does when a site asks for them (HTTP Basic sign-in).
+- **Custom Header** sends a key or token in a header the feed's server names, such as `X-Api-Key`. Enter the header's name under **Header Name** and the key under **Header Value**.
+
+The password or header value is saved when you press Enter or move to another box. The box never shows it again: it says **Saved** instead. To change it, type a new one. To stop signing in, set **Sign-In** to **None**.
+
+The password or header value stays on this computer, protected for your Windows account. It is never written into the profile, a profile export or a backup, and never into the copy of the feed the panel keeps. The panel sends it only to the feed's own site: if the site sends the request on to another site, the sign-in is not sent there, and it is never sent over an insecure (`http`) connection after a secure (`https`) one.
+
+A profile export or a backup carries how each feed signs in and the user name or header name, but not the password or header value. On another computer, or under another Windows account, the panel says "sign-in details are missing on this computer" until you enter it again in the Bar Manager. When the site does not accept what you entered, the panel says "the server refused the credentials". A password or key you replace or remove is deleted from this computer the next time FluidBars starts, unless another panel, another profile or one of the configuration backups still uses it. A profile export made before then needs it entered again after it is imported.
+
+A feed whose address already carries a key or token, such as `?token=…`, keeps working as before and needs no sign-in.
+
 ## The Item Menu
 
 Right-click an item, or press the Menu key or Shift+F10 on the item that has the keyboard focus, to open its menu. The summary stays closed while the menu is open.
@@ -165,7 +180,7 @@ The buttons do nothing while the panel shows your favourites. A removal by a mou
 | **Ticker Speed (pixels per second)** | Number | 10 | How fast the headlines scroll across a horizontal bar, from 5 to 60. Under reduced motion the ticker shows one headline at a time instead. |
 | **Align Preview With Hovered Item** | Boolean | Off | Open an item's summary level with the item under the pointer, instead of at the start of the panel. |
 
-The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2)** actions are set on the **Mouse Buttons** card (see above). Feed URLs, their display names, **Show in Its Own Group**, each group's own **Group Name Colour** and each feed's own **Refresh Every (minutes)** are set on the panel's **Items** tab in the Bar Manager.
+The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2)** actions are set on the **Mouse Buttons** card (see above). Feed URLs, their display names, **Show in Its Own Group**, each group's own **Group Name Colour**, each feed's own **Refresh Every (minutes)** and its **Sign-In** are set on the panel's **Items** tab in the Bar Manager.
 
 ## Common Uses
 
