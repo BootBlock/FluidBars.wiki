@@ -16,7 +16,7 @@ RSS Feeds reads RSS, Atom and JSON Feed feeds with configurable auto-refresh, di
 
 The panel reads RSS 0.9x, RSS 1.0 (RDF), RSS 2.0, Atom and JSON Feed 1.0 and 1.1. It works out which format a feed uses from the feed itself, so a feed loads even when its site labels it as the wrong type of file.
 
-On a vertical bar the panel lists the latest headlines under a header with a favourites button and a refresh button. On a horizontal bar the headlines scroll past as a ticker, which pauses while you point at it, or while a summary or an item's menu is open, so you can hover a headline to read its summary. The ticker runs in a continuous loop: after the last headline the first comes round again with no jump back. Set how fast it moves with **Ticker Speed**. When a refresh brings new items, they show in full white and the items from before them dim, so you can see at a glance what is new. The earlier items stay dimmed until you have read every new item, and a later refresh that brings newer items dims everything before those instead. Items you have read dim further still, so unread items always stand out.
+On a vertical bar the panel lists the latest headlines under a header with a favourites button and a refresh button. The buttons appear while you point at the panel or while the keyboard focus is in it. On a horizontal bar the headlines scroll past as a ticker, which pauses while you point at it, while a headline has the keyboard focus, or while a summary or an item's menu is open, so you can hover a headline to read its summary. The ticker runs in a continuous loop: after the last headline the first comes round again with no jump back. Set how fast it moves with **Ticker Speed**. When a refresh brings new items, they show in full white and the items from before them dim, so you can see at a glance what is new. The earlier items stay dimmed until you have read every new item, and a later refresh that brings newer items dims everything before those instead. Items you have read dim further still, so unread items always stand out.
 
 When Windows has its animation effects turned off (**Settings** > **Accessibility** > **Visual effects** > **Animation effects**), or the bar has **Reduced Motion** turned on, the ticker does not scroll. It shows one headline at a time, with its feed's name when the feed has its own group, and moves to the next headline every 6 seconds without any animation. It holds the headline while you point at it or a summary or menu is open. The ticker follows a change to the bar's **Reduced Motion** option straight away, and to Windows' animation effects as soon as Windows announces the change to running apps, with no restart.
 
@@ -46,7 +46,7 @@ Groups appear in the order of the feed list. The items of every feed that is not
 
 ## The Item Menu
 
-Right-click an item (or press the context-menu key) to open its menu. The summary stays closed while the menu is open.
+Right-click an item, or press the Menu key or Shift+F10 on the item that has the keyboard focus, to open its menu. The summary stays closed while the menu is open.
 
 | Command | What it does |
 |---|---|
@@ -59,6 +59,24 @@ Right-click an item (or press the context-menu key) to open its menu. The summar
 | **Remove all** | Removes every item in the same group as the item you right-clicked, read or not. The feeds that are not grouped count as one group, so with no grouped feeds it removes every item. New items still appear as the feeds publish them. |
 | **Copy URL** | Copies the item's link to the clipboard. |
 | **Block ▸ Author / Category / Title** | Never shows items by that author, in that category, or with that title again. **Author** and **Category** show the value they block at the right of the menu, so you can see what a click blocks before you make it. A long value is cut short there, and its tooltip shows it in full. An item in several categories lists each one under **Category**. Blocks ignore upper and lower case. |
+
+## Keyboard
+
+Press Tab to move into the panel. One item at a time is in the tab order, so Tab moves past the list or the ticker in one step and comes back to the item you left. The item with the focus has a focus rectangle, drawn in a dark and a light line so it shows on any bar colour, and its summary opens as it would on hover. Screen readers announce each item as a list item with its title, and say whether it is new or already read.
+
+| Key | What it does |
+|---|---|
+| **Up** / **Down** | Moves to the previous or next item in the list on a vertical bar. |
+| **Left** / **Right** | Moves to the previous or next headline in the ticker on a horizontal bar. |
+| **Home** / **End** | Moves to the first or last item. |
+| **Enter** | Opens the item in your browser and marks it as read. |
+| **Space** | Marks the item as read, or as unread when it is already read. |
+| **Delete** | Removes the item, the same as the item menu's **Remove selected**. It does nothing while the panel shows your favourites. |
+| **F** | Adds the item to your favourites, or removes it when it is already one. |
+| **Menu key** / **Shift+F10** | Opens the item menu. |
+| **Esc** | Closes the summary. The item keeps the focus. |
+
+When an item you act on leaves the list, such as one you remove, the focus moves to the item that takes its place. In the ticker, the headline with the focus stays still and in view. While the ticker shows one headline at a time, **Left** and **Right** step through the headlines.
 
 ## Favourites
 
