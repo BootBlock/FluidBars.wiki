@@ -44,6 +44,12 @@ Turn on **Show in Its Own Group** for a feed on the panel's **Items** tab, and t
 
 Groups appear in the order of the feed list. The items of every feed that is not grouped stay together in one list, where the first of those feeds appears in the feed list. **Max items** applies to each group, and to the list of items that are not grouped, so a busy feed never pushes a quiet group out of view. On a horizontal bar the ticker shows each group's name before its items.
 
+## How Often Each Feed Refreshes
+
+The panel checks each feed for new items on its own schedule. A feed uses the panel's **Refresh interval** unless you give it one of its own: select the feed on the panel's **Items** tab, clear **Use the panel setting**, and set **Refresh Every (minutes)**. Set it to 0 and the panel checks that feed only when you press refresh. A busy news feed can refresh every few minutes while a quiet blog in the same panel refreshes once an hour.
+
+A feed can ask to be checked less often. When an RSS feed says how long its items stay current, the panel waits at least that long between checks, up to a day, even if its interval is shorter. When a feed names hours or days to leave it alone (in UTC), the panel waits until they have passed. The refresh button checks every feed at once whatever they ask, except a feed whose server asked the panel to wait.
+
 ## The Item Menu
 
 Right-click an item, or press the Menu key or Shift+F10 on the item that has the keyboard focus, to open its menu. The summary stays closed while the menu is open.
@@ -116,14 +122,14 @@ The buttons do nothing while the panel shows your favourites. A removal by a mou
 |---|---|---|---|
 | **Max items** | Number | 50 | Maximum number of feed items to display in each group, and in the list of feeds that are not grouped. |
 | **Sort order** | Choice | Newest | How items are sorted. **Newest** shows the most recent items first. **Oldest** reverses the order. **Alphabetical** sorts by title. |
-| **Refresh interval (minutes)** | Number | 15 | How often feeds are re-fetched. Set to 0 to disable auto-refresh (manual refresh only). Auto-refresh waits while the bar is hidden or there is no network connection, and refreshes as soon as the bar shows again if a refresh fell due. |
+| **Refresh interval (minutes)** | Number | 15 | How often the panel checks each feed for new items. A feed can set its own interval on the **Items** tab, and a feed can ask to be checked less often (see [How Often Each Feed Refreshes](#how-often-each-feed-refreshes)). Set to 0 to check only the feeds with an interval of their own; the refresh button still checks them all. Auto-refresh waits while the bar is hidden or there is no network connection, and checks the feeds that fell due as soon as the bar shows again. |
 | **Wrap items** | Boolean | Off | Allow feed item titles to wrap to multiple lines. When off, a long title ends with an ellipsis (…) where it is cut. The ticker always shows titles in full. |
 | **Group Name Colour** | Colour | White, partly transparent | The colour of the feed group names, such as Reddit, in the list and in the ticker. A grouped feed's own **Group Name Colour** on the **Items** tab takes its place for that feed. Feed items keep their own colour. |
 | **Vertical Scroll Bar** | Choice | auto | Whether the list shows its vertical scroll bar. **auto** shows it while the items overflow, **visible** always shows it, and **hidden** never shows it. A list with a hidden scroll bar still scrolls with the mouse wheel. |
 | **Ticker Speed (pixels per second)** | Number | 10 | How fast the headlines scroll across a horizontal bar, from 5 to 60. Under reduced motion the ticker shows one headline at a time instead. |
 | **Align Preview With Hovered Item** | Boolean | Off | Open an item's summary level with the item under the pointer, instead of at the start of the panel. |
 
-The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2)** actions are set on the **Mouse Buttons** card (see above). Feed URLs, their display names, **Show in Its Own Group** and each group's own **Group Name Colour** are set on the panel's **Items** tab in the Bar Manager.
+The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2)** actions are set on the **Mouse Buttons** card (see above). Feed URLs, their display names, **Show in Its Own Group**, each group's own **Group Name Colour** and each feed's own **Refresh Every (minutes)** are set on the panel's **Items** tab in the Bar Manager.
 
 ## Common Uses
 
@@ -139,7 +145,7 @@ The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2
 - Set the middle button to **Remove under pointer** to clear items you have no interest in with one click.
 - Block a noisy category or a recurring title, such as a daily digest, rather than removing its items one by one.
 - **Newest** sort order is usually the best default — it surfaces the most recent content at the top so you see what is new immediately.
-- Set the refresh interval based on how often the feeds you follow publish new content. News feeds might benefit from 15–30 minute intervals, while blogs that update weekly can use 60 minutes or more.
+- Set the refresh interval based on how often the feeds you follow publish new content. News feeds might benefit from 15–30 minute intervals, while blogs that update weekly can use 60 minutes or more. Give a feed its own interval when it publishes much more or much less often than the rest.
 - The panel supports RSS 2.0, RSS 1.0, the older RSS 0.90, 0.91 and 0.92, Atom, and JSON Feed. Most blogs and news sites provide one or more of them. A JSON Feed item with no title shows the start of its text instead.
 - An item keeps its read, removed and favourite state when its feed changes the tracking parameters (such as `utm_source`) or the `#` part of the item's link, so it does not come back as a new item.
 - If the panel says an address is a web page, not a feed, the address opens a site's page rather than its feed. Open the page in your browser, look for its RSS, Atom or JSON Feed link (often a feed icon, or a link named RSS or Feed), and give the panel that address instead.
