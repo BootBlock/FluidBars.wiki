@@ -17,9 +17,19 @@ On a vertical bar the panel lists the latest headlines under a header with a fav
 
 The header shows a feed icon and the word **Feeds**, or **Favourites** while the panel shows your favourites. Turn off the panel's **Show Icon** or **Show Text** setting to hide the icon or the word. The favourites and refresh buttons stay.
 
-Hover an item to open its summary. The item is lit while you point at it and while its summary is open, so you can always see which item the summary belongs to. You can move the pointer straight from the item onto the summary: the summary stays open while the pointer crosses the gap between the panel and the summary. With **Align Preview With Hovered Item** turned on, the summary opens level with the item under the pointer; otherwise it opens at the start of the panel.
+Hover an item to open its summary. The summary follows the bar's theme, with dark text on a light bar and light text on a dark one. The item is lit while you point at it and while its summary is open, so you can always see which item the summary belongs to. You can move the pointer straight from the item onto the summary: the summary stays open while the pointer crosses the gap between the panel and the summary. With **Align Preview With Hovered Item** turned on, the summary opens level with the item under the pointer; otherwise it opens at the start of the panel.
 
-The panel loads all of its feeds at once, so one slow feed does not hold up the others. A feed that cannot be loaded keeps the headlines it last showed, with the reason under the list, and auto-refresh tries a feed that keeps failing less often until it loads again.
+The panel loads all of its feeds at once, so one slow feed does not hold up the others. A feed that cannot be loaded keeps the headlines it last showed, and auto-refresh tries a feed that keeps failing less often until it loads again.
+
+When a feed cannot be loaded, a warning sign with a count appears: in the header on a vertical bar, and beside the refresh button on a horizontal bar. The count is the number of problems. Point at the sign to read each feed's name and what went wrong, or click it to open the list with a **Manage feeds** button that takes you to the panel in the Bar Manager. Screen readers announce the same list. The sign goes away once every feed loads again.
+
+While the panel loads its feeds, the refresh button shows a spinning ring in place of its icon. Point at the refresh button to see when the feeds last loaded, such as "Updated 5 minutes ago".
+
+When the panel has nothing to show, it says why:
+
+- **No feeds yet. Add one in the Bar Manager.** The panel has no feeds. The refresh button becomes a **Manage feeds** button.
+- **Nothing new. Removed and blocked items are hidden.** The feeds loaded, but every item is one you removed or blocked, or the feeds have no items.
+- **No favourites yet.** You are looking at your favourites and have not added any.
 
 FluidBars keeps a copy of each feed on your computer. When it starts, the panel shows the headlines it had last time straight away, then asks each feed's site whether anything changed, which is quicker than downloading every feed again. Items a feed published since then show as new. A feed you just added starts with nothing marked as new. A feed that no panel has used for 30 days is no longer kept.
 
@@ -77,7 +87,7 @@ The buttons do nothing while the panel shows your favourites.
 | **Max items** | Number | 50 | Maximum number of feed items to display in each group, and in the list of feeds that are not grouped. |
 | **Sort order** | Choice | Newest | How items are sorted. **Newest** shows the most recent items first. **Oldest** reverses the order. **Alphabetical** sorts by title. |
 | **Refresh interval (minutes)** | Number | 15 | How often feeds are re-fetched. Set to 0 to disable auto-refresh (manual refresh only). Auto-refresh waits while the bar is hidden or there is no network connection, and refreshes as soon as the bar shows again if a refresh fell due. |
-| **Wrap items** | Boolean | Off | Allow feed item titles to wrap to multiple lines. When off, long titles are truncated. |
+| **Wrap items** | Boolean | Off | Allow feed item titles to wrap to multiple lines. When off, a long title ends with an ellipsis (…) where it is cut. The ticker always shows titles in full. |
 | **Group Name Colour** | Colour | White, partly transparent | The colour of the feed group names, such as Reddit, in the list and in the ticker. A grouped feed's own **Group Name Colour** on the **Items** tab takes its place for that feed. Feed items keep their own colour. |
 | **Vertical Scroll Bar** | Choice | auto | Whether the list shows its vertical scroll bar. **auto** shows it while the items overflow, **visible** always shows it, and **hidden** never shows it. A list with a hidden scroll bar still scrolls with the mouse wheel. |
 | **Align Preview With Hovered Item** | Boolean | Off | Open an item's summary level with the item under the pointer, instead of at the start of the panel. |
