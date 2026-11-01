@@ -60,6 +60,12 @@ Right-click an item, or press the Menu key or Shift+F10 on the item that has the
 | **Copy URL** | Copies the item's link to the clipboard. |
 | **Block ▸ Author / Category / Title** | Never shows items by that author, in that category, or with that title again. **Author** and **Category** show the value they block at the right of the menu, so you can see what a click blocks before you make it. A long value is cut short there, and its tooltip shows it in full. An item in several categories lists each one under **Category**. Blocks ignore upper and lower case. |
 
+### Undo
+
+Every removal, **Mark all as read** and block can be undone. For 8 seconds afterwards a strip says what changed, such as "Removed 23 items", with an **Undo** button: at the foot of the list on a vertical bar, or in place of the ticker on a horizontal bar. The strip stays while you point at it or while it has the keyboard focus, and screen readers announce it.
+
+Press **Ctrl+Z** while the keyboard focus is anywhere in the panel to undo the latest change, even after the strip has gone. The panel remembers your last 10 such changes until you close FluidBars or change the panel's list of feeds. An undo brings back only what that change took away, so it keeps anything you did since.
+
 ## Keyboard
 
 Press Tab to move into the panel. Only one item at a time is in the tab order, so Tab moves past the items in one step and comes back to the item you left. The header of each grouped feed is in the tab order too: press Enter or Space on it to fold the group away or show it again. The item with the focus has a focus rectangle, drawn in a dark and a light line so it shows on any bar colour, and its summary opens as it would on hover. Screen readers announce each item as a list item with its title, and say whether it is new or already read.
@@ -72,6 +78,7 @@ Press Tab to move into the panel. Only one item at a time is in the tab order, s
 | **Enter** | Opens the item in your browser and marks it as read. |
 | **Space** | Marks the item as read, or as unread when it is already read. |
 | **Delete** | Removes the item, the same as the item menu's **Remove selected**. It does nothing while the panel shows your favourites. |
+| **Ctrl+Z** | Undoes the latest removal, **Mark all as read** or block. It works wherever the focus is in the panel. See [Undo](#undo). |
 | **F** | Adds the item to your favourites, or removes it when it is already one. |
 | **Menu key** / **Shift+F10** | Opens the item menu. |
 | **Esc** | Closes the summary. The item keeps the focus. |
@@ -101,7 +108,7 @@ The **Mouse Buttons** card on the panel's **Settings** tab sets what the middle 
 | **Remove all** | Removes every item in the group under the pointer, the same as the item menu's **Remove all**. A press away from the items removes every item. |
 | **Remove under pointer** | Removes the item under the pointer. A press on a group header or on empty space does nothing. |
 
-The buttons do nothing while the panel shows your favourites.
+The buttons do nothing while the panel shows your favourites. A removal by a mouse button can be undone like any other: click **Undo** on the strip that appears, or press **Ctrl+Z** with the focus in the panel. See [Undo](#undo).
 
 ## Settings
 
