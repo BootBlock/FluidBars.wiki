@@ -10,6 +10,7 @@ RSS Feeds reads RSS, Atom and JSON Feed feeds with configurable auto-refresh, di
 | Feed formats | RSS 0.9x, 1.0 and 2.0, Atom and JSON Feed |
 | Panel size | A headline list on a vertical bar, a scrolling ticker on a horizontal bar |
 | Flyout | Summary of the hovered item, with its image, date, author and source |
+| Label count | How many items you have not read, beside the panel's title (or how many new ones, or none) |
 | Works well with | [Clock](Clock), [Calendar and Date](Calendar-and-Date), [Notes](Notes) |
 
 ## What It Shows
@@ -204,6 +205,7 @@ The buttons do nothing while the panel shows your favourites. A removal by a mou
 | **Wrap items** | Boolean | Off | Allow feed item titles to wrap to multiple lines. When off, a long title ends with an ellipsis (…) where it is cut. The ticker always shows titles in full. |
 | **Group Name Colour** | Colour | White, partly transparent | The colour of the feed group names, such as Reddit, in the list and in the ticker. A grouped feed's own **Group Name Colour** on the **Items** tab takes its place for that feed. Feed items keep their own colour. |
 | **Vertical Scroll Bar** | Choice | auto | Whether the list shows its vertical scroll bar. **auto** shows it while the items overflow, **visible** always shows it, and **hidden** never shows it. A list with a hidden scroll bar still scrolls with the mouse wheel. |
+| **Label Count** | Choice | unread | The number beside the panel's title, or before the ticker on a horizontal bar. **unread** counts the items the panel lists that you have not read, **new** counts the ones among them that the latest refresh brought, and **none** shows no number. The count falls as soon as you read an item, removed items and items a rule hides never count, and above 99 it shows 99+. It counts the feeds even while the panel shows your favourites, and it stays beside the icon when the panel's text is hidden. Screen readers hear it as part of the panel's name, such as "RSS Feeds, 5 unread". |
 | **Ticker Speed (pixels per second)** | Number | 10 | How fast the headlines scroll across a horizontal bar, from 5 to 60. Under reduced motion the ticker shows one headline at a time instead. |
 | **Align Preview With Hovered Item** | Boolean | Off | Open an item's summary level with the item under the pointer, instead of at the start of the panel. |
 
