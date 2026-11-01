@@ -1,6 +1,6 @@
 # RSS Feeds
 
-RSS Feeds reads RSS, Atom and JSON Feed feeds with configurable auto-refresh, displaying headlines and making the newest ones stand out. Hover an item to see its summary, right-click it for a menu of actions, keep the items you want as favourites, and block authors, categories or titles you never want to see.
+RSS Feeds reads RSS, Atom and JSON Feed feeds with configurable auto-refresh, displaying headlines and making the newest ones stand out. Hover an item to see its summary, right-click it for a menu of actions, keep the items you want as favourites, and set rules that hide the items you never want to see or highlight the ones you do.
 
 ## At A Glance
 
@@ -33,7 +33,7 @@ While the panel loads its feeds, the refresh button shows a spinning ring in pla
 When the panel has nothing to show, it says why:
 
 - **No feeds yet. Add one in the Bar Manager.** The panel has no feeds. The refresh button becomes a **Manage feeds** button.
-- **Nothing new. Removed and blocked items are hidden.** The feeds loaded, but every item is one you removed or blocked, or the feeds have no items.
+- **Nothing new. Removed items and items a rule hides are not shown.** The feeds loaded, but every item is one you removed or a rule hides, or the feeds have no items.
 - **No favourites yet.** You are looking at your favourites and have not added any.
 
 FluidBars keeps a copy of each feed on your computer. When it starts, the panel shows the headlines it had last time straight away, then asks each feed's site whether anything changed, which is quicker than downloading every feed again. Items a feed published since then show as new. A feed you just added starts with nothing marked as new. A feed that no panel has used for 30 days is no longer kept.
@@ -64,7 +64,7 @@ Right-click an item, or press the Menu key or Shift+F10 on the item that has the
 | **Remove read** | Removes every item you have read. |
 | **Remove all** | Removes every item in the same group as the item you right-clicked, read or not. The feeds that are not grouped count as one group, so with no grouped feeds it removes every item. New items still appear as the feeds publish them. |
 | **Copy URL** | Copies the item's link to the clipboard. |
-| **Block ▸ Author / Category / Title** | Never shows items by that author, in that category, or with that title again. **Author** and **Category** show the value they block at the right of the menu, so you can see what a click blocks before you make it. A long value is cut short there, and its tooltip shows it in full. An item in several categories lists each one under **Category**. Blocks ignore upper and lower case. |
+| **Block ▸ Author / Category / Title** | Never shows items by that author, in that category, or with that title again, by adding a hide rule (see [Rules](#rules)). **Author** and **Category** show the value they block at the right of the menu, so you can see what a click blocks before you make it. A long value is cut short there, and its tooltip shows it in full. An item in several categories lists each one under **Category**. A block ignores upper and lower case. |
 
 ### Undo
 
@@ -95,12 +95,48 @@ When an item you act on leaves the list, such as one you remove, the focus moves
 
 Click the star button in the panel header to switch between the feed and your favourites; click it again to go back. Favourites stay after the feed stops listing an item, so you can open them at any time.
 
-## Managing Favourites, Blocks and Removed Items
+## Rules
+
+Rules hide the items you do not want to see and highlight the ones you do. Each rule looks at one part of an item, matches it against the text you give, and does one thing to every item it matches:
+
+| Part | What the rule looks at |
+|---|---|
+| **Title** | The item's headline. |
+| **Summary** | The summary the feed gives the item. |
+| **Author** | The item's author. |
+| **Category** | Each of the item's categories; the rule matches when any one does. |
+| **Link** | The address the item opens. |
+| **Any of these** | All of the above; the rule matches when any one does. |
+
+| Match | Matches when the part |
+|---|---|
+| **Contains** | has the text anywhere in it, so `sale` matches "Wholesale prices". |
+| **Contains the whole word** | has the text as a whole word or phrase, so `sale` matches "Big sale today" but not "Wholesale prices". |
+| **Is exactly** | is the text and nothing else, apart from spaces at either end. |
+| **Matches the regular expression** | matches a .NET regular expression, such as `^\[Sponsored\]` for a title that starts with "[Sponsored]". |
+
+Rules ignore upper and lower case unless you tick **Match case**. A rule can apply to every feed, or to one feed you pick under **Applies to**.
+
+- **Hide the item** — the item is not shown in the list or the ticker. A hide rule wins over every other rule.
+- **Highlight the item** — the item is marked in a colour of your choice, or in your Windows accent colour if you choose none: with a bar at the start of the item in the list, and with a line under the headline in the ticker. Screen readers announce the item as highlighted. When several highlight rules match one item, the first in the list gives the colour.
+
+Some examples:
+
+- Hide every title that contains "sponsored": **Title**, **Contains**, `sponsored`, **Hide the item**.
+- Highlight every item about Rust: **Any of these**, **Contains the whole word**, `Rust`, **Highlight the item**, in orange.
+- Hide one feed's weekly round-up: **Title**, **Matches the regular expression**, `^Weekly (round-up|digest)`, **Hide the item**, applied to that feed only.
+- Hide everything one author writes: right-click one of their items on the bar and choose **Block ▸ Author**.
+
+A regular expression that would take too long on an item counts as no match for that item, so a rule can never hold up the panel.
+
+Blocks made before rules existed keep hiding exactly what they hid. They show in the **Rules** card as **Is exactly** hide rules that ignore case.
+
+## Managing Favourites, Rules and Removed Items
 
 Open the panel in the Bar Manager and choose the **Items** tab. Besides the list of feeds, it has three cards:
 
 - **Favourites** — remove any favourite.
-- **Blocked** — see, add or lift the blocked authors, categories and titles. Lifting a block brings its items back.
+- **Rules** — see every rule in the order it applies, and add, change, remove or reorder rules with the buttons under the list. Double-click a rule to change it. The form checks a regular expression as you type, and will not save one that is not valid. Removing a hide rule brings its items back.
 - **Read and Removed Items** — mark every item as unread, or bring back every removed item. The panel keeps up to 2,000 of each and forgets the oldest first.
 
 ## Mouse Buttons
@@ -143,7 +179,8 @@ The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2
 - Start with a small number of high-value feeds rather than subscribing to dozens at once. Too many feeds can make the item list noisy and hard to scan.
 - Group a feed that publishes a lot, such as a Reddit feed, so its items stay together and you can fold them away when you want to read the rest.
 - Set the middle button to **Remove under pointer** to clear items you have no interest in with one click.
-- Block a noisy category or a recurring title, such as a daily digest, rather than removing its items one by one.
+- Block a noisy category or a recurring title, such as a daily digest, or write a rule that hides it, rather than removing its items one by one.
+- Use a **Contains the whole word** rule rather than **Contains** for a short word, so it does not match inside longer words.
 - **Newest** sort order is usually the best default — it surfaces the most recent content at the top so you see what is new immediately.
 - Set the refresh interval based on how often the feeds you follow publish new content. News feeds might benefit from 15–30 minute intervals, while blogs that update weekly can use 60 minutes or more. Give a feed its own interval when it publishes much more or much less often than the rest.
 - The panel supports RSS 2.0, RSS 1.0, the older RSS 0.90, 0.91 and 0.92, Atom, and JSON Feed. Most blogs and news sites provide one or more of them. A JSON Feed item with no title shows the start of its text instead.
