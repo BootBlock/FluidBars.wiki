@@ -1,6 +1,6 @@
 # RSS Feeds
 
-RSS Feeds reads RSS, Atom and JSON Feed feeds with configurable auto-refresh, displaying headlines and making the newest ones stand out. Hover an item to see its summary, right-click it for a menu of actions, keep the items you want as favourites, and set rules that hide the items you never want to see or highlight the ones you do.
+RSS Feeds reads RSS, Atom and JSON Feed feeds with configurable auto-refresh, displaying headlines and making the newest ones stand out. Hover an item to see its summary, right-click it for a menu of actions, keep the items you want as favourites, set rules that hide the items you never want to see or highlight the ones you do, and mute a busy feed for a while.
 
 ## At A Glance
 
@@ -129,13 +129,30 @@ Right-click an item, or press the Menu key or Shift+F10 on the item that has the
 | **Remove read** | Removes every item you have read. |
 | **Remove all** | Removes every item in the same group as the item you right-clicked, read or not. The feeds that are not grouped count as one group, so with no grouped feeds it removes every item. New items still appear as the feeds publish them. |
 | **Copy URL** | Copies the item's link to the clipboard. |
+| **Mute *feed* ▸** | Hides every item from the item's feed for a while. See [Muting a Feed](#muting-a-feed). |
 | **Block ▸ Author / Category / Title** | Never shows items by that author, in that category, or with that title again, by adding a hide rule (see [Rules](#rules)). **Author** and **Category** show the value they block at the right of the menu, so you can see what a click blocks before you make it. A long value is cut short there, and its tooltip shows it in full. An item in several categories lists each one under **Category**. A block ignores upper and lower case. |
 
 ### Undo
 
-Every removal, **Mark all as read** and block can be undone. For 8 seconds afterwards a strip says what changed, such as "Removed 23 items", with an **Undo** button: at the foot of the list on a vertical bar, or in place of the ticker on a horizontal bar. The strip stays while you point at it or while it has the keyboard focus, and screen readers announce it.
+Every removal, **Mark all as read**, block, mute and unmute can be undone. For 8 seconds afterwards a strip says what changed, such as "Removed 23 items", with an **Undo** button: at the foot of the list on a vertical bar, or in place of the ticker on a horizontal bar. The strip stays while you point at it or while it has the keyboard focus, and screen readers announce it.
 
 Press **Ctrl+Z** while the keyboard focus is anywhere in the panel to undo the latest change, even after the strip has gone. The panel remembers your last 10 such changes until you close FluidBars or change the panel's list of feeds. An undo brings back only what that change took away, so it keeps anything you did since.
+
+## Muting a Feed
+
+Mute a feed to hide its items for a while without removing the feed, such as a busy news feed during a meeting. Right-click one of its items, or the header of its group on a vertical bar, and choose **Mute *feed***, then how long for:
+
+- **For 1 hour**
+- **For 8 hours**
+- **Until tomorrow, 08:00**, which is 08:00 on the next calendar day, your time
+- **For a week**
+- **Until I unmute it**
+
+While a feed is muted, the panel still checks it on its usual schedule, but its items do not show in the list or the ticker, do not count towards the **Label Count**, and are left alone by **Mark all as read**, **Remove read** and **Remove all**. A mute sign with a count appears beside the warning sign: in the header on a vertical bar, and beside the refresh button on a horizontal bar. Point at it to see each muted feed and when its mute ends, such as "Muted: News until 14:30". Click it for the list, with an **Unmute** button for each feed. Its items show again at once.
+
+When a mute ends, the feed's items show again by themselves, with no refresh.
+
+You can also mute and unmute a feed in the Bar Manager. Select the feed on the panel's **Items** tab and choose how long under **Mute**. While the feed is muted, the tab says until when, with an **Unmute** button. A mute you make on the bar shows there straight away, even while the Bar Manager is open.
 
 ## Keyboard
 
@@ -149,7 +166,7 @@ Press Tab to move into the panel. Only one item at a time is in the tab order, s
 | **Enter** | Opens the item in your browser and marks it as read. |
 | **Space** | Marks the item as read, or as unread when it is already read. |
 | **Delete** | Removes the item, the same as the item menu's **Remove selected**. It does nothing while the panel shows your favourites. |
-| **Ctrl+Z** | Undoes the latest removal, **Mark all as read** or block. It works wherever the focus is in the panel. In the search box it undoes your typing instead. See [Undo](#undo). |
+| **Ctrl+Z** | Undoes the latest removal, **Mark all as read**, block, mute or unmute. It works wherever the focus is in the panel. In the search box it undoes your typing instead. See [Undo](#undo). |
 | **Ctrl+F** | Opens the search box, or selects its text when it is already open. It works wherever the focus is in the panel, on a vertical bar only. See [Searching](#searching). |
 | **F** | Adds the item to your favourites, or removes it when it is already one. |
 | **Menu key** / **Shift+F10** | Opens the item menu. |
@@ -230,12 +247,12 @@ The buttons do nothing while the panel shows your favourites. A removal by a mou
 | **Show Item Age** | Boolean | On | Show how long ago each item was published at the end of the item on a vertical bar: **now**, **5m**, **3h** or **2d**, then the date for an item a week old or more. The ages stay up to date as time passes. The ticker never shows them. |
 | **Group Name Colour** | Colour | White, partly transparent | The colour of the feed group names, such as Reddit, in the list and in the ticker. A grouped feed's own **Group Name Colour** on the **Items** tab takes its place for that feed. Feed items keep their own colour. |
 | **Vertical Scroll Bar** | Choice | auto | Whether the list shows its vertical scroll bar. **auto** shows it while the items overflow, **visible** always shows it, and **hidden** never shows it. A list with a hidden scroll bar still scrolls with the mouse wheel. |
-| **Label Count** | Choice | unread | The number beside the panel's title, or before the ticker on a horizontal bar. **unread** counts the items the panel lists that you have not read, **new** counts the ones among them that the latest refresh brought, and **none** shows no number. The count falls as soon as you read an item, removed items and items a rule hides never count, and above 99 it shows 99+. It counts the feeds even while the panel shows your favourites, and it stays beside the icon when the panel's text is hidden. Screen readers hear it as part of the panel's name, such as "RSS Feeds, 5 unread". |
+| **Label Count** | Choice | unread | The number beside the panel's title, or before the ticker on a horizontal bar. **unread** counts the items the panel lists that you have not read, **new** counts the ones among them that the latest refresh brought, and **none** shows no number. The count falls as soon as you read an item, removed items, items a rule hides and the items of a muted feed never count, and above 99 it shows 99+. It counts the feeds even while the panel shows your favourites, and it stays beside the icon when the panel's text is hidden. Screen readers hear it as part of the panel's name, such as "RSS Feeds, 5 unread". |
 | **Ticker Speed (pixels per second)** | Number | 10 | How fast the headlines scroll across a horizontal bar, from 5 to 60. Under reduced motion the ticker shows one headline at a time instead. |
 | **Align Preview With Hovered Item** | Boolean | Off | Open an item's summary level with the item under the pointer, instead of at the start of the panel. |
 | **Load Remote Images** | Boolean | On | Download the pictures feed items name, for the summary and the thumbnails. A picture must be an image of 2 MB or less. Turn this off to download no pictures at all. |
 
-The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2)** actions are set on the **Mouse Buttons** card (see above). Feed URLs, their display names, **Show in Its Own Group**, each group's own **Group Name Colour**, each feed's own **Refresh Every (minutes)** and its **Sign-In** are set on the panel's **Items** tab in the Bar Manager.
+The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2)** actions are set on the **Mouse Buttons** card (see above). Feed URLs, their display names, **Show in Its Own Group**, each group's own **Group Name Colour**, each feed's own **Refresh Every (minutes)**, its **Sign-In** and its **Mute** are set on the panel's **Items** tab in the Bar Manager.
 
 ## Common Uses
 
@@ -250,6 +267,7 @@ The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2
 - Group a feed that publishes a lot, such as a Reddit feed, so its items stay together and you can fold them away when you want to read the rest.
 - Set the middle button to **Remove under pointer** to clear items you have no interest in with one click.
 - Block a noisy category or a recurring title, such as a daily digest, or write a rule that hides it, rather than removing its items one by one.
+- Mute a feed rather than removing it when you only want a break from it: its items come back when the mute ends, and nothing is lost.
 - To find an item again later in the session, press **Ctrl+F** and type a word from its title or its feed's name. To stop seeing a kind of item for good, write a rule instead.
 - Use a **Contains the whole word** rule rather than **Contains** for a short word, so it does not match inside longer words.
 - Moving from another feed reader? Export its feeds as an OPML file and import that file on the panel's **Items** tab rather than adding each feed by hand.
