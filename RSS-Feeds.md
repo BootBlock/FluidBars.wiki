@@ -17,7 +17,7 @@ On a vertical bar the panel lists the latest headlines under a header with a fav
 
 The header shows a feed icon and the word **Feeds**, or **Favourites** while the panel shows your favourites. Turn off the panel's **Show Icon** or **Show Text** setting to hide the icon or the word. The favourites and refresh buttons stay.
 
-Hover an item to open its summary. The summary follows the bar's theme, with dark text on a light bar and light text on a dark one. The item is lit while you point at it and while its summary is open, so you can always see which item the summary belongs to. You can move the pointer straight from the item onto the summary: the summary stays open while the pointer crosses the gap between the panel and the summary. With **Align Preview With Hovered Item** turned on, the summary opens level with the item under the pointer; otherwise it opens at the start of the panel.
+Hover an item to open its summary. The preview shows the summary the feed gives the item or, for a feed that sends no summary, the start of the article text. The summary follows the bar's theme, with dark text on a light bar and light text on a dark one. The item is lit while you point at it and while its summary is open, so you can always see which item the summary belongs to. You can move the pointer straight from the item onto the summary: the summary stays open while the pointer crosses the gap between the panel and the summary. With **Align Preview With Hovered Item** turned on, the summary opens level with the item under the pointer; otherwise it opens at the start of the panel.
 
 The panel loads all of its feeds at once, so one slow feed does not hold up the others. A feed that cannot be loaded keeps the headlines it last showed, and auto-refresh tries a feed that keeps failing less often until it loads again.
 
@@ -109,8 +109,10 @@ The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2
 - Block a noisy category or a recurring title, such as a daily digest, rather than removing its items one by one.
 - **Newest** sort order is usually the best default — it surfaces the most recent content at the top so you see what is new immediately.
 - Set the refresh interval based on how often the feeds you follow publish new content. News feeds might benefit from 15–30 minute intervals, while blogs that update weekly can use 60 minutes or more.
-- The plugin supports both RSS 2.0 and Atom feed formats. Most blogs and news sites provide one or both.
+- The plugin supports RSS 2.0, the older RSS 0.91 and 0.92, and Atom. Most blogs and news sites provide one or more of them.
 - An item keeps its read, removed and favourite state when its feed changes the tracking parameters (such as `utm_source`) or the `#` part of the item's link, so it does not come back as a new item.
+- If the panel says an address is a web page, not a feed, the address opens a site's page rather than its feed. Open the page in your browser, look for its RSS or Atom link (often a feed icon, or a link named RSS or Feed), and give the panel that address instead.
+- A feed with a malformed date or link still loads. The item shows without the date, or without a link to open.
 
 ## Related Pages
 
