@@ -100,6 +100,7 @@ The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2
 - **Newest** sort order is usually the best default — it surfaces the most recent content at the top so you see what is new immediately.
 - Set the refresh interval based on how often the feeds you follow publish new content. News feeds might benefit from 15–30 minute intervals, while blogs that update weekly can use 60 minutes or more.
 - The plugin supports both RSS 2.0 and Atom feed formats. Most blogs and news sites provide one or both.
+- An item keeps its read, removed and favourite state when its feed changes the tracking parameters (such as `utm_source`) or the `#` part of the item's link, so it does not come back as a new item.
 
 ## Related Pages
 
