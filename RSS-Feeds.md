@@ -62,7 +62,7 @@ Right-click an item, or press the Menu key or Shift+F10 on the item that has the
 
 ## Keyboard
 
-Press Tab to move into the panel. One item at a time is in the tab order, so Tab moves past the list or the ticker in one step and comes back to the item you left. The item with the focus has a focus rectangle, drawn in a dark and a light line so it shows on any bar colour, and its summary opens as it would on hover. Screen readers announce each item as a list item with its title, and say whether it is new or already read.
+Press Tab to move into the panel. Only one item at a time is in the tab order, so Tab moves past the items in one step and comes back to the item you left. The header of each grouped feed is in the tab order too: press Enter or Space on it to fold the group away or show it again. The item with the focus has a focus rectangle, drawn in a dark and a light line so it shows on any bar colour, and its summary opens as it would on hover. Screen readers announce each item as a list item with its title, and say whether it is new or already read.
 
 | Key | What it does |
 |---|---|
