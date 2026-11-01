@@ -119,6 +119,8 @@ The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2
 - An item keeps its read, removed and favourite state when its feed changes the tracking parameters (such as `utm_source`) or the `#` part of the item's link, so it does not come back as a new item.
 - If the panel says an address is a web page, not a feed, the address opens a site's page rather than its feed. Open the page in your browser, look for its RSS, Atom or JSON Feed link (often a feed icon, or a link named RSS or Feed), and give the panel that address instead.
 - A feed with a malformed date or link still loads. The item shows without the date, or without a link to open.
+- A busy feed server can ask the panel to wait before it asks again. The panel waits, even when you press refresh, and shows when it may ask again, for example "News: the server asked FluidBars to wait until 14:05." The items it last loaded stay listed. A server that says it is busy without naming a time is asked less and less often until it answers again.
+- When a feed's server moves the feed to a new address for good, the panel asks the new address from then on. You keep the address you entered, and every item keeps its read, removed and favourite state.
 
 ## Related Pages
 
