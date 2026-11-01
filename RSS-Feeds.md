@@ -1,6 +1,6 @@
 # RSS Feeds
 
-RSS Feeds reads RSS, Atom and JSON Feed feeds with configurable auto-refresh, displaying headlines and making the newest ones stand out. Hover an item to see its summary, right-click it for a menu of actions, keep the items you want as favourites, set rules that hide the items you never want to see or highlight the ones you do, and mute a busy feed for a while.
+RSS Feeds reads RSS, Atom and JSON Feed feeds with configurable auto-refresh, displaying headlines and making the newest ones stand out. Hover an item to see its summary, right-click it for a menu of actions, keep the items you want as favourites, set rules that hide the items you never want to see or highlight the ones you do, get a Windows notification when new items arrive, and mute a busy feed for a while.
 
 ## At A Glance
 
@@ -11,6 +11,7 @@ RSS Feeds reads RSS, Atom and JSON Feed feeds with configurable auto-refresh, di
 | Panel size | A headline list on a vertical bar, a scrolling ticker on a horizontal bar |
 | Flyout | Summary of the hovered item, with its image, date, author and source |
 | Label count | How many items you have not read, beside the panel's title (or how many new ones, or none) |
+| Notifications | Optional: a Windows notification when a refresh brings new items, for every new item or only the ones a rule picks |
 | Works well with | [Clock](Clock), [Calendar and Date](Calendar-and-Date), [Notes](Notes) |
 
 ## What It Shows
@@ -154,6 +155,24 @@ When a mute ends, the feed's items show again by themselves, with no refresh.
 
 You can also mute and unmute a feed in the Bar Manager. Select the feed on the panel's **Items** tab and choose how long under **Mute**. While the feed is muted, the tab says until when, with an **Unmute** button. A mute you make on the bar shows there straight away, even while the Bar Manager is open.
 
+## Notifications
+
+The panel can show a Windows notification when a refresh brings new items. Notifications are off at first: turn them on with the **Notify About New Items** setting on the panel's **Settings** tab.
+
+- **all** — every new item notifies.
+- **rules** — only the new items that a rule with the **Notify me when the item arrives** action matches notify (see [Rules](#rules)).
+- **none** — no notifications. This is the default.
+
+A refresh shows at most one notification, and each one replaces the panel's last, so a busy feed never piles them up:
+
+- **One new item** shows its title, the start of its summary and the feed's name. Click the notification to open the item in your browser.
+- **Two or three new items** show "3 new items" with each title on a line of its own.
+- **Four or more** show the count, then how many each feed brought, the busiest feed first, such as "5 in News, 3 in Tech, 1 in Science and 2 more". Clicking one of these opens nothing.
+
+Some items never notify: the items of a feed the panel loads for the first time, such as one you have just added, the items of a muted feed, and items you have read, removed or hidden with a rule. When FluidBars starts, the items the panel kept from the last session do not notify either; items published since then do, in one notification. Clicking a notification does not mark the item as read.
+
+Windows holds notifications back while Do Not Disturb or Focus Assist is on, while you present or run a full-screen app, and while the session is locked. Each panel's notifications are its own, so two RSS panels never replace each other's.
+
 ## Keyboard
 
 Press Tab to move into the panel. Only one item at a time is in the tab order, so Tab moves past the items in one step and comes back to the item you left. The header of each grouped feed is in the tab order too: press Enter or Space on it to fold the group away or show it again. The item with the focus has a focus rectangle, drawn in a dark and a light line so it shows on any bar colour, and its summary opens as it would on hover. Screen readers announce each item as a list item with its title, and say whether it is new or already read.
@@ -180,7 +199,7 @@ Click the star button in the panel header to switch between the feed and your fa
 
 ## Rules
 
-Rules hide the items you do not want to see and highlight the ones you do. Each rule looks at one part of an item, matches it against the text you give, and does one thing to every item it matches:
+Rules hide the items you do not want to see, highlight the ones you do, and can notify you when a matching item arrives. Each rule looks at one part of an item, matches it against the text you give, and does one thing to every item it matches:
 
 | Part | What the rule looks at |
 |---|---|
@@ -202,12 +221,14 @@ Rules ignore upper and lower case unless you tick **Match case**. A rule can app
 
 - **Hide the item** — the item is not shown in the list or the ticker. A hide rule wins over every other rule.
 - **Highlight the item** — the item is marked in a colour of your choice, or in your Windows accent colour if you choose none: with a bar at the start of the item in the list, and with a line under the headline in the ticker. Screen readers announce the item as highlighted. When several highlight rules match one item, the first in the list gives the colour.
+- **Notify me when the item arrives** — while the panel's **Notify About New Items** setting is **rules**, a new item the rule matches raises a notification (see [Notifications](#notifications)). With **all**, every new item notifies anyway; with **none**, nothing does. An item a hide rule matches never notifies.
 
 Some examples:
 
 - Hide every title that contains "sponsored": **Title**, **Contains**, `sponsored`, **Hide the item**.
 - Highlight every item about Rust: **Any of these**, **Contains the whole word**, `Rust`, **Highlight the item**, in orange.
 - Hide one feed's weekly round-up: **Title**, **Matches the regular expression**, `^Weekly (round-up|digest)`, **Hide the item**, applied to that feed only.
+- Be told when a feed mentions your product: **Any of these**, **Contains the whole word**, `FluidBars`, **Notify me when the item arrives**, with **Notify About New Items** set to **rules**.
 - Hide everything one author writes: right-click one of their items on the bar and choose **Block ▸ Author**.
 
 A regular expression that would take too long on an item counts as no match for that item, so a rule can never hold up the panel.
@@ -248,6 +269,7 @@ The buttons do nothing while the panel shows your favourites. A removal by a mou
 | **Group Name Colour** | Colour | White, partly transparent | The colour of the feed group names, such as Reddit, in the list and in the ticker. A grouped feed's own **Group Name Colour** on the **Items** tab takes its place for that feed. Feed items keep their own colour. |
 | **Vertical Scroll Bar** | Choice | auto | Whether the list shows its vertical scroll bar. **auto** shows it while the items overflow, **visible** always shows it, and **hidden** never shows it. A list with a hidden scroll bar still scrolls with the mouse wheel. |
 | **Label Count** | Choice | unread | The number beside the panel's title, or before the ticker on a horizontal bar. **unread** counts the items the panel lists that you have not read, **new** counts the ones among them that the latest refresh brought, and **none** shows no number. The count falls as soon as you read an item, removed items, items a rule hides and the items of a muted feed never count, and above 99 it shows 99+. It counts the feeds even while the panel shows your favourites, and it stays beside the icon when the panel's text is hidden. Screen readers hear it as part of the panel's name, such as "RSS Feeds, 5 unread". |
+| **Notify About New Items** | Choice | none | Show a Windows notification when a refresh brings new items. **all** notifies about every new item, **rules** only about the items a rule with the **Notify me when the item arrives** action matches, and **none** shows no notifications. See [Notifications](#notifications). |
 | **Ticker Speed (pixels per second)** | Number | 10 | How fast the headlines scroll across a horizontal bar, from 5 to 60. Under reduced motion the ticker shows one headline at a time instead. |
 | **Align Preview With Hovered Item** | Boolean | Off | Open an item's summary level with the item under the pointer, instead of at the start of the panel. |
 | **Load Remote Images** | Boolean | On | Download the pictures feed items name, for the summary and the thumbnails. A picture must be an image of 2 MB or less. Turn this off to download no pictures at all. |
