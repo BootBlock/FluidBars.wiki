@@ -18,7 +18,7 @@ The window is single-instance. Reopening Plugin Hub activates the existing windo
 
 You can open Plugin Hub from the built-in command route `plugins.marketplace.open` (route name retained for backwards compatibility).
 
-By default, the global shortcut is `Ctrl+Shift+M`. You can change or clear this in [Settings Reference](Settings-Reference) under the **Shortcuts** section.
+No global shortcut opens Plugin Hub by default. You can set one in [Settings Reference](Settings-Reference) under the **Shortcuts** section. A profile saved by an earlier release keeps `Ctrl+Shift+M` until you change or clear it there.
 
 ## Current Behaviour
 

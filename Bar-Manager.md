@@ -5,7 +5,7 @@ The Bar Manager is the main configuration surface for creating, editing, and org
 ## Opening the Bar Manager
 
 - Right-click the FluidBars system tray icon and choose **Manage Bars**.
-- Use the keyboard shortcut configured in [Settings](Settings-Reference) → Shortcuts (e.g. `Ctrl+Shift+M`).
+- Use the **Open Bar Manager** keyboard shortcut, once you set one in [Settings](Settings-Reference) → Shortcuts. FluidBars sets none by default.
 
 ## Layout
 
