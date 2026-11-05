@@ -53,7 +53,9 @@ Add one or more bars, then edit each one's display name, dock position, and appe
 
 ![Setup wizard – Plugins step](assets/setup-wizard/step-4-plugins.png)
 
-Browse curated categories (System & hardware, Productivity, Media, etc.) and toggle the panels you want. Toggling a panel that already exists on the target bar is a no-op — re-running the wizard never duplicates panels.
+The first time you reach this step, the wizard adds the recommended plug-ins to your bar. The page opens straight away and shows **Scanning your plug-ins…** with a spinner while it does this, which can take a few seconds. **Back**, **Next** and **Skip setup** are unavailable until it finishes.
+
+Browse curated categories (System & hardware, Productivity, Media, etc.) and toggle the panels you want. Toggling a panel that already exists on the target bar is a no-op — re-running the wizard never duplicates panels. **Discard** removes the plug-ins the wizard added, including from a bar you had before you started.
 
 The **Bar** dropdown at the top of this step is kept in sync with the bar you last edited in step 3, so toggling plug-ins always targets the bar you were just working on.
 
