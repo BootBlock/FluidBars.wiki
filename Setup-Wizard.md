@@ -13,6 +13,7 @@ The Setup Wizard is a guided first-launch experience that walks you through them
 - Desktop Acrylic backdrop that matches the current `InterfaceTheme` (System/Light/Dark).
 - Custom title bar with FluidBars icon and "Setup Wizard" caption. Only the Close button is shown (no minimize/maximize).
 - Footer: step pip indicator (bottom-left), **Back**/**Next**/**Finish** (right), with **Skip** offered only on the intro step.
+- Stays with your bars. If another application's window covers the wizard, click any bar (or show the bars from the tray icon or a shortcut) and the wizard comes back to the front, just behind the bar. It does not take keyboard focus away, and it never sits on top of other windows on its own.
 
 Closing mid-flow (steps 2+) prompts: **Keep changes**, **Discard changes**, or **Continue setup**.
 
