@@ -112,7 +112,7 @@ Global keyboard shortcuts that work from any application while FluidBars is runn
 | Toggle Bars | Hotkey | *(none)* | Show or hide all bars. |
 | Open Bar Manager | Hotkey | *(none)* | Open the [Bar Manager](Bar-Manager) window. |
 | Open Settings | Hotkey | *(none)* | Open this Settings window. |
-| Open Plugin Hub | Hotkey | `Ctrl+Shift+M` | Open the [Plugin Hub](Plugin-Hub) window. |
+| Open Plugin Hub | Hotkey | *(none)* | Open the [Plugin Hub](Plugin-Hub) window. |
 
 Supported modifiers: `Ctrl` (or `Control`), `Alt`, `Shift`, `Win`. Hotkeys are registered with the operating system using `RegisterHotKey` and apply globally — they work even when another application has focus.
 

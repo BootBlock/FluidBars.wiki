@@ -26,7 +26,7 @@ Closing mid-flow (steps 2+) prompts: **Keep changes**, **Discard changes**, or *
 | 3 | Create / edit bar(s) | Multi-bar list with add/remove. Per bar: name, dock, and appearance preset. Updates the live bar window in place. |
 | 4 | Plugins | Browse curated categories and toggle recommended panels. Toggling an existing panel is a no-op. |
 | 5 | Run at startup | Toggle `StartWithWindows` so FluidBars launches automatically on sign-in. |
-| 6 | Keyboard shortcuts | Read-only cheatsheet of current global shortcuts with a deep link to **Settings → Shortcuts**. |
+| 6 | Keyboard shortcuts | Read-only cheatsheet of current global shortcuts with a deep link to **Settings → Shortcuts**. Shown only when at least one shortcut is set. |
 | 7 | Summary / Finish | Read-only recap of bars, theme, startup, and tips. **Finish** sets `SetupWizardCompleted = true`. |
 
 ## Walkthrough
@@ -70,6 +70,8 @@ Enable **Start FluidBars with Windows** to register a per-user startup entry. Th
 ![Setup wizard – Keyboard shortcuts step](assets/setup-wizard/step-6-shortcuts.png)
 
 A read-only cheatsheet of the global shortcuts FluidBars currently uses. The **Customize shortcuts…** link jumps straight to **Settings → Shortcuts** so you can change anything before finishing.
+
+FluidBars sets no shortcuts by default, so the wizard skips this step, and leaves it out of the step dots, while none is set. If you set a shortcut in Settings while the wizard is open, the step appears again the next time you move between steps.
 
 ### 7. Summary / Finish
 
