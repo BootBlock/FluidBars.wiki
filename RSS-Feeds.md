@@ -68,7 +68,9 @@ When a feed signs in (see [Feeds That Need Sign-In](#feeds-that-need-sign-in)), 
 
 Turn on **Show in Its Own Group** for a feed on the panel's **Items** tab, and the panel shows that feed's items under a small header with the feed's name and its count of unread items. Click the header to fold the group's items away, and click it again to show them. The panel remembers which groups you folded. **Group Name Colour** sets the colour of the group names, in the list and in the ticker, apart from the colour of the items. To tell the groups apart, give a grouped feed a colour of its own with **Group Name Colour** under its **Show in Its Own Group** switch on the **Items** tab. **Use Panel Colour** clears it, and the group name takes the panel's **Group Name Colour** again.
 
-Groups appear in the order of the feed list. The items of every feed that is not grouped stay together in one list, where the first of those feeds appears in the feed list. **Max Items** applies to each group, and to the list of items that are not grouped, so a busy feed never pushes a quiet group out of view. On a horizontal bar the ticker shows each group's name before its items.
+Groups appear in the order of the feed list. The items of every feed that is not grouped stay together in one list, where the first of those feeds appears in the feed list. Among those items, ones that sort the same, such as items with no date, follow the order of their feeds too.
+
+To change the order, open the panel's **Items** tab and drag a feed up or down the feed list, or select a feed and use the up and down arrow buttons under the list. The panel takes the new order at once, from the items it already has, without loading the feeds again. **Max Items** applies to each group, and to the list of items that are not grouped, so a busy feed never pushes a quiet group out of view. On a horizontal bar the ticker shows each group's name before its items.
 
 ## Searching
 
@@ -137,7 +139,7 @@ Right-click an item, or press the Menu key or Shift+F10 on the item that has the
 
 Every removal, **Mark all as read**, block, mute and unmute can be undone. For 8 seconds afterwards a strip says what changed, such as "Removed 23 items", with an **Undo** button: at the foot of the list on a vertical bar, or in place of the ticker on a horizontal bar. The strip stays while you point at it or while it has the keyboard focus, and screen readers announce it.
 
-Press **Ctrl+Z** while the keyboard focus is anywhere in the panel to undo the latest change, even after the strip has gone. The panel remembers your last 10 such changes until you close FluidBars or change the panel's list of feeds. An undo brings back only what that change took away, so it keeps anything you did since.
+Press **Ctrl+Z** while the keyboard focus is anywhere in the panel to undo the latest change, even after the strip has gone. The panel remembers your last 10 such changes until you close FluidBars or change the panel's list of feeds. Changing only the order of the feeds keeps them. An undo brings back only what that change took away, so it keeps anything you did since.
 
 ## Muting a Feed
 
