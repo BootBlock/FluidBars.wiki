@@ -18,10 +18,10 @@ When using **Fixed Preferred Length** mode, you set the preferred length in pixe
 
 ### Resizing a Panel by Dragging
 
-While the Bar Manager is open, a resize grip appears beside each panel that has a fixed preferred length and supports resizing. Drag a grip to change the panel's length on the bar; the Bar Manager's **Preferred Length** field follows the new length.
+While the Bar Manager is open, a resize grip appears beside each panel that has a fixed preferred length. Drag a grip to change the panel's length on the bar; the Bar Manager's **Preferred Length** field follows the new length.
 
-- **Between two panels**: the grip moves the boundary between them, so what one panel gains the other gives up. If only one of the two can be resized, the grip resizes that one.
-- **On a free edge**: the last panel at the start of the bar has a grip on its far edge (the bottom edge on a vertical bar, the right edge on a horizontal bar), and the first panel at the end of the bar has a grip on its near edge. Drag it to make the panel longer or shorter. The panel can grow until the bar's free space runs out, and on a bar that scrolls its panels it can grow as long as you like.
+- **Between two panels**: the grip moves the boundary between them, and stays under the pointer. Panels at the start of the bar grow from the start, so the grip resizes the panel before it; panels at the end of the bar grow from the end, so the grip resizes the panel after it. When the panel on the other side also has a fixed length, it gives up what the first panel gains. A grip appears only where the panel it resizes has a fixed length.
+- **On a free edge**: the last panel at the start of the bar has a grip on its far edge (the bottom edge on a vertical bar, the right edge on a horizontal bar), and the first panel at the end of the bar has a grip on its near edge. Drag it to make the panel longer or shorter. The panel can grow until the bar's free space runs out, and on a bar that scrolls its panels it can grow as long as you like. On a full bar, where the last panel runs past the end of the bar, its grip stays at the end of the bar where you can see it.
 
 A click on a grip without dragging changes nothing. The grips are hidden while the Bar Manager is closed and while the bar's panels are locked.
 
