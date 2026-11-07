@@ -14,7 +14,18 @@ Every panel uses one of three sizing modes:
 
 ### Preferred Length
 
-When using **Fixed Preferred Length** mode, you set the preferred length in pixels. This is the width for horizontal bars and the height for vertical bars. The default is 120 px, and there is no smallest or largest length: drag the resize grip beside a panel while the Bar Manager is open to make it any length. If the bar is too short to accommodate all panels at their preferred lengths, panels may be compressed.
+When using **Fixed Preferred Length** mode, you set the preferred length in pixels. This is the width for horizontal bars and the height for vertical bars. The default is 120 px, and there is no smallest or largest length. If the bar is too short to accommodate all panels at their preferred lengths, panels may be compressed.
+
+### Resizing a Panel by Dragging
+
+While the Bar Manager is open, a resize grip appears beside each panel that has a fixed preferred length and supports resizing. Drag a grip to change the panel's length on the bar; the Bar Manager's **Preferred Length** field follows the new length.
+
+- **Between two panels**: the grip moves the boundary between them, so what one panel gains the other gives up. If only one of the two can be resized, the grip resizes that one.
+- **On a free edge**: the last panel at the start of the bar has a grip on its far edge (the bottom edge on a vertical bar, the right edge on a horizontal bar), and the first panel at the end of the bar has a grip on its near edge. Drag it to make the panel longer or shorter. The panel can grow until the bar's free space runs out, and on a bar that scrolls its panels it can grow as long as you like.
+
+A click on a grip without dragging changes nothing. The grips are hidden while the Bar Manager is closed and while the bar's panels are locked.
+
+Panels on a desktop surface do not use these settings: the surface sizes each panel to fit its content. The values are kept, and apply again if you move the panel back to a bar.
 
 ## Position
 
