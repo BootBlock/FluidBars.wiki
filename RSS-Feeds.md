@@ -64,6 +64,14 @@ When the address is a feed already, the Bar Manager says so and keeps it. Select
 
 When a feed signs in (see [Feeds That Need Sign-In](#feeds-that-need-sign-in)), **Find Feeds** sends the sign-in only to a page on the same site as the feed's address before you changed it, and never to another site the page links to.
 
+## Turning a Feed Off
+
+Each feed in the feed list on the panel's **Items** tab has a check box. Clear it to turn the feed off, and the panel treats the feed as though it were not in the list: it does not check or refresh the feed, its items leave the list and the ticker, and they do not count towards the **Label Count** or raise notifications. Select the check box again to turn the feed back on, and its items come back, from the copy the panel kept where it still has one. With the feed list focused, press **Space** to turn the selected feed off or on. A new feed is on.
+
+A feed that is off keeps all its settings, its sign-in, its folded group and the rules written for it, and its name is dimmed in the feed list. The **Rules** card adds "(turned off)" to a rule for a feed that is off. When every feed is off, the panel says "Every feed is turned off. Turn one on in the Bar Manager."
+
+Turn a feed off rather than muting it when you want it to stop for a while and not just be hidden: a muted feed is still checked on its usual schedule. See [Muting a Feed](#muting-a-feed).
+
 ## Grouping a Feed
 
 Turn on **Show in Its Own Group** for a feed on the panel's **Items** tab, and the panel shows that feed's items under a small header with the feed's name and its count of unread items. Click the header to fold the group's items away, and click it again to show them. The panel remembers which groups you folded. **Group Name Colour** sets the colour of the group names, in the list and in the ticker, apart from the colour of the items. To tell the groups apart, give a grouped feed a colour of its own with **Group Name Colour** under its **Show in Its Own Group** switch on the **Items** tab. **Use Panel Colour** clears it, and the group name takes the panel's **Group Name Colour** again.
@@ -277,7 +285,7 @@ The buttons do nothing while the panel shows your favourites. A removal by a mou
 | **Align Preview With Hovered Item** | Boolean | Off | Open an item's summary level with the item under the pointer, instead of at the start of the panel. |
 | **Load Remote Images** | Boolean | On | Download the pictures feed items name, for the summary and the thumbnails. A picture must be an image of 2 MB or less. Turn this off to download no pictures at all. |
 
-The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2)** actions are set on the **Mouse Buttons** card (see above). Feed URLs, their display names, **Show in Its Own Group**, each group's own **Group Name Colour**, each feed's own **Refresh Every (minutes)**, its **Sign-In** and its **Mute** are set on the panel's **Items** tab in the Bar Manager.
+The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2)** actions are set on the **Mouse Buttons** card (see above). Feed URLs, whether each feed is on, their display names, **Show in Its Own Group**, each group's own **Group Name Colour**, each feed's own **Refresh Every (minutes)**, its **Sign-In** and its **Mute** are set on the panel's **Items** tab in the Bar Manager.
 
 ## Common Uses
 
@@ -293,6 +301,7 @@ The **Middle Button**, **Back Button (XButton1)** and **Forward Button (XButton2
 - Set the middle button to **Remove under pointer** to clear items you have no interest in with one click.
 - Block a noisy category or a recurring title, such as a daily digest, or write a rule that hides it, rather than removing its items one by one.
 - Mute a feed rather than removing it when you only want a break from it: its items come back when the mute ends, and nothing is lost.
+- Turn a feed off rather than removing it when you want to stop it for longer, or stop the panel checking it at all: it keeps its settings for when you turn it on again.
 - To find an item again later in the session, press **Ctrl+F** and type a word from its title or its feed's name. To stop seeing a kind of item for good, write a rule instead.
 - Use a **Contains the whole word** rule rather than **Contains** for a short word, so it does not match inside longer words.
 - Moving from another feed reader? Export its feeds as an OPML file and import that file on the panel's **Items** tab rather than adding each feed by hand.
