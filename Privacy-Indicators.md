@@ -63,6 +63,7 @@ The flyout lists each enabled capability with its current state:
 ## Tips
 
 - The plugin reads from the Windows Capability Access Manager registry keys to detect which applications have active sessions. This is the same data source Windows uses for its own privacy indicators.
+- Windows can leave a session marked as active when an application crashes or closes without releasing the device. The panel lists an application as in use only while it is still running, so such a leftover session does not keep an indicator lit. If the panel cannot check whether an application is running, it lists the application to be safe.
 - A refresh interval of 2 seconds (the default) provides near-real-time visibility. If you find the polling too frequent, increase it to 5 or 10 seconds. Lower values (1 second) provide faster detection at a marginal CPU cost.
 - If you only care about camera and microphone privacy (the most common concern), disable **Show Screen Capture** and **Show Location** to reduce visual clutter.
 - The **Show All Indicators** mode is recommended because it gives you a stable visual reference — when an indicator suddenly brightens, you notice the change. In active-only mode, indicators pop in and out, which can be either more or less noticeable depending on your preference.
